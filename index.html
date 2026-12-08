@@ -108,21 +108,29 @@
     font-weight: 700;
   }
 
+  /* KUTU İÇİNİ TAM DOLDURAN LİSTE YAPISI */
   .feed-list {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 7px;
     overflow: hidden;
     flex: 1;
+    height: 100%;
   }
 
   .card {
+    flex: 1;
+    min-height: 0;
     background-color: #0a0a0a;
-    border: 1px solid rgba(250, 204, 21, 0.5);
+    border: 1px solid rgba(250, 204, 21, 0.55);
     border-left: 3px solid #FACC15;
-    padding: 7px 9px;
-    border-radius: 5px;
-    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.16), inset 0 0 6px rgba(255, 255, 255, 0.06);
+    padding: 7px 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .down-anim {
@@ -137,14 +145,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    width: 100%;
   }
   .news-gif {
-    width: 48px;
-    height: 48px;
+    width: 54px;
+    height: 54px;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 6px;
     border: 1.5px solid #FACC15;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
     flex-shrink: 0;
   }
 
@@ -374,7 +384,7 @@
 <div class="master-layout">
   <!-- 1. ÜST SIRA: 3 DİKEY KUTU YAN YANA -->
   <div class="top-row">
-    <!-- SOL KUTU: KRİPTO SON DAKİKA -->
+    <!-- SOL KUTU: KRİPTO SON DAKİKA (4 HABERLE TAM DOLU) -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -385,7 +395,7 @@
       </div>
     </div>
 
-    <!-- ORTA KUTU: KESİŞİM SİNYAL BOTU -->
+    <!-- ORTA KUTU: KESİŞİM SİNYAL BOTU (5 SİNYALLE TAM DOLU) -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -429,8 +439,8 @@
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
 
-  const MAX_NEWS = 3;
-  const MAX_SIGNALS = 3;
+  const MAX_NEWS = 4;
+  const MAX_SIGNALS = 5;
   const MAX_FIBO_CARDS = 4;
 
   let btcData = null;
@@ -522,7 +532,7 @@
   let seenSignalKeys = new Set();
   async function fetchBotSignals() {
     try {
-      const res = await fetch(`${FIREBASE_URL}/sinyaller.json?orderBy="$key"&limitToLast=10`);
+      const res = await fetch(`${FIREBASE_URL}/sinyaller.json?orderBy="$key"&limitToLast=12`);
       const data = await res.json();
       if (!data) return;
 
@@ -702,7 +712,6 @@
             </div>
           `;
 
-          // Sağdan eklensin ki yeni gelen kart sağdan sola doğru akış oluştursun
           row.appendChild(card);
           while (row.children.length > MAX_FIBO_CARDS) {
             row.removeChild(row.firstChild);
@@ -721,8 +730,9 @@
 
     await loadAllTurkishNews();
     pushNextNewsCard();
+    setTimeout(pushNextNewsCard, 600);
     setTimeout(pushNextNewsCard, 1200);
-    setTimeout(pushNextNewsCard, 2400);
+    setTimeout(pushNextNewsCard, 1800);
 
     fetchBotSignals();
     fetchFiboSignals();
