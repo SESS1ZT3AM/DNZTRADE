@@ -29,7 +29,6 @@
     to { --neon-angle: 360deg; }
   }
 
-  /* ANA TAM EKRAN DÜZENİ: ÜST 3 KUTU | ORTA D.A CONCEPT ŞERİDİ | ALT FİBO KARTLARI */
   .master-layout {
     width: 100vw;
     height: 100vh;
@@ -108,7 +107,6 @@
     font-weight: 700;
   }
 
-  /* KUTU İÇİNİ TAM DOLDURAN LİSTE YAPISI */
   .feed-list {
     display: flex;
     flex-direction: column;
@@ -177,9 +175,14 @@
     box-shadow: 0 0 8px #FF1E42, 0 0 14px #FF1E42;
     animation: strobeFlash 0.65s infinite alternate;
   }
+  .beacon-yellow {
+    background-color: #FACC15;
+    box-shadow: 0 0 10px #FACC15, 0 0 18px #FFFFFF;
+    animation: strobeFlash 0.8s infinite alternate;
+  }
   @keyframes strobeFlash {
     0% { opacity: 1; transform: scale(1.15); }
-    100% { opacity: 0.2; transform: scale(0.85); }
+    100% { opacity: 0.25; transform: scale(0.85); }
   }
 
   .row-top {
@@ -314,7 +317,7 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* 3. ALT SIRA: FİBONACCİ SİNYAL KARTLARI (SAĞDAN SOLA AKAR) */
+  /* 3. ALT SIRA: FİBONACCİ SİNYAL KARTLARI VEYA BEKLEME EKRANI */
   .fibo-row {
     flex: 1.05;
     display: flex;
@@ -323,6 +326,51 @@
     overflow: hidden;
     min-height: 0;
   }
+
+  .fibo-waiting-box {
+    width: 100%;
+    height: 100%;
+    padding: 2.5px;
+    border-radius: 14px;
+    background: conic-gradient(
+      from var(--neon-angle),
+      #FACC15 0%,
+      #FFFFFF 25%,
+      #0c0a00 50%,
+      #FACC15 75%,
+      #FFFFFF 100%
+    );
+    animation: spinNeon 3.5s linear infinite;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+    display: flex;
+  }
+  .fibo-waiting-inner {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #141000 0%, #050505 75%);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .fibo-waiting-title {
+    color: #FACC15;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.85), 0 0 24px rgba(255, 255, 255, 0.35);
+  }
+  .fibo-waiting-sub {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.9;
+  }
+
   .fibo-card {
     flex: 1;
     min-width: 0;
@@ -384,7 +432,7 @@
 <div class="master-layout">
   <!-- 1. ÜST SIRA: 3 DİKEY KUTU YAN YANA -->
   <div class="top-row">
-    <!-- SOL KUTU: KRİPTO SON DAKİKA (4 HABERLE TAM DOLU) -->
+    <!-- SOL KUTU: KRİPTO SON DAKİKA -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -395,7 +443,7 @@
       </div>
     </div>
 
-    <!-- ORTA KUTU: KESİŞİM SİNYAL BOTU (5 SİNYALLE TAM DOLU) -->
+    <!-- ORTA KUTU: KESİŞİM SİNYAL BOTU -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -431,8 +479,18 @@
     </div>
   </div>
 
-  <!-- 3. ALT SIRA: FİBO BOTU MUM GRAFİK KARTLARI (SAĞDAN SOLA AKAR) -->
-  <div id="fibo-row" class="fibo-row"></div>
+  <!-- 3. ALT SIRA: FİBO BOTU MUM GRAFİK KARTLARI (SİNYAL YOKKEN BEKLEME EKRANI) -->
+  <div id="fibo-row" class="fibo-row">
+    <div id="fibo-waiting" class="fibo-waiting-box">
+      <div class="fibo-waiting-inner">
+        <div class="fibo-waiting-title">
+          <span class="beacon beacon-yellow" style="width:14px; height:14px; margin-right:10px;"></span>
+          FİBONACCİ TEMASI BEKLENİYOR
+        </div>
+        <div class="fibo-waiting-sub">TOP 20 USDT-SWAP • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -682,7 +740,7 @@
     ws.onclose = () => setTimeout(startLiquidationStream, 3000);
   }
 
-  // 4. ALT SIRA: FİBONACCİ BOTU SİNYALLERİ VE MUM GRAFİKLERİ (SAĞDAN SOLA AKAR)
+  // 4. ALT SIRA: FİBONACCİ BOTU SİNYALLERİ VE MUM GRAFİKLERİ
   let seenFiboKeys = new Set();
   async function fetchFiboSignals() {
     try {
@@ -691,10 +749,17 @@
       if (!data) return;
 
       const row = document.getElementById('fibo-row');
+      const waitingBox = document.getElementById('fibo-waiting');
+
       Object.keys(data).forEach(key => {
         if (!seenFiboKeys.has(key)) {
           seenFiboKeys.add(key);
           const item = data[key];
+
+          // İlk sinyal geldiğinde "FİBONACCİ TEMASI BEKLENİYOR" kutusunu kaldır
+          if (waitingBox && waitingBox.parentNode) {
+            waitingBox.remove();
+          }
 
           const card = document.createElement('div');
           card.className = 'fibo-card';
