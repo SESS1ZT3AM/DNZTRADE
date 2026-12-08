@@ -77,87 +77,118 @@
     background-color: #000000;
   }
 
-  /* 1. EN ÜST SABİT NEON ÇERÇEVE (BÜYÜTÜLMÜŞ & RESİM TAŞMAZ) */
+  /* 1. EN ÜST ŞERİT: SOLDA BÜYÜK KARE GÖRSEL | ORTADA TG'DEN GÖRSELE KAYAN BÜYÜK YAZI | SAĞDA SABİT TG */
   .top-brand-bar {
-    height: 68px;
+    height: 86px;
     flex-shrink: 0;
     background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%);
     border: 2.5px solid #FACC15;
     border-radius: 12px;
-    padding: 5px 18px;
+    padding: 6px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 14px;
     overflow: hidden;
     animation: neonBorderPulse 2.2s infinite ease-in-out;
   }
 
-  .top-brand-spacer {
-    width: 175px;
+  /* SOLDA BÜYÜK KARE GÖRSEL */
+  .brand-logo-square {
+    height: 70px;
+    width: 70px;
     flex-shrink: 0;
+    border-radius: 10px;
+    border: 2.5px solid #FACC15;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.85), 0 0 22px rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    background-color: #FFFFFF;
+    z-index: 3;
+  }
+  .brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  .brand-center-group {
+  /* TG KANALINDAN GÖRSELE DOĞRU SÜREKLİ KAYAN BÜYÜK YAZI ALANI */
+  .brand-marquee-zone {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    height: 100%;
+    position: relative;
     min-width: 0;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
   }
 
-  .brand-logo-img {
-    height: 52px;
-    width: 52px;
-    max-height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 2px solid #FACC15;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.8), 0 0 18px rgba(255, 255, 255, 0.35);
-    flex-shrink: 0;
-    background-color: #FFFFFF;
+  .brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: slideRightToLeftLogo 14s linear infinite;
   }
 
-  .top-brand-title {
+  .brand-marquee-item {
     color: #FACC15;
-    font-size: 27px;
+    font-size: 36px;
     font-weight: 900;
-    letter-spacing: 3.5px;
+    letter-spacing: 4px;
     text-transform: uppercase;
     white-space: nowrap;
-    animation: neonBlinkGlow 2.2s infinite ease-in-out;
+    text-shadow: 0 0 12px #FACC15, 0 0 24px rgba(255, 255, 255, 0.65);
+    padding-right: 160px;
+    display: inline-flex;
+    align-items: center;
   }
-  .top-brand-title span {
+  .brand-marquee-item .brand-gap {
+    display: inline-block;
+    width: 56px;
+  }
+  .brand-marquee-item span.white-word {
     color: #FFFFFF;
   }
 
+  @keyframes slideRightToLeftLogo {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* SAĞDA SABİT TG BUTONU */
   .tg-link-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     background: #0d0d0d;
-    border: 1.5px solid #FFFFFF;
+    border: 2px solid #FFFFFF;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.65);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
     transition: all 0.2s ease;
     flex-shrink: 0;
+    z-index: 3;
   }
   .tg-link-btn:hover {
     background: #FACC15;
     color: #000000;
     border-color: #FACC15;
-    box-shadow: 0 0 18px #FACC15, 0 0 26px #FFFFFF;
+    box-shadow: 0 0 20px #FACC15, 0 0 28px #FFFFFF;
     transform: scale(1.04);
   }
   .tg-icon {
-    width: 19px;
-    height: 19px;
+    width: 22px;
+    height: 22px;
     fill: currentColor;
   }
 
@@ -569,7 +600,7 @@
     flex-shrink: 0;
   }
 
-  /* 3. SAYFA ALTI: LİKİDİTE HARİTASI BÖLÜMÜ */
+  /* 3. SAYFA ALTI: TAM ORTALANMIŞ LİKİDİTE HARİTASI BÖLÜMÜ */
   .liquidity-map-section {
     width: 100%;
     padding: 16px 14px 28px 14px;
@@ -580,27 +611,36 @@
   }
 
   .liqmap-header-bar {
-    height: 54px;
+    position: relative;
+    height: 58px;
     background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%);
     border: 2px solid #FACC15;
     border-radius: 10px;
     padding: 0 18px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     animation: neonBorderPulse 2.3s infinite ease-in-out;
   }
 
+  /* LİKİDİTE HARİTASI BAŞLIĞI TAM ORTADA */
   .liqmap-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     color: #FACC15;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
     animation: neonBlinkGlow 2.3s infinite ease-in-out;
   }
 
   .pair-selector-group {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -741,13 +781,29 @@
 
 <!-- EKRAN 1: ANA YAYIN TERMİNALİ (1080P TAM EKRAN) -->
 <div class="screen-one">
-  <!-- 1. EN ÜSTTE BÜYÜTÜLMÜŞ ÇERÇEVE + SOLDA deniz.jpg + BAŞLIK + TELEGRAM BUTONU -->
+  <!-- 1. EN ÜST ŞERİT: SOLDA BÜYÜK KARE deniz.jpg | ORTADA TG'DEN GÖRSELE KAYAN BÜYÜK BAŞLIK | SAĞDA SABİT TG -->
   <div class="top-brand-bar">
-    <div class="top-brand-spacer"></div>
-    <div class="brand-center-group">
+    <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
-      <div class="top-brand-title">D.A CONCEPT <span>DNZTRADE</span></div>
     </div>
+
+    <div class="brand-marquee-zone">
+      <div class="brand-marquee-track">
+        <div class="brand-marquee-item">
+          D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+        </div>
+        <div class="brand-marquee-item">
+          D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+        </div>
+        <div class="brand-marquee-item">
+          D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+        </div>
+        <div class="brand-marquee-item">
+          D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+        </div>
+      </div>
+    </div>
+
     <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="tg-link-btn" title="Telegram Kanalına Git">
       <svg class="tg-icon" viewBox="0 0 24 24">
         <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -824,7 +880,7 @@
   </div>
 </div>
 
-<!-- 3. SAYFA ALTI: YANIP SÖNEN LİKİDİTE HARİTASI + PARİTE SEÇME BUTONU -->
+<!-- 3. SAYFA ALTI: TAM ORTALANMIŞ LİKİDİTE HARİTASI + PARİTE SEÇME BUTONU -->
 <div class="liquidity-map-section">
   <div class="liqmap-header-bar">
     <div class="liqmap-title">LİKİDİTE HARİTASI</div>
