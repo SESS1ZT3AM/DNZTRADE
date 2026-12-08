@@ -317,13 +317,88 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* 3. ALT SIRA: FİBONACCİ SİNYAL KARTLARI VEYA BEKLEME EKRANI */
-  .fibo-row {
+  /* 3. ALT SIRA: SOL GERİ BUTONU + FİBO KARTLARI + SAĞ CANLIYA DÖN BUTONU */
+  .fibo-wrapper {
     flex: 1.05;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .nav-btn {
+    width: 56px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #161200 0%, #070707 100%);
+    border: 2px solid #FACC15;
+    border-radius: 10px;
+    color: #FACC15;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    user-select: none;
+    padding: 6px 4px;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: #241d00;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 26px rgba(255, 255, 255, 0.45);
+    transform: scale(1.02);
+  }
+  .nav-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .nav-btn:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+    border-color: #444444;
+    color: #666666;
+    box-shadow: none;
+  }
+  .nav-btn.live-alert {
+    border-color: #FFFFFF;
+    animation: pulseLiveBtn 1.2s infinite alternate;
+  }
+  @keyframes pulseLiveBtn {
+    from { box-shadow: 0 0 10px #FACC15; }
+    to { box-shadow: 0 0 22px #FFFFFF, 0 0 30px #FACC15; }
+  }
+  .nav-arrow {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .nav-counter {
+    font-size: 10px;
+    color: #FFFFFF;
+    background: #1a1500;
+    border: 1px solid #FACC15;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .fibo-row {
+    flex: 1;
     display: flex;
     flex-direction: row;
     gap: 12px;
     overflow: hidden;
+    min-width: 0;
     min-height: 0;
   }
 
@@ -382,10 +457,17 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    animation: fiboSlideFromRight 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fiboSlideFromRight 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fibo-card.from-left {
+    animation: fiboSlideFromLeft 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
   @keyframes fiboSlideFromRight {
-    from { opacity: 0; transform: translateX(100%); }
+    from { opacity: 0; transform: translateX(45%); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fiboSlideFromLeft {
+    from { opacity: 0; transform: translateX(-45%); }
     to { opacity: 1; transform: translateX(0); }
   }
   .fibo-card-header {
@@ -479,17 +561,33 @@
     </div>
   </div>
 
-  <!-- 3. ALT SIRA: FİBO BOTU MUM GRAFİK KARTLARI (SİNYAL YOKKEN BEKLEME EKRANI) -->
-  <div id="fibo-row" class="fibo-row">
-    <div id="fibo-waiting" class="fibo-waiting-box">
-      <div class="fibo-waiting-inner">
-        <div class="fibo-waiting-title">
-          <span class="beacon beacon-yellow" style="width:14px; height:14px; margin-right:10px;"></span>
-          FİBONACCİ TEMASI BEKLENİYOR
+  <!-- 3. ALT SIRA: SOL GERİ BUTONU + FİBO KARTLARI + SAĞ CANLIYA DÖN BUTONU -->
+  <div class="fibo-wrapper">
+    <!-- SOL BUTON: GERİYE DOĞRU GİDER -->
+    <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" title="Kaçırılan geçmiş Fibo sinyallerine git" disabled>
+      <span class="nav-arrow">◀</span>
+      <span class="nav-label">GERİYE<br>GİT</span>
+      <span id="fibo-offset-badge" class="nav-counter">CANLI</span>
+    </button>
+
+    <!-- ORTA ALAN: FİBO GRAFİKLERİ VEYA BEKLEME EKRANI -->
+    <div id="fibo-row" class="fibo-row">
+      <div id="fibo-waiting" class="fibo-waiting-box">
+        <div class="fibo-waiting-inner">
+          <div class="fibo-waiting-title">
+            <span class="beacon beacon-yellow" style="width:14px; height:14px; margin-right:10px;"></span>
+            FİBONACCİ TEMASI BEKLENİYOR
+          </div>
+          <div class="fibo-waiting-sub">TOP 100 USDT-SWAP • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
         </div>
-        <div class="fibo-waiting-sub">TOP 20 USDT-SWAP • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
       </div>
     </div>
+
+    <!-- SAĞ BUTON: GERİYE GİDİLDİYSE TEK TIKLA GÜNCEL YERE GETİRİR -->
+    <button id="btn-fibo-live" class="nav-btn" onclick="jumpFiboLive()" title="En güncel canlı Fibo sinyallerine dön" disabled>
+      <span class="nav-arrow">▶▶</span>
+      <span class="nav-label">GÜNCEL<br>YER</span>
+    </button>
   </div>
 </div>
 
@@ -510,6 +608,11 @@
 
   let newsQueue = [];
   let seenNewsTitles = new Set();
+
+  // FİBO GEÇMİŞ HAVUZU VE GERİYE DÖNÜK GEZİNME DURUMU
+  let fiboHistory = [];       // Eskiden yeniye tüm gelen Fibo sinyalleri
+  let seenFiboKeys = new Set();
+  let fiboBackOffset = 0;     // 0 = En güncel canlı görünüm, >0 = Geriye gidilen adım sayısı
 
   function getRandomGif() {
     return GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
@@ -740,49 +843,101 @@
     ws.onclose = () => setTimeout(startLiquidationStream, 3000);
   }
 
-  // 4. ALT SIRA: FİBONACCİ BOTU SİNYALLERİ VE MUM GRAFİKLERİ
-  let seenFiboKeys = new Set();
+  // 4. ALT SIRA: FİBO KARTLARI + GERİYE GİT / GÜNCEL YERE DÖN BUTONLARI
+  function updateFiboNavButtons() {
+    const btnPrev = document.getElementById('btn-fibo-prev');
+    const btnLive = document.getElementById('btn-fibo-live');
+    const badge = document.getElementById('fibo-offset-badge');
+
+    const maxBack = Math.max(0, fiboHistory.length - MAX_FIBO_CARDS);
+    btnPrev.disabled = fiboBackOffset >= maxBack;
+
+    if (fiboBackOffset > 0) {
+      btnLive.disabled = false;
+      btnLive.classList.add('live-alert');
+      badge.textContent = `-${fiboBackOffset} GERİ`;
+    } else {
+      btnLive.disabled = true;
+      btnLive.classList.remove('live-alert');
+      badge.textContent = 'CANLI';
+    }
+  }
+
+  function renderFiboCards(direction = 'right') {
+    const row = document.getElementById('fibo-row');
+    if (fiboHistory.length === 0) {
+      updateFiboNavButtons();
+      return;
+    }
+
+    const endIdx = fiboHistory.length - fiboBackOffset;
+    const startIdx = Math.max(0, endIdx - MAX_FIBO_CARDS);
+    const visibleSlice = fiboHistory.slice(startIdx, endIdx);
+
+    row.innerHTML = '';
+    visibleSlice.forEach(item => {
+      const card = document.createElement('div');
+      card.className = direction === 'left' ? 'fibo-card from-left' : 'fibo-card';
+      card.innerHTML = `
+        <div class="fibo-card-header">
+          <span class="fibo-title">${item.mesaj || (item.parite + ' ' + item.tf + ' ' + item.ratio + ' değdi')}</span>
+          <span class="time-text">${item.saat || getTimeNow()}</span>
+        </div>
+        <div class="fibo-chart-box">
+          <img class="fibo-chart-img" src="${item.grafik}" alt="${item.parite}">
+        </div>
+        <div class="fibo-levels-bar">
+          <span>Fibo 0.5: <span class="yellow-text">${item.fibo05}</span></span>
+          <span>Fibo 0.75: <span class="white-bold">${item.fibo075}</span></span>
+        </div>
+      `;
+      row.appendChild(card);
+    });
+
+    updateFiboNavButtons();
+  }
+
+  // Sol butona basınca 1 adım geriye gider
+  function stepFiboBack() {
+    const maxBack = Math.max(0, fiboHistory.length - MAX_FIBO_CARDS);
+    if (fiboBackOffset < maxBack) {
+      fiboBackOffset++;
+      renderFiboCards('left');
+    }
+  }
+
+  // Sağ butona basınca doğrudan en güncel canlı yere döner
+  function jumpFiboLive() {
+    fiboBackOffset = 0;
+    renderFiboCards('right');
+  }
+
   async function fetchFiboSignals() {
     try {
-      const res = await fetch(`${FIREBASE_URL}/fibo_sinyaller.json?orderBy="$key"&limitToLast=8`);
+      const res = await fetch(`${FIREBASE_URL}/fibo_sinyaller.json?orderBy="$key"&limitToLast=30`);
       const data = await res.json();
       if (!data) return;
 
-      const row = document.getElementById('fibo-row');
-      const waitingBox = document.getElementById('fibo-waiting');
-
+      let addedNew = false;
       Object.keys(data).forEach(key => {
         if (!seenFiboKeys.has(key)) {
           seenFiboKeys.add(key);
-          const item = data[key];
-
-          // İlk sinyal geldiğinde "FİBONACCİ TEMASI BEKLENİYOR" kutusunu kaldır
-          if (waitingBox && waitingBox.parentNode) {
-            waitingBox.remove();
-          }
-
-          const card = document.createElement('div');
-          card.className = 'fibo-card';
-          card.innerHTML = `
-            <div class="fibo-card-header">
-              <span class="fibo-title">${item.mesaj || (item.parite + ' ' + item.tf + ' ' + item.ratio + ' değdi')}</span>
-              <span class="time-text">${item.saat || getTimeNow()}</span>
-            </div>
-            <div class="fibo-chart-box">
-              <img class="fibo-chart-img" src="${item.grafik}" alt="${item.parite}">
-            </div>
-            <div class="fibo-levels-bar">
-              <span>Fibo 0.5: <span class="yellow-text">${item.fibo05}</span></span>
-              <span>Fibo 0.75: <span class="white-bold">${item.fibo075}</span></span>
-            </div>
-          `;
-
-          row.appendChild(card);
-          while (row.children.length > MAX_FIBO_CARDS) {
-            row.removeChild(row.firstChild);
+          fiboHistory.push(data[key]);
+          addedNew = true;
+          // Eğer kullanıcı geçmişe bakıyorsa pozisyonunu koru ki okurken ekran kaymasın
+          if (fiboBackOffset > 0) {
+            fiboBackOffset++;
           }
         }
       });
+
+      if (addedNew) {
+        if (fiboBackOffset === 0) {
+          renderFiboCards('right');
+        } else {
+          updateFiboNavButtons();
+        }
+      }
     } catch (e) {}
   }
 
