@@ -26,36 +26,27 @@
     overflow-y: auto;
   }
 
-  /* Özel Neon Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #050505;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #FACC15;
-    border-radius: 4px;
-  }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
 
   @keyframes spinNeon {
     to { --neon-angle: 360deg; }
   }
 
-  /* YANIP SÖNEN NEON IŞIK EFEKTİ */
   @keyframes neonBlinkGlow {
     0%, 100% {
       text-shadow:
         0 0 8px #FACC15,
         0 0 18px #FACC15,
-        0 0 30px #FFFFFF;
+        0 0 32px #FFFFFF;
       opacity: 1;
     }
     50% {
       text-shadow:
         0 0 2px rgba(250, 204, 21, 0.35),
         0 0 6px rgba(255, 255, 255, 0.2);
-      opacity: 0.52;
+      opacity: 0.55;
     }
   }
 
@@ -86,32 +77,54 @@
     background-color: #000000;
   }
 
-  /* 1. EN ÜST SABİT NEON BAŞLIK + TELEGRAM BUTONU */
+  /* 1. EN ÜST SABİT NEON ÇERÇEVE (BÜYÜTÜLMÜŞ & RESİM TAŞMAZ) */
   .top-brand-bar {
-    height: 48px;
+    height: 68px;
     flex-shrink: 0;
-    background: linear-gradient(90deg, #0a0800 0%, #141000 50%, #0a0800 100%);
-    border: 2px solid #FACC15;
-    border-radius: 10px;
-    padding: 0 16px;
+    background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%);
+    border: 2.5px solid #FACC15;
+    border-radius: 12px;
+    padding: 5px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative;
+    overflow: hidden;
     animation: neonBorderPulse 2.2s infinite ease-in-out;
   }
 
   .top-brand-spacer {
     width: 175px;
+    flex-shrink: 0;
+  }
+
+  .brand-center-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .brand-logo-img {
+    height: 52px;
+    width: 52px;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #FACC15;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.8), 0 0 18px rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+    background-color: #FFFFFF;
   }
 
   .top-brand-title {
     color: #FACC15;
-    font-size: 22px;
+    font-size: 27px;
     font-weight: 900;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
-    text-align: center;
+    white-space: nowrap;
     animation: neonBlinkGlow 2.2s infinite ease-in-out;
   }
   .top-brand-title span {
@@ -126,13 +139,14 @@
     border: 1.5px solid #FFFFFF;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 5px 12px;
+    padding: 7px 14px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.65);
     transition: all 0.2s ease;
+    flex-shrink: 0;
   }
   .tg-link-btn:hover {
     background: #FACC15;
@@ -142,8 +156,8 @@
     transform: scale(1.04);
   }
   .tg-icon {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     fill: currentColor;
   }
 
@@ -255,8 +269,8 @@
     width: 100%;
   }
   .news-gif {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     object-fit: cover;
     border-radius: 6px;
     border: 1.5px solid #FACC15;
@@ -308,7 +322,7 @@
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 500;
-    line-height: 1.28;
+    line-height: 1.25;
   }
   .white-bold {
     color: #FFFFFF;
@@ -727,10 +741,13 @@
 
 <!-- EKRAN 1: ANA YAYIN TERMİNALİ (1080P TAM EKRAN) -->
 <div class="screen-one">
-  <!-- 1. EN ÜSTTE SABİT YANIP SÖNEN NEON BAŞLIK + TELEGRAM YÖNLENDİRME -->
+  <!-- 1. EN ÜSTTE BÜYÜTÜLMÜŞ ÇERÇEVE + SOLDA deniz.jpg + BAŞLIK + TELEGRAM BUTONU -->
   <div class="top-brand-bar">
     <div class="top-brand-spacer"></div>
-    <div class="top-brand-title">D.A CONCEPT <span>DNZTRADE</span></div>
+    <div class="brand-center-group">
+      <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
+      <div class="top-brand-title">D.A CONCEPT <span>DNZTRADE</span></div>
+    </div>
     <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="tg-link-btn" title="Telegram Kanalına Git">
       <svg class="tg-icon" viewBox="0 0 24 24">
         <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -1011,7 +1028,6 @@
     } catch (e) {}
   }
 
-  // SEÇİLEN PARİTENİN LİKİDİTE HARİTASINI ÇİZME
   function renderLiquidityMap() {
     const selectEl = document.getElementById('liqmap-pair-select');
     const sym = selectEl.value || 'BTCUSDT';
@@ -1021,7 +1037,6 @@
     const p = info.rawPrice;
     const basePool = info.vol24h * 0.003;
 
-    // Kaldıraç kümelenmeleri: Üstte Short Liq bölgeleri (50x, 25x, 10x, 5x), Ortada Anlık Fiyat, Altta Long Liq bölgeleri
     const levels = [
       { label: '5x SHORT LIQ',   price: p * 1.185, usd: basePool * 1.55, type: 'short' },
       { label: '10x SHORT LIQ',  price: p * 1.092, usd: basePool * 1.85, type: 'short' },
