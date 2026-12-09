@@ -77,14 +77,14 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + SAĞ ÜST TAKVİM YAPRAĞI SAAT + BUTONLAR */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + ORTA KAYAN YAZI & BUTONLAR + SAĞ SAAT & VERİ TAKVİMİ */
   .top-brand-bar {
-    height: 146px;
+    height: 152px;
     flex-shrink: 0;
     background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%);
     border: 2.5px solid #FACC15;
     border-radius: 14px;
-    padding: 7px 14px;
+    padding: 8px 14px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -94,8 +94,8 @@
   }
 
   .brand-logo-square {
-    height: 128px;
-    width: 128px;
+    height: 132px;
+    width: 132px;
     flex-shrink: 0;
     border-radius: 12px;
     border: 2.5px solid #FACC15;
@@ -110,7 +110,7 @@
     display: block;
   }
 
-  .brand-right-column {
+  .brand-center-column {
     flex: 1;
     height: 100%;
     display: flex;
@@ -120,17 +120,9 @@
     padding: 2px 0;
   }
 
-  .brand-top-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 66px;
-  }
-
   .brand-marquee-zone {
-    flex: 1;
-    height: 64px;
+    width: 100%;
+    height: 76px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -147,7 +139,7 @@
 
   .brand-marquee-item {
     color: #FACC15;
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 900;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -168,39 +160,94 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* SAĞ ÜST: TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE */
-  .flip-clock-wrap {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background: #070707;
-    border: 1.5px solid #FACC15;
-    border-radius: 10px;
-    padding: 5px 9px;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
-    perspective: 500px;
-  }
-  .flip-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .flip-card {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(180deg, #1b1700 0%, #0c0c0c 49%, #000000 50%, #151200 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 7px;
+  .social-buttons-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 23px;
+    gap: 10px;
+    height: 48px;
+    border-top: 1px solid rgba(250, 204, 21, 0.25);
+    padding-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #0d0d0d;
+    border: 2px solid #FACC15;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .social-btn:hover {
+    background: #FACC15;
+    color: #000000;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 18px #FACC15, 0 0 26px #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .social-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  /* SAĞ SÜTUN: BÜYÜK TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL) + TAM ALTINDA VERİ TAKVİMİ */
+  .top-right-widget-col {
+    width: 222px;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .flip-clock-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #070707;
+    border: 1.5px solid #FACC15;
+    border-radius: 10px;
+    padding: 6px 8px 5px 8px;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+    perspective: 600px;
+  }
+  .flip-digits-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .flip-card {
+    position: relative;
+    width: 56px;
+    height: 54px;
+    background: linear-gradient(180deg, #1b1700 0%, #0c0c0c 49%, #000000 50%, #151200 100%);
+    border: 1.5px solid #FACC15;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
     font-weight: 900;
     color: #FACC15;
-    text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
-    box-shadow: 0 3px 8px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.2);
     transform-style: preserve-3d;
   }
   .flip-card::after {
@@ -226,71 +273,34 @@
   }
   .flip-sep {
     color: #FACC15;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 900;
-    margin-bottom: 10px;
   }
-  .flip-caption {
-    font-size: 8.5px;
-    font-weight: 800;
+  .tz-single-label {
+    font-size: 10px;
+    font-weight: 900;
     color: #FFFFFF;
-    letter-spacing: 0.8px;
-    margin-top: 2px;
-    opacity: 0.85;
+    letter-spacing: 1.4px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    opacity: 0.92;
   }
 
-  /* BUTONLAR SATIRI + EKONOMİK VERİ DROPDOWN */
-  .social-buttons-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    height: 50px;
-    border-top: 1px solid rgba(250, 204, 21, 0.25);
-    padding-top: 6px;
-    flex-wrap: wrap;
-  }
-
-  .social-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #0d0d0d;
-    border: 2px solid #FACC15;
-    color: #FFFFFF;
-    text-decoration: none;
-    padding: 6px 13px;
-    border-radius: 9px;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-    transition: all 0.2s ease;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .social-btn:hover {
-    background: #FACC15;
-    color: #000000;
-    border-color: #FFFFFF;
-    box-shadow: 0 0 18px #FACC15, 0 0 26px #FFFFFF;
-    transform: translateY(-1px);
-  }
-  .social-icon {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-  }
-
-  /* EKONOMİK VERİ TAKVİMİ AÇILIR PANELİ */
+  /* EKONOMİK VERİ TAKVİMİ (TAM SAATİN ALTINDA) */
   .econ-dropdown-wrap {
     position: relative;
-    display: inline-block;
+    width: 100%;
+  }
+  .econ-full-btn {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12.5px;
   }
   .econ-popover {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     right: 0;
     width: 390px;
     max-width: 92vw;
@@ -484,6 +494,7 @@
     flex-shrink: 0;
   }
 
+  /* GÖSTERGE IŞIKLARI (ÇAKARLI & SABİT) */
   .beacon {
     display: inline-block;
     width: 9px;
@@ -510,6 +521,25 @@
   @keyframes strobeFlash {
     0% { opacity: 1; transform: scale(1.2); }
     100% { opacity: 0.2; transform: scale(0.8); }
+  }
+
+  /* CANLI YAYIN İÇİN SABİT YEŞİL / SABİT KIRMIZI GÖSTERGE */
+  .steady-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .steady-green {
+    background-color: #00FF66;
+    box-shadow: 0 0 8px #00FF66, 0 0 14px #00FF66;
+  }
+  .steady-red {
+    background-color: #FF1E42;
+    box-shadow: 0 0 8px #FF1E42, 0 0 14px #FF1E42;
   }
 
   .row-top {
@@ -1045,7 +1075,7 @@
   }
   .btn-next-round:hover { background: #FFFFFF; }
 
-  /* 5. SAYFA ALTI: OBS CANLI YAYIN (TAM EKRAN & SES TUŞLU) + KAYITLI/ŞİFRELİ SOHBET & EMOJİ */
+  /* 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET & EMOJİ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -1144,7 +1174,6 @@
     height: 560px;
   }
 
-  /* YAYIN KUTUSU + ALT KONTROL ÇUBUĞU (SES ARTTIR/DÜŞÜR/SESSİZ + TAM EKRAN) */
   .stream-player-wrapper {
     flex: 1.85;
     background: #050505;
@@ -1247,7 +1276,6 @@
     opacity: 0.92;
   }
 
-  /* SAĞ: KAYITLI / ŞİFRELİ İZLEYİCİ SOHBETİ & EMOJİ PANELİ */
   .chat-box-container {
     flex: 1;
     background: #050505;
@@ -1316,7 +1344,6 @@
     line-height: 1.35;
   }
 
-  /* KULLANICI GİRİŞ / KAYIT KARTI */
   .chat-auth-box {
     margin-top: 8px;
     padding: 10px;
@@ -1362,7 +1389,6 @@
     outline: none;
   }
 
-  /* GİRİŞ YAPILMIŞ MESAJ YAZMA + EMOJİ ALANI */
   .chat-input-form {
     margin-top: 8px;
     padding-top: 8px;
@@ -1556,14 +1582,8 @@
       height: 86px;
     }
 
-    .brand-right-column {
+    .brand-center-column {
       width: 100%;
-      gap: 8px;
-    }
-
-    .brand-top-strip {
-      flex-direction: column;
-      height: auto;
       gap: 8px;
     }
 
@@ -1577,12 +1597,6 @@
       padding-right: 80px;
     }
 
-    .flip-card {
-      width: 38px;
-      height: 38px;
-      font-size: 19px;
-    }
-
     .social-buttons-row {
       height: auto;
       gap: 7px;
@@ -1591,6 +1605,18 @@
     .social-btn {
       padding: 6px 10px;
       font-size: 11.5px;
+    }
+
+    .top-right-widget-col {
+      width: 100%;
+      max-width: 260px;
+      gap: 8px;
+    }
+
+    .flip-card {
+      width: 52px;
+      height: 50px;
+      font-size: 26px;
     }
 
     .econ-popover {
@@ -1682,46 +1708,26 @@
 
 <!-- ÜST ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + SAĞ ÜST TAKVİM YAPRAĞI SAAT + BUTONLAR -->
+  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + ORTA KAYAN YAZI & BUTONLAR + SAĞ BÜYÜK SAAT (UTC+3 İSTANBUL) & VERİ TAKVİMİ -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
     </div>
 
-    <div class="brand-right-column">
-      <div class="brand-top-strip">
-        <div class="brand-marquee-zone">
-          <div class="brand-marquee-track">
-            <div class="brand-marquee-item">
-              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-            </div>
-            <div class="brand-marquee-item">
-              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-            </div>
-            <div class="brand-marquee-item">
-              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-            </div>
-            <div class="brand-marquee-item">
-              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-            </div>
+    <div class="brand-center-column">
+      <div class="brand-marquee-zone">
+        <div class="brand-marquee-track">
+          <div class="brand-marquee-item">
+            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
           </div>
-        </div>
-
-        <!-- SAĞ ÜST TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE -->
-        <div class="flip-clock-wrap" title="Canlı Türkiye Saati">
-          <div class="flip-unit">
-            <div id="flip-hour" class="flip-card">00</div>
-            <span class="flip-caption">SAAT</span>
+          <div class="brand-marquee-item">
+            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
           </div>
-          <span class="flip-sep">:</span>
-          <div class="flip-unit">
-            <div id="flip-min" class="flip-card">00</div>
-            <span class="flip-caption">DAKİKA</span>
+          <div class="brand-marquee-item">
+            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
           </div>
-          <span class="flip-sep">:</span>
-          <div class="flip-unit">
-            <div id="flip-sec" class="flip-card sec-card">00</div>
-            <span class="flip-caption">SANİYE</span>
+          <div class="brand-marquee-item">
+            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
           </div>
         </div>
       </div>
@@ -1748,31 +1754,46 @@
           <span>YOUTUBE EĞİTİM</span>
         </a>
 
-        <!-- TRADER VERİ TAKVİMİ BUTONU (VERİ OLUNCA KIRMIZI ÇAKARLI) -->
-        <div id="econ-dropdown-wrap" class="econ-dropdown-wrap" onmouseenter="openEconPopover(true)" onmouseleave="scheduleCloseEconPopover()">
-          <button id="btn-econ-calendar" class="social-btn" onclick="toggleEconPopover(event)">
-            <span id="econ-btn-beacon" class="beacon beacon-yellow" style="margin-right:2px;"></span>
-            <span>VERİ TAKVİMİ</span>
-          </button>
-
-          <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
-            <div class="econ-pop-header">
-              <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER</span>
-              <span class="badge" id="econ-today-badge">BUGÜN</span>
-            </div>
-            <div id="econ-events-list" class="econ-list"></div>
-          </div>
-        </div>
-
+        <!-- TRADER OYUNU (SARI ÇAKARSIZ SADE) -->
         <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
-          <span class="beacon beacon-yellow" style="margin-right:2px;"></span>
           <span>TRADER OYUNU</span>
         </button>
 
+        <!-- CANLI YAYIN & SOHBET (YAYIN VARSA SABİT YEŞİL, YOKSA SABİT KIRMIZI) -->
         <button class="social-btn" onclick="document.getElementById('live-stream-anchor').scrollIntoView({behavior:'smooth'})">
-          <span class="beacon beacon-red" style="margin-right:2px;"></span>
+          <span id="nav-live-dot" class="steady-dot steady-green"></span>
           <span>CANLI YAYIN &amp; SOHBET</span>
         </button>
+      </div>
+    </div>
+
+    <!-- SAĞ SÜTUN: BÜYÜK TAKVİM YAPRAĞI SAAT + UTC+3 İSTANBUL + TAM ALTINDA VERİ TAKVİMİ -->
+    <div class="top-right-widget-col">
+      <div class="flip-clock-wrap" title="Türkiye Saati (UTC+3 İstanbul)">
+        <div class="flip-digits-row">
+          <div id="flip-hour" class="flip-card">00</div>
+          <span class="flip-sep">:</span>
+          <div id="flip-min" class="flip-card">00</div>
+          <span class="flip-sep">:</span>
+          <div id="flip-sec" class="flip-card sec-card">00</div>
+        </div>
+        <div class="tz-single-label">UTC+3 • İSTANBUL</div>
+      </div>
+
+      <!-- TAM SAATİN ALTINDA VERİ TAKVİMİ BUTONU -->
+      <div id="econ-dropdown-wrap" class="econ-dropdown-wrap" onmouseenter="openEconPopover(true)" onmouseleave="scheduleCloseEconPopover()">
+        <button id="btn-econ-calendar" class="social-btn econ-full-btn" onclick="toggleEconPopover(event)">
+          <span id="econ-btn-beacon" class="beacon beacon-yellow" style="margin-right:2px;"></span>
+          <span>VERİ TAKVİMİ</span>
+        </button>
+
+        <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
+          <div class="econ-pop-header">
+            <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER</span>
+            <span class="badge" id="econ-today-badge">BUGÜN</span>
+          </div>
+          <div id="econ-events-list" class="econ-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1886,7 +1907,6 @@
 <div id="trader-game-anchor" class="trader-game-section">
   <div class="game-banner">
     <div class="game-title">
-      <span class="beacon beacon-yellow" style="width:13px; height:13px;"></span>
       <span>TRADER REFLEKS OYUNU • LONG MU SHORT MU?</span>
     </div>
     <div class="game-score-pills">
@@ -1928,11 +1948,11 @@
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: OBS CANLI YAYIN (SES + TAM EKRAN TUŞLU) + KAYITLI/ŞİFRELİ SOHBET -->
+<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
-      <span id="live-status-beacon" class="beacon beacon-yellow" style="width:13px; height:13px;"></span>
+      <span id="live-status-beacon" class="steady-dot steady-green" style="width:13px; height:13px;"></span>
       <span id="live-status-heading">D.A CONCEPT CANLI YAYIN &amp; İZLEYİCİ SOHBETİ</span>
     </div>
   </div>
@@ -1953,7 +1973,7 @@
     <div id="stream-player-wrapper" class="stream-player-wrapper">
       <div id="stream-player-box" class="stream-player-box">
         <div class="stream-offline-screen">
-          <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
+          <span class="steady-dot steady-red" style="width:16px; height:16px;"></span>
           <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
           <div class="offline-sub">
             Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
@@ -2086,14 +2106,21 @@
   }
 
   // =========================================================================
-  // 4. SAĞ ÜST TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE
+  // 4. SAĞ ÜST TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL)
   // =========================================================================
   let prevH = "", prevM = "", prevS = "";
   function updateFlipClock() {
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2, '0');
-    const m = String(now.getMinutes()).padStart(2, '0');
-    const s = String(now.getSeconds()).padStart(2, '0');
+    const parts = new Intl.DateTimeFormat('tr-TR', {
+      timeZone: 'Europe/Istanbul',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).formatToParts(new Date());
+
+    const h = (parts.find(p => p.type === 'hour') || {}).value || '00';
+    const m = (parts.find(p => p.type === 'minute') || {}).value || '00';
+    const s = (parts.find(p => p.type === 'second') || {}).value || '00';
 
     const elH = document.getElementById('flip-hour');
     const elM = document.getElementById('flip-min');
@@ -2135,7 +2162,6 @@
   }
 
   async function loadEconomicCalendar() {
-    // Yüksek etkili ABD/Global makro ekonomik takvim verileri (TradingView / ForexFactory akışı + yedek)
     let events = [];
     try {
       const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
@@ -2146,7 +2172,7 @@
           if (ev.impact === 'High' && ev.date && ev.date.startsWith(todayStr)) {
             const ts = new Date(ev.date).getTime();
             const dObj = new Date(ts);
-            const hhmm = dObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            const hhmm = dObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
             events.push({
               title: `${ev.country} — ${ev.title}`,
               timeStr: hhmm,
@@ -2159,7 +2185,6 @@
       }
     } catch (e) {}
 
-    // Firebase üzerinden admin tarafından eklenen özel verileri de çek
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
@@ -2180,7 +2205,6 @@
       }
     } catch (e) {}
 
-    // Eğer dış API boş dönerse standart önemli piyasa seans / veri kontrol listesini göster
     if (events.length === 0) {
       events = [
         { title: "ABD — İşsizlik Haklarından Yararlanma Başvuruları", timeStr: "16:30", timestamp: buildTodayDateAt(16, 30), forecast: "215K", previous: "213K" },
@@ -2220,7 +2244,7 @@
     });
   }
 
-  function openEconPopover(fromHover) {
+  function openEconPopover() {
     if (econCloseTimer) clearTimeout(econCloseTimer);
     document.getElementById('econ-popover').classList.add('open');
   }
@@ -2271,7 +2295,6 @@
   function getImminentEconEvent() {
     const now = Date.now();
     const twoHoursMs = 2 * 60 * 60 * 1000;
-    // Veriye 2 saat veya daha az kalmış (ve henüz 5 dk geçmemiş) ilk veriyi bul
     return todayEconEvents.find(ev => (ev.timestamp - now) <= twoHoursMs && (ev.timestamp - now) >= -5 * 60 * 1000) || null;
   }
 
@@ -2301,7 +2324,6 @@
         pinnedEl.className = 'pinned-econ-card';
         container.appendChild(pinnedEl);
       }
-      // Her zaman en alttaki (4.) kutucuk olarak sabit tut
       if (container.lastElementChild !== pinnedEl) {
         container.appendChild(pinnedEl);
       }
@@ -2326,7 +2348,7 @@
   }
 
   // =========================================================================
-  // 1. TÜRKÇE HABERLER (4. KUTU SABİTSE ÜSTTEKİ 3 KUTUDA AKAR)
+  // 1. TÜRKÇE HABERLER
   // =========================================================================
   async function loadAllTurkishNews() {
     const feeds = [
@@ -2394,7 +2416,7 @@
   }
 
   // =========================================================================
-  // YAYIN SES ARTTIR/DÜŞÜR/SESSİZ & TAM EKRAN KONTROLLERİ
+  // YAYIN SES & TAM EKRAN KONTROLLERİ
   // =========================================================================
   let isStreamMuted = false;
   let currentStreamVolume = 100;
@@ -2419,10 +2441,8 @@
 
     if (iframe && iframe.contentWindow) {
       try {
-        // VDO.Ninja API komutları
         iframe.contentWindow.postMessage({ mute: effectiveVol === 0 }, '*');
         iframe.contentWindow.postMessage({ volume: effectiveVol / 100 }, '*');
-        // YouTube Iframe API komutu (YouTube linki girilirse diye)
         iframe.contentWindow.postMessage(JSON.stringify({
           event: 'command',
           func: effectiveVol === 0 ? 'mute' : 'unMute',
@@ -2465,7 +2485,7 @@
   }
 
   // =========================================================================
-  // KULLANICI KAYIT / GİRİŞ (VERİTABANINA KAYIT) + EMOJİ + SOHBET
+  // KULLANICI KAYIT / GİRİŞ + EMOJİ + SOHBET
   // =========================================================================
   function initEmojiPicker() {
     const picker = document.getElementById('emoji-picker-box');
@@ -2946,7 +2966,7 @@
   }
 
   // =========================================================================
-  // GİZLİ YAYIN YÖNETİMİ
+  // GİZLİ YAYIN YÖNETİMİ (YAYIN VARSA SABİT YEŞİL, YOKSA SABİT KIRMIZI)
   // =========================================================================
   function toggleAdminBar() {
     document.getElementById('admin-control-bar').classList.toggle('open');
@@ -3003,14 +3023,16 @@
       const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`);
       const data = await res.json();
       const box = document.getElementById('stream-player-box');
-      const beacon = document.getElementById('live-status-beacon');
+      const bannerDot = document.getElementById('live-status-beacon');
+      const navDot = document.getElementById('nav-live-dot');
       const heading = document.getElementById('live-status-heading');
 
       const isLive = !data || data.aktif !== false;
       const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
 
       if (isLive && targetUrl) {
-        beacon.className = "beacon beacon-red";
+        bannerDot.className = "steady-dot steady-green";
+        navDot.className = "steady-dot steady-green";
         heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
 
         if (currentActiveStreamKey !== targetUrl) {
@@ -3025,13 +3047,14 @@
           `;
         }
       } else {
-        beacon.className = "beacon beacon-yellow";
+        bannerDot.className = "steady-dot steady-red";
+        navDot.className = "steady-dot steady-red";
         heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
         if (currentActiveStreamKey !== "OFFLINE") {
           currentActiveStreamKey = "OFFLINE";
           box.innerHTML = `
             <div class="stream-offline-screen">
-              <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
+              <span class="steady-dot steady-red" style="width:16px; height:16px;"></span>
               <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
               <div class="offline-sub">
                 Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
