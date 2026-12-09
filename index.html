@@ -8,7 +8,7 @@
   @property --neon-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #000; color: #FFF; font-family: 'Segoe UI', Roboto, Arial, sans-serif; width: 100%; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
-  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #050505; }
   ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
   @keyframes spinNeon { to { --neon-angle: 360deg; } }
@@ -190,17 +190,17 @@
   .btn-mute-sp { background: #FACC15; color: #000; }
   .btn-kick-sp { background: #FF1E42; color: #FFF; }
 
-  /* KULLANICI SESE ALINDIĞINDA AÇILAN GÖRÜNÜR MİNİ MİKROFON BAĞLANTI ÇUBUĞU */
-  .user-voice-live-bar { display: none; background: linear-gradient(90deg, #002b14 0%, #0a1400 100%); border-top: 1.5px solid #00FF66; padding: 6px 12px; flex-direction: column; gap: 6px; font-size: 12px; }
+  /* DOĞRUDAN MİKROFON BAĞLANTI ÇUBUĞU (&mic&novideo&autostart) */
+  .user-voice-live-bar { display: none; background: linear-gradient(90deg, #002b14 0%, #0a1400 100%); border-top: 1.5px solid #00FF66; padding: 6px 12px; flex-direction: column; gap: 5px; font-size: 12px; }
   .user-voice-live-bar.active { display: flex; }
   .user-voice-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .user-voice-mic-frame { width: 100%; height: 92px; border-radius: 7px; border: 1.5px solid #00FF66; overflow: hidden; background: #050505; }
+  .user-voice-mic-frame { width: 100%; height: 64px; border-radius: 7px; border: 1.5px solid #00FF66; overflow: hidden; background: #050505; }
   .user-voice-mic-frame iframe { width: 100%; height: 100%; border: none; display: block; }
 
-  /* ONAYLI KONUŞMACILARIN SESİNİ DİNLEYEN ALICI KATMAN (TARAYICI AUTOPLAY UYUMLU) */
+  /* ONAYLI KONUŞMACILARIN SESİNİ DİNLEYEN ALICI KATMAN */
   .voice-receiver-strip { display: none; background: #0b190f; border-top: 1px solid #00FF66; padding: 4px 12px; align-items: center; justify-content: space-between; font-size: 11.5px; color: #00FF66; }
   .voice-receiver-strip.active { display: flex; }
-  .voice-receiver-mini-box { width: 140px; height: 28px; overflow: hidden; border-radius: 4px; border: 1px solid #00FF66; }
+  .voice-receiver-mini-box { width: 160px; height: 32px; overflow: hidden; border-radius: 4px; border: 1px solid #00FF66; background: #000; }
   .voice-receiver-mini-box iframe { width: 100%; height: 100%; border: none; display: block; }
 
   .stream-and-chat-grid { display: flex; flex-direction: row; gap: 12px; height: 590px; }
@@ -221,25 +221,26 @@
   .offline-title { color: #FACC15; font-size: 24px; font-weight: 900; letter-spacing: 2px; }
   .offline-sub { color: #FFF; font-size: 15px; max-width: 540px; line-height: 1.5; opacity: .92; }
 
-  .chat-box-container { flex: 1; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 320px; position: relative; }
-  .chat-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.25); }
-  .chat-messages-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
-  .chat-msg-item { background: #0c0c0c; border: 1px solid rgba(250,204,21,.4); border-left: 3px solid #FACC15; border-radius: 6px; padding: 7px 10px; word-break: break-word; }
-  .chat-msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-  .chat-author { color: #FACC15; font-weight: 800; font-size: 13px; }
-  .admin-role-tag { background: #FF1E42; color: #FFF; font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
-  .chat-time { color: #AAA; font-size: 11px; }
+  /* SOHBET KUTUSU (MASAÜSTÜ & MOBİL KENDİ İÇİNDE KAYDIRMALI) */
+  .chat-box-container { flex: 1; height: 100%; max-height: 100%; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 320px; position: relative; overflow: hidden; }
+  .chat-header { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.25); }
+  .chat-messages-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; -webkit-overflow-scrolling: touch; }
+  .chat-msg-item { flex-shrink: 0; background: #0c0c0c; border: 1px solid rgba(250,204,21,.4); border-left: 3px solid #FACC15; border-radius: 6px; padding: 6px 9px; word-break: break-word; }
+  .chat-msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+  .chat-author { color: #FACC15; font-weight: 800; font-size: 12.5px; }
+  .admin-role-tag { background: #FF1E42; color: #FFF; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
+  .chat-time { color: #AAA; font-size: 10.5px; }
   .chat-del-btn { background: #FF1E42; color: #FFF; border: none; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
-  .chat-text { color: #FFF; font-size: 13.5px; line-height: 1.35; }
+  .chat-text { color: #FFF; font-size: 13px; line-height: 1.3; }
 
-  .chat-auth-box { margin-top: 8px; padding: 10px; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; display: flex; flex-direction: column; gap: 7px; }
+  .chat-auth-box { flex-shrink: 0; margin-top: 8px; padding: 9px; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; }
   .auth-tabs { display: flex; gap: 6px; }
   .auth-tab-btn { flex: 1; padding: 5px; border-radius: 5px; border: 1px solid #FACC15; background: #080808; color: #FACC15; font-size: 12px; font-weight: 800; cursor: pointer; }
   .auth-tab-btn.active { background: #FACC15; color: #000; }
   .auth-inputs-row { display: flex; gap: 6px; }
   .auth-field { flex: 1; min-width: 0; background: #060606; border: 1.5px solid rgba(250,204,21,.7); color: #FFF; padding: 7px 9px; border-radius: 6px; font-size: 12.5px; outline: none; }
 
-  .chat-input-form { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .chat-input-form { flex-shrink: 0; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 6px; position: relative; }
   .logged-user-strip { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #FFF; }
   .logout-mini-btn { background: transparent; border: 1px solid #FF1E42; color: #FF1E42; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .chat-send-row { display: flex; gap: 6px; align-items: center; }
@@ -259,27 +260,29 @@
   .modal-img-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .modal-bottom-info { width: 100%; max-width: 1450px; display: flex; justify-content: space-around; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #FFF; }
 
+  /* MOBİL GÖRÜNÜM (MESAJLAR KUTU İÇİNDE KAYAR, SAYFAYI UZATMAZ) */
   @media (max-width: 900px) {
     .master-screen { height: auto; min-height: 100vh; padding: 8px; gap: 10px; }
     .top-brand-bar { height: auto; flex-direction: column; padding: 10px; gap: 10px; }
-    .brand-logo-square { width: 86px; height: 86px; }
+    .brand-logo-square { width: 82px; height: 82px; }
     .brand-center-column { width: 100%; gap: 8px; }
-    .brand-marquee-zone { width: 100%; height: 40px; }
-    .brand-marquee-item { font-size: 22px; letter-spacing: 2px; padding-right: 80px; }
-    .social-buttons-row { height: auto; gap: 7px; padding-top: 8px; }
-    .social-btn, .visitor-stats-pill { padding: 6px 9px; font-size: 11px; }
+    .brand-marquee-zone { width: 100%; height: 38px; }
+    .brand-marquee-item { font-size: 21px; letter-spacing: 2px; padding-right: 80px; }
+    .social-buttons-row { height: auto; gap: 6px; padding-top: 8px; }
+    .social-btn, .visitor-stats-pill { padding: 5px 9px; font-size: 11px; }
     .top-right-widget-col { width: 100%; max-width: 260px; gap: 8px; }
     .econ-popover { right: auto; left: 50%; transform: translateX(-50%); width: 92vw; }
     .middle-three-row, .bottom-split-row, .game-arena, .stream-and-chat-grid { flex-direction: column; flex: none; height: auto; }
-    .neon-box { min-height: 310px; }
-    .liqmap-canvas-wrap { min-height: 250px; }
-    .edu-video-frame { min-height: 210px; }
-    .bottom-half { min-height: 360px; }
+    .neon-box { min-height: 300px; }
+    .liqmap-canvas-wrap { min-height: 240px; }
+    .edu-video-frame { min-height: 200px; }
+    .bottom-half { min-height: 340px; }
     .fibo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 155px); overflow-y: auto; }
-    .game-chart-panel { height: 280px; flex: none; }
-    .game-decision-panel, .chat-box-container { min-width: 0; width: 100%; }
-    .stream-player-wrapper { height: 390px; flex: none; }
-    .chat-box-container { height: 430px; }
+    .game-chart-panel { height: 260px; flex: none; }
+    .game-decision-panel { min-width: 0; width: 100%; }
+    .stream-player-wrapper { height: 340px; flex: none; }
+    .chat-box-container { min-width: 0; width: 100%; height: 380px !important; max-height: 380px !important; flex: none; overflow: hidden; }
+    .chat-messages-list { max-height: 240px; overflow-y: auto; }
   }
 </style>
 </head>
@@ -508,10 +511,10 @@
         </div>
       </div>
 
-      <!-- KULLANICI SESE ALINDIĞINDA AÇILAN GÖRÜNÜR MİKROFON BAĞLANTI ÇUBUĞU -->
+      <!-- KULLANICI SESE ALINDIĞINDA DOĞRUDAN MİKROFON BAĞLANTISI (&mic&novideo&autostart) -->
       <div id="user-voice-live-bar" class="user-voice-live-bar">
         <div class="user-voice-top-row">
-          <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ AŞAĞIDAN MİKROFON İZNİNİ VERİP START'A BASIN</span>
+          <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ MİKROFONUNUZ YAYINA BAĞLANIYOR...</span>
           <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
         </div>
         <div id="hidden-voice-iframe-host" class="user-voice-mic-frame"></div>
@@ -697,7 +700,7 @@
 
   window.addEventListener('beforeunload', () => { try { fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true }); } catch (e) {} });
 
-  // SESE KATILMA İSTEĞİ & ÇİFT YÖNLÜ SES AKTARIMI (YAYINCI + İZLEYİCİLER)
+  // SESE KATILMA İSTEĞİ & DOĞRUDAN MİKROFON BAĞLANTISI (&mic&novideo&autostart)
   let activeVoicePushUrl = "", activeVoiceReceiverSignature = "";
 
   function updateVoiceRoomReceivers(approvedItems) {
@@ -722,7 +725,7 @@
     strip.classList.add('active');
     label.textContent = "🔊 KONUŞANLAR: " + otherSpeakers.map(it => it.name).join(", ");
     const viewList = otherSpeakers.map(it => `sp_${encodeURIComponent(it.key)}`).join(",");
-    host.innerHTML = `<iframe id="voice-room-receiver-iframe" src="https://vdo.ninja/?view=${viewList}&cleanoutput&autoplay&transparent" allow="autoplay *; encrypted-media *"></iframe>`;
+    host.innerHTML = `<iframe id="voice-room-receiver-iframe" src="https://vdo.ninja/?view=${viewList}&cleanoutput&autostart&autoplay&transparent" allow="autoplay *; encrypted-media *"></iframe>`;
   }
 
   async function requestToJoinVoice() {
@@ -809,10 +812,11 @@
           btn.disabled = true;
           liveBar.classList.add('active');
 
-          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&webcam&novideo&audiodevice=1&autostart&cleanoutput&label=${encodeURIComponent(activeLoggedUser)}`;
+          // VDO.Ninja doğrudan mikrofon yayını (&mic&novideo&autostart — "Share your Camera" menüsü çıkmadan bağlanır)
+          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&mic&novideo&autostart&cleanoutput&label=${encodeURIComponent(activeLoggedUser)}`;
           if (activeVoicePushUrl !== pushUrl) {
             activeVoicePushUrl = pushUrl;
-            document.getElementById('hidden-voice-iframe-host').innerHTML = `<iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone *; autoplay *; camera *"></iframe>`;
+            document.getElementById('hidden-voice-iframe-host').innerHTML = `<iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone *; autoplay *"></iframe>`;
           }
 
           const mutedByAdmin = Boolean(myRecord.susturuldu);
@@ -821,7 +825,7 @@
             try { vIframe.contentWindow.postMessage({ mute: mutedByAdmin }, '*'); } catch (e) {}
           }
           statusText.style.color = mutedByAdmin ? "#FF1E42" : "#00FF66";
-          statusText.textContent = mutedByAdmin ? "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ" : "🎙️ MİKROFON İZNİNİ ONAYLAYIN VE KONUŞUN";
+          statusText.textContent = mutedByAdmin ? "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ" : "🎙️ MİKROFONUNUZ CANLI YAYINA BAĞLANDI";
         }
       }
 
