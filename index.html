@@ -77,7 +77,7 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + ORTA KAYAN YAZI & BUTONLAR + SAĞ SAAT & VERİ TAKVİMİ */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ */
   .top-brand-bar {
     height: 152px;
     flex-shrink: 0;
@@ -310,7 +310,6 @@
     opacity: 0.92;
   }
 
-  /* EKONOMİK VERİ TAKVİMİ (TAM SAATİN ALTINDA) */
   .econ-dropdown-wrap {
     position: relative;
     width: 100%;
@@ -1188,7 +1187,6 @@
     cursor: pointer;
   }
 
-  /* SADECE ADMİN GİRİŞ YAPINCA AÇILAN CANLI İZLEYİCİ & SES ODASI YÖNETİM PANELİ */
   .admin-stream-telemetry {
     display: none;
     background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%);
@@ -1237,7 +1235,6 @@
     border-radius: 4px;
   }
 
-  /* ADMİN SES İSTEKLERİ & AKTİF KONUŞMACILAR KUTUSU */
   .voice-requests-box {
     display: flex;
     flex-wrap: wrap;
@@ -1270,7 +1267,6 @@
   .btn-mute-sp { background: #FACC15; color: #000000; }
   .btn-kick-sp { background: #FF1E42; color: #FFFFFF; }
 
-  /* KULLANICI SESE KATILDIĞINDA GÖRÜNEN SES BAĞLANTI ÇUBUĞU */
   .user-voice-live-bar {
     display: none;
     background: linear-gradient(90deg, #002b14 0%, #0a1400 100%);
@@ -1315,6 +1311,7 @@
     height: 100%;
     border: none;
     display: block;
+    background: #000000;
   }
   .stream-controls-bar {
     min-height: 46px;
@@ -1868,7 +1865,6 @@
       </div>
 
       <div class="social-buttons-row">
-        <!-- TELEGRAM BUTONU SOLUNDA ANLIK VE TOPLAM ZİYARET -->
         <div class="visitor-stats-pill" title="Site Anlık ve Toplam Ziyaret Sayısı">
           <span>ANLIK: <span id="stat-online-visitors" class="v-num">1</span></span>
           <span class="v-divider">|</span>
@@ -1907,7 +1903,6 @@
       </div>
     </div>
 
-    <!-- SAĞ SÜTUN: BÜYÜK TAKVİM YAPRAĞI SAAT + UTC+3 İSTANBUL + TAM ALTINDA VERİ TAKVİMİ -->
     <div class="top-right-widget-col">
       <div class="flip-clock-wrap" title="Türkiye Saati (UTC+3 İstanbul)">
         <div class="flip-digits-row">
@@ -2000,7 +1995,7 @@
     </div>
   </div>
 
-  <!-- 3. ALT YARI: FİBO TEMAS TERMİNALİ + KESİŞİM SİNYAL BOTU -->
+  <!-- 3. ALT YARI -->
   <div class="bottom-split-row">
     <div class="bottom-half">
       <div class="half-header-bar">
@@ -2104,7 +2099,7 @@
     <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye Adı" style="width:170px;">
     <button class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
 
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:170px;">
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" placeholder="Yayın Linki..." style="flex:1; min-width:170px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
 
@@ -2126,6 +2121,7 @@
       <span class="badge" id="admin-voice-req-badge">0 İSTEK</span>
     </div>
     <div id="admin-voice-requests-list" class="voice-requests-box"></div>
+    <div id="admin-voice-listener-host" style="width:0; height:0; overflow:hidden; position:absolute;"></div>
   </div>
 
   <div class="stream-and-chat-grid">
@@ -2155,6 +2151,7 @@
           <input type="range" id="stream-volume-slider" class="volume-slider" min="0" max="100" value="100" oninput="setStreamVolume(this.value)">
           <button class="player-ctrl-btn" onclick="adjustStreamVolume(15)" title="Sesi Arttır">🔊 +</button>
           <span id="stream-volume-label" class="volume-pct">%100</span>
+          <button class="player-ctrl-btn" onclick="reloadStreamPlayer()" title="Yayın Akışını Yenile">↻ YENİLE</button>
         </div>
 
         <div class="audio-controls-group">
@@ -2220,7 +2217,7 @@
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
-  const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart";
+  const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent";
   const VOICE_ROOM_ID = "dnztrade_voice_r7geUW3H";
   const ADMIN_PASS = "dnz2026";
 
@@ -2298,7 +2295,7 @@
   }
 
   // =========================================================================
-  // ADMİN LİSTESİ YÖNETİMİ (KULLANICI GİRİŞ YAPINCA DİREKT ADMİN OLUR)
+  // ADMİN LİSTESİ YÖNETİMİ
   // =========================================================================
   async function syncAdminUsersList() {
     try {
@@ -2453,9 +2450,10 @@
 
   // =========================================================================
   // CANLI YAYIN SESE KATILMA İSTEĞİ & ADMİN ONAY / SUSTUR / AT SİSTEMİ
+  // (YAYIN HATTIYLA ÇAKIŞMAZ — AYRI GİZLİ SES ODASINDA ÇALIŞIR)
   // =========================================================================
   let activeVoicePushUrl = "";
-  let isUserServerMuted = false;
+  let adminVoiceRoomAttached = false;
 
   async function requestToJoinVoice() {
     if (!activeLoggedUser) {
@@ -2528,7 +2526,6 @@
       const res = await fetch(`${FIREBASE_URL}/ses_istekleri.json`);
       const data = await res.json();
 
-      // 1) Mevcut giriş yapmış kullanıcının ses odası durumunu kontrol et
       if (activeLoggedUser) {
         const myKey = activeLoggedUser.toLowerCase();
         const myRecord = data ? data[myKey] : null;
@@ -2559,7 +2556,6 @@
           }
 
           const mutedByAdmin = Boolean(myRecord.susturuldu);
-          isUserServerMuted = mutedByAdmin;
           const vIframe = document.getElementById('user-voice-push-iframe');
           if (vIframe && vIframe.contentWindow) {
             try {
@@ -2577,8 +2573,15 @@
         }
       }
 
-      // 2) Admin panelindeki istek ve konuşmacı listesini güncelle
       if (isAdminAuthenticated) {
+        // Admin giriş yaptığında ses odası dinleyicisini ayrı kanalda otomatik başlat
+        if (!adminVoiceRoomAttached) {
+          adminVoiceRoomAttached = true;
+          document.getElementById('admin-voice-listener-host').innerHTML = `
+            <iframe src="https://vdo.ninja/?room=${VOICE_ROOM_ID}&scene&cleanoutput&autostart" allow="autoplay"></iframe>
+          `;
+        }
+
         const reqListEl = document.getElementById('admin-voice-requests-list');
         const badgeEl = document.getElementById('admin-voice-req-badge');
         reqListEl.innerHTML = '';
@@ -2662,14 +2665,13 @@
   }
 
   // =========================================================================
-  // 3. EKONOMİK VERİ TAKVİMİ (YAZ/KIŞ SAATİ & UTC+3 İSTANBUL DÜZELTMELİ)
+  // 3. EKONOMİK VERİ TAKVİMİ (UTC+3 İSTANBUL DÜZELTMELİ)
   // =========================================================================
   let todayEconEvents = [];
   let econCloseTimer = null;
 
-  // İstanbul saatine (UTC+3) göre bugünün belirli saat:dakikasının gerçek timestamp değerini üretir
   function buildIstanbulTimestamp(hour, minute) {
-    const todayIso = getTodayKeyIstanbul(); // YYYY-MM-DD (Europe/Istanbul)
+    const todayIso = getTodayKeyIstanbul();
     const hh = String(hour).padStart(2, '0');
     const mm = String(minute).padStart(2, '0');
     return new Date(`${todayIso}T${hh}:${mm}:00+03:00`).getTime();
@@ -2694,7 +2696,6 @@
       if (Array.isArray(data)) {
         data.forEach(ev => {
           if (ev.impact === 'High' && ev.date) {
-            // Dış feed kış saati/UTC offset farkı nedeniyle 1 saat geri gelebildiği için +1 saat (3600000 ms) kalibrasyonu uygulanır
             const rawTs = new Date(ev.date).getTime();
             const correctedTs = rawTs + 60 * 60 * 1000;
             const evDayIstanbul = new Intl.DateTimeFormat('en-CA', {
@@ -2718,7 +2719,6 @@
       }
     } catch (e) {}
 
-    // Admin tarafından eklenen özel veriler (doğrudan İstanbul saatiyle)
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
@@ -2955,7 +2955,7 @@
   }
 
   // =========================================================================
-  // YAYIN SES & TAM EKRAN KONTROLLERİ
+  // YAYIN SES & TAM EKRAN & YENİLEME KONTROLLERİ
   // =========================================================================
   let isStreamMuted = false;
   let currentStreamVolume = 100;
@@ -3013,6 +3013,11 @@
     setStreamVolume(next);
   }
 
+  function reloadStreamPlayer() {
+    currentActiveStreamKey = "";
+    fetchLiveStreamStatus();
+  }
+
   function toggleStreamFullscreen() {
     const wrapper = document.getElementById('stream-player-wrapper');
     if (!document.fullscreenElement) {
@@ -3024,7 +3029,7 @@
   }
 
   // =========================================================================
-  // KULLANICI KAYIT / GİRİŞ (VERİTABANINA KAYIT) + EMOJİ + SOHBET
+  // KULLANICI KAYIT / GİRİŞ + EMOJİ + SOHBET
   // =========================================================================
   function initEmojiPicker() {
     const picker = document.getElementById('emoji-picker-box');
@@ -3561,7 +3566,9 @@
 
   function resolveEmbedUrl(rawInput) {
     const clean = (rawInput || "").trim() || DEFAULT_VDO_VIEW_URL;
-    if (clean.includes("vdo.ninja")) return clean;
+    if (clean.includes("vdo.ninja")) {
+      return clean.includes("autoplay") ? clean : clean + "&autoplay&transparent";
+    }
     if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
       return `https://www.youtube.com/embed/${clean}?autoplay=1&enablejsapi=1&rel=0`;
     }
@@ -3593,6 +3600,7 @@
       })
     });
 
+    currentActiveStreamKey = "";
     fetchLiveStreamStatus();
     fetchChatMessages();
     syncVisitorPresenceAndStats();
@@ -3609,7 +3617,10 @@
       const heading = document.getElementById('live-status-heading');
 
       const isLive = !data || data.aktif !== false;
-      const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
+      let targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
+      if (targetUrl.includes("vdo.ninja") && !targetUrl.includes("autoplay")) {
+        targetUrl += "&autoplay&transparent";
+      }
 
       if (isLive && targetUrl) {
         bannerDot.className = "steady-dot steady-green";
@@ -3622,7 +3633,7 @@
             <iframe
               src="${targetUrl}"
               title="D.A Concept Canlı Yayın"
-              allow="autoplay; camera; microphone; fullscreen; picture-in-picture; display-capture"
+              allow="autoplay; camera; microphone; fullscreen; picture-in-picture; display-capture; encrypted-media"
               allowfullscreen>
             </iframe>
           `;
