@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D.A CONCEPT DNZTRADE — Canlı Terminal, Yayın & Sohbet</title>
+<title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <style>
   @property --neon-angle {
     syntax: '<angle>';
@@ -77,7 +77,7 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + SADE TG / TT / YT BUTONLARI */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + BUTONLAR */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -165,7 +165,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 14px;
     height: 50px;
     border-top: 1px solid rgba(250, 204, 21, 0.25);
     padding-top: 6px;
@@ -174,16 +174,16 @@
   .social-btn {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     background: #0d0d0d;
     border: 2px solid #FACC15;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 7px 20px;
+    padding: 7px 16px;
     border-radius: 9px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
     cursor: pointer;
@@ -196,8 +196,8 @@
     transform: translateY(-1px);
   }
   .social-icon {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     fill: currentColor;
   }
 
@@ -664,7 +664,225 @@
     flex-shrink: 0;
   }
 
-  /* 4. SAYFA ALTI: CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
+  /* 4. TRADERLAR İÇİN GRAFİK TAHMİN OYUNU (LONG MU SHORT MU?) */
+  .trader-game-section {
+    width: 100%;
+    padding: 14px 10px 6px 10px;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .game-banner {
+    height: 54px;
+    background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
+    border: 2px solid #FACC15;
+    border-radius: 10px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: neonBorderPulse 2.3s infinite ease-in-out;
+  }
+  .game-title {
+    color: #FACC15;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    animation: neonBlinkGlow 2.3s infinite ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .game-score-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .score-pill {
+    background: #0d0d0d;
+    border: 1.5px solid #FACC15;
+    color: #FFFFFF;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .score-pill span { color: #FACC15; }
+
+  .game-arena {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    height: 450px;
+  }
+
+  .game-chart-panel {
+    flex: 1.85;
+    background: #060606;
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+    position: relative;
+  }
+  .game-canvas-box {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: #090909;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  #game-chart-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .game-decision-panel {
+    flex: 1;
+    min-width: 320px;
+    background: #060606;
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+  }
+
+  .game-question-box {
+    background: #0e0b00;
+    border: 1.5px solid rgba(250, 204, 21, 0.5);
+    border-radius: 9px;
+    padding: 14px;
+    text-align: center;
+  }
+  .game-question-title {
+    color: #FACC15;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .game-question-sub {
+    color: #FFFFFF;
+    font-size: 13.5px;
+    line-height: 1.45;
+    opacity: 0.9;
+  }
+
+  .game-action-buttons {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .btn-trade-choice {
+    flex: 1;
+    height: 62px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: 2px solid #FFFFFF;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+  .btn-trade-choice:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  .btn-long {
+    background: linear-gradient(180deg, #00c853 0%, #007e33 100%);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(0, 230, 118, 0.5);
+  }
+  .btn-long:hover:not(:disabled) {
+    background: #00e676;
+    color: #000000;
+    box-shadow: 0 0 24px #00e676;
+    transform: translateY(-2px);
+  }
+  .btn-short {
+    background: linear-gradient(180deg, #ff1744 0%, #b71c1c 100%);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 30, 66, 0.5);
+  }
+  .btn-short:hover:not(:disabled) {
+    background: #ff5252;
+    color: #000000;
+    box-shadow: 0 0 24px #ff1e42;
+    transform: translateY(-2px);
+  }
+
+  .game-result-card {
+    flex: 1;
+    min-height: 0;
+    background: #0b0b0b;
+    border: 1.5px solid #2c2c2c;
+    border-radius: 9px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .game-result-card.win {
+    background: radial-gradient(circle at center, #002912 0%, #060606 85%);
+    border: 2px solid #00E676;
+    box-shadow: 0 0 18px rgba(0, 230, 118, 0.45);
+  }
+  .game-result-card.lose {
+    background: radial-gradient(circle at center, #2d050c 0%, #060606 85%);
+    border: 2px solid #FF1E42;
+    box-shadow: 0 0 18px rgba(255, 30, 66, 0.45);
+  }
+  .result-headline {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .win .result-headline { color: #00E676; text-shadow: 0 0 12px rgba(0, 230, 118, 0.7); }
+  .lose .result-headline { color: #FF1E42; text-shadow: 0 0 12px rgba(255, 30, 66, 0.7); }
+
+  .result-reason {
+    color: #FFFFFF;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .btn-next-round {
+    margin-top: 10px;
+    width: 100%;
+    height: 44px;
+    background: #FACC15;
+    color: #000000;
+    border: 2px solid #FFFFFF;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+  }
+  .btn-next-round:hover {
+    background: #FFFFFF;
+  }
+
+  /* 5. SAYFA ALTI: CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -698,7 +916,7 @@
     gap: 10px;
   }
 
-  /* DIŞARIDAN FARK EDİLMEYEN GİZLİ ADMİN ERİŞİM NOKTASI (EN SAĞ ALT KÖŞEDE) */
+  /* DIŞARIDAN FARK EDİLMEYEN GİZLİ ADMİN ERİŞİM NOKTASI */
   .stealth-admin-trigger {
     position: fixed;
     right: 4px;
@@ -725,9 +943,7 @@
     flex-wrap: wrap;
     box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
   }
-  .admin-control-bar.open {
-    display: flex;
-  }
+  .admin-control-bar.open { display: flex; }
   .admin-input {
     background: #050505;
     border: 1.5px solid #FACC15;
@@ -919,9 +1135,7 @@
     cursor: pointer;
     transition: background 0.2s ease;
   }
-  .chat-send-btn:hover {
-    background: #FFFFFF;
-  }
+  .chat-send-btn:hover { background: #FFFFFF; }
 
   /* TAM EKRAN FİBO GRAFİK MODAL */
   .fullscreen-modal {
@@ -1003,7 +1217,7 @@
 
 <!-- ÜST 100VH ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + SADE TG, TT, YT BUTONLARI -->
+  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + BUTONLAR -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -1048,6 +1262,11 @@
           </svg>
           <span>YOUTUBE EĞİTİM</span>
         </a>
+
+        <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
+          <span class="beacon beacon-yellow" style="margin-right:2px;"></span>
+          <span>TRADER OYUNU</span>
+        </button>
 
         <button class="social-btn" onclick="document.getElementById('live-stream-anchor').scrollIntoView({behavior:'smooth'})">
           <span class="beacon beacon-red" style="margin-right:2px;"></span>
@@ -1162,7 +1381,55 @@
   </div>
 </div>
 
-<!-- 4. SAYFA ALTI: YOUTUBE CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
+<!-- 4. TRADERLAR İÇİN GERÇEK GRAFİK TAHMİN OYUNU (LONG MU SHORT MU?) -->
+<div id="trader-game-anchor" class="trader-game-section">
+  <div class="game-banner">
+    <div class="game-title">
+      <span class="beacon beacon-yellow" style="width:13px; height:13px;"></span>
+      <span>TRADER REFLEKS OYUNU • LONG MU SHORT MU?</span>
+    </div>
+    <div class="game-score-pills">
+      <div class="score-pill">SKOR: <span id="game-score-val">0</span></div>
+      <div class="score-pill">DOĞRU: <span id="game-win-val">0</span></div>
+      <div class="score-pill">YANLIŞ: <span id="game-lose-val">0</span></div>
+    </div>
+  </div>
+
+  <div class="game-arena">
+    <!-- SOL: GERÇEK KESİLMİŞ MUM GRAFİĞİ -->
+    <div class="game-chart-panel">
+      <div class="game-canvas-box">
+        <canvas id="game-chart-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- SAĞ: KARAR BUTONLARI & SONUÇ / TEKNİK SEBEP EKRANI -->
+    <div class="game-decision-panel">
+      <div class="game-question-box">
+        <div id="game-pair-badge" class="game-question-title">YÜKLENİYOR...</div>
+        <div class="game-question-sub">
+          Gerçek piyasa grafiği tam karar noktasında kesildi. Mum yapısına, destek/direnç ve likidite bölgelerine göre sıradaki hareket ne olur?
+        </div>
+      </div>
+
+      <div class="game-action-buttons">
+        <button id="btn-guess-long" class="btn-trade-choice btn-long" onclick="submitGameGuess('LONG')">LONG ▲</button>
+        <button id="btn-guess-short" class="btn-trade-choice btn-short" onclick="submitGameGuess('SHORT')">SHORT ▼</button>
+      </div>
+
+      <div id="game-result-card" class="game-result-card">
+        <div class="result-headline" style="color:#FACC15;">KARARINI VER</div>
+        <div class="result-reason">
+          Yukarıdaki <b>LONG</b> veya <b>SHORT</b> butonlarından birine bas; kesilen gerçek mumlar açılsın ve sonucunu gör!
+        </div>
+      </div>
+
+      <button class="btn-next-round" onclick="startNewGameRound()">YENİ GERÇEK GRAFİK GETİR ↻</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SAYFA ALTI: YOUTUBE CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -1171,7 +1438,7 @@
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEDEKİ GİZLİ NOKTAYA ÇİFT TIKLAYINCA VEYA CTRL+ALT+A İLE AÇILIR) -->
+  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU -->
   <div id="admin-control-bar" class="admin-control-bar">
     <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:140px;">
     <input type="text" id="yt-live-url-input" class="admin-input" placeholder="YouTube Liste Dışı Yayın Linki veya Video ID..." style="flex:1; min-width:260px;">
@@ -1180,7 +1447,6 @@
   </div>
 
   <div class="stream-and-chat-grid">
-    <!-- SOL: YOUTUBE CANLI YAYIN EKRANI -->
     <div id="stream-player-box" class="stream-player-box">
       <div class="stream-offline-screen">
         <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
@@ -1191,7 +1457,6 @@
       </div>
     </div>
 
-    <!-- SAĞ: 7/24 İZLEYİCİ YORUMLARI & CANLI SOHBET -->
     <div class="chat-box-container">
       <div class="chat-header">
         <span class="box-title">İZLEYİCİ SOHBETİ &amp; YORUMLAR</span>
@@ -1211,7 +1476,7 @@
   </div>
 </div>
 
-<!-- EN SAĞ ALT KÖŞEDE GÖRÜNMEZ GİZLİ TETİKLEYİCİ (ÇİFT TIKLA) -->
+<!-- EN SAĞ ALT KÖŞEDE GÖRÜNMEZ GİZLİ TETİKLEYİCİ -->
 <button class="stealth-admin-trigger" ondblclick="toggleAdminBar()" tabindex="-1" aria-hidden="true">.</button>
 
 <!-- TAM EKRAN FİBO GRAFİK PENCERESİ -->
@@ -1228,7 +1493,7 @@
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
-  const ADMIN_PASS = "dnztrade*2026";
+  const ADMIN_PASS = "dnz2026";
 
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
   const MAX_NEWS = 4;
@@ -1276,10 +1541,305 @@
       .replace(/"/g, "&quot;");
   }
 
-  // --- GİZLİ YAYIN YÖNETİMİ (SAĞ ALT KÖŞE ÇİFT TIKLAMA VEYA CTRL+ALT+A) ---
+  // =========================================================================
+  // TRADER REFLEKS OYUNU (GERÇEK GRAFİK KESİTİ -> LONG MU SHORT MU?)
+  // =========================================================================
+  const GAME_SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "AVAXUSDT", "DOGEUSDT", "SUIUSDT", "LINKUSDT", "ARBUSDT"];
+  const GAME_TIMEFRAMES = ["15m", "1h", "4h"];
+
+  let gameState = {
+    symbol: "BTCUSDT",
+    tf: "1h",
+    visibleCandles: [],
+    hiddenCandles: [],
+    revealedCount: 0,
+    actualDirection: "LONG",
+    reasonText: "",
+    answered: false,
+    score: 0,
+    wins: 0,
+    losses: 0
+  };
+
+  function analyzeTechnicalReason(visible, hidden, actualDir) {
+    const cutCandle = visible[visible.length - 1];
+    const entryPrice = cutCandle.close;
+    const recentSlice = visible.slice(-25);
+    const swingHigh = Math.max(...recentSlice.map(c => c.high));
+    const swingLow = Math.min(...recentSlice.map(c => c.low));
+    const range = swingHigh - swingLow || 1;
+    const fiboPosition = (swingHigh - entryPrice) / range; // 0 = tepe, 1 = dip
+
+    const last3 = visible.slice(-3);
+    const greenStreak = last3.every(c => c.close > c.open);
+    const redStreak = last3.every(c => c.close < c.open);
+
+    const endPrice = hidden[hidden.length - 1].close;
+    const pctMove = (((endPrice - entryPrice) / entryPrice) * 100).toFixed(2);
+
+    if (actualDir === "LONG") {
+      if (fiboPosition >= 0.65) {
+        return `Fiyat Fibonacci 0.618 - 0.75 derin düzeltme ve destek bölgesine (${formatPrice(swingLow)}) çekilip likiditeyi topladıktan sonra %${Math.abs(pctMove)} yükseldi.`;
+      }
+      if (redStreak) {
+        return `Arka arkaya gelen satış mumları destek bölgesinde alıcılarla karşılaştı (ayı tuzağı) ve fiyat buradan sert tepki vererek %${Math.abs(pctMove)} yukarı kırdı.`;
+      }
+      return `Yükselen dip yapısı korundu ve direnç üzerindeki short likidasyonu hedeflenerek fiyat %${Math.abs(pctMove)} yukarı yönlü hareket etti.`;
+    } else {
+      if (fiboPosition <= 0.35) {
+        return `Fiyat direnç / Fibonacci tepesine (${formatPrice(swingHigh)}) yaklaşıp üst likiditeyi aldıktan sonra satıcı baskısıyla %${Math.abs(pctMove)} düştü.`;
+      }
+      if (greenStreak) {
+        return `Hızlı yükseliş mumları direnç bölgesinde alıcı yorgunluğu (boğa tuzağı) oluşturdu ve fiyat sert red yiyerek %${Math.abs(pctMove)} geri çekildi.`;
+      }
+      return `Alçalan tepe yapısı bozulmadı ve destek altındaki long stopları temizlenerek fiyat %${Math.abs(pctMove)} aşağı kırıldı.`;
+    }
+  }
+
+  async function startNewGameRound() {
+    document.getElementById('btn-guess-long').disabled = true;
+    document.getElementById('btn-guess-short').disabled = true;
+
+    const resultCard = document.getElementById('game-result-card');
+    resultCard.className = 'game-result-card';
+    resultCard.innerHTML = `
+      <div class="result-headline" style="color:#FACC15;">GRAFİK HAZIRLANIYOR...</div>
+      <div class="result-reason">Gerçek geçmiş piyasa verisinden yeni bir karar anı kesiliyor.</div>
+    `;
+
+    const sym = GAME_SYMBOLS[Math.floor(Math.random() * GAME_SYMBOLS.length)];
+    const tf = GAME_TIMEFRAMES[Math.floor(Math.random() * GAME_TIMEFRAMES.length)];
+
+    try {
+      const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=250`);
+      const klines = await res.json();
+      if (!Array.isArray(klines) || klines.length < 100) return;
+
+      const parsed = klines.map(k => ({
+        open: parseFloat(k[1]),
+        high: parseFloat(k[2]),
+        low: parseFloat(k[3]),
+        close: parseFloat(k[4])
+      }));
+
+      // Rastgele geçmiş bir kesit seç (42 mum görünür, sonraki 16 mum gizli)
+      const visibleLen = 42;
+      const hiddenLen = 16;
+      const maxStart = parsed.length - (visibleLen + hiddenLen) - 5;
+      const startIdx = Math.floor(Math.random() * Math.max(1, maxStart));
+
+      const visible = parsed.slice(startIdx, startIdx + visibleLen);
+      const hidden = parsed.slice(startIdx + visibleLen, startIdx + visibleLen + hiddenLen);
+
+      const entryClose = visible[visible.length - 1].close;
+      const futureClose = hidden[hidden.length - 1].close;
+      const actualDir = futureClose >= entryClose ? "LONG" : "SHORT";
+      const reason = analyzeTechnicalReason(visible, hidden, actualDir);
+
+      gameState = {
+        ...gameState,
+        symbol: sym,
+        tf: tf,
+        visibleCandles: visible,
+        hiddenCandles: hidden,
+        revealedCount: 0,
+        actualDirection: actualDir,
+        reasonText: reason,
+        answered: false
+      };
+
+      document.getElementById('game-pair-badge').textContent = `${sym} • ${tf.toUpperCase()} KESİTİ`;
+      document.getElementById('btn-guess-long').disabled = false;
+      document.getElementById('btn-guess-short').disabled = false;
+
+      resultCard.innerHTML = `
+        <div class="result-headline" style="color:#FACC15;">KARARINI VER</div>
+        <div class="result-reason">
+          Sarı dikey kesim çizgisinden sonra fiyat ne tarafa gider? <b>LONG</b> veya <b>SHORT</b> seç!
+        </div>
+      `;
+
+      drawGameChartCanvas();
+    } catch (e) {}
+  }
+
+  function submitGameGuess(userChoice) {
+    if (gameState.answered) return;
+    gameState.answered = true;
+
+    document.getElementById('btn-guess-long').disabled = true;
+    document.getElementById('btn-guess-short').disabled = true;
+
+    // Gizlenen mumları tek tek animasyonla aç
+    const revealTimer = setInterval(() => {
+      if (gameState.revealedCount < gameState.hiddenCandles.length) {
+        gameState.revealedCount++;
+        drawGameChartCanvas();
+      } else {
+        clearInterval(revealTimer);
+        showGameOutcome(userChoice);
+      }
+    }, 65);
+  }
+
+  function showGameOutcome(userChoice) {
+    const isWin = userChoice === gameState.actualDirection;
+    const resultCard = document.getElementById('game-result-card');
+
+    if (isWin) {
+      gameState.wins++;
+      gameState.score += 100;
+      resultCard.className = 'game-result-card win';
+      resultCard.innerHTML = `
+        <div class="result-headline">TEBRİKLER! DOĞRU TAHMİN (+100)</div>
+        <div class="result-reason">
+          <b>Gerçek Yön: ${gameState.actualDirection}</b><br>
+          ${gameState.reasonText}
+        </div>
+      `;
+    } else {
+      gameState.losses++;
+      gameState.score = Math.max(0, gameState.score - 50);
+      resultCard.className = 'game-result-card lose';
+      resultCard.innerHTML = `
+        <div class="result-headline">KAYBETTİN! YANLIŞ YÖN</div>
+        <div class="result-reason">
+          Sen <b>${userChoice}</b> dedin ama piyasa <b>${gameState.actualDirection}</b> yönüne gitti.<br>
+          <b>Sebebi:</b> ${gameState.reasonText}
+        </div>
+      `;
+    }
+
+    document.getElementById('game-score-val').textContent = gameState.score;
+    document.getElementById('game-win-val').textContent = gameState.wins;
+    document.getElementById('game-lose-val').textContent = gameState.losses;
+  }
+
+  function drawGameChartCanvas() {
+    const canvas = document.getElementById('game-chart-canvas');
+    if (!canvas || gameState.visibleCandles.length === 0) return;
+
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width;
+    const H = rect.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const totalSlots = gameState.visibleCandles.length + gameState.hiddenCandles.length;
+    const shownCandles = [
+      ...gameState.visibleCandles,
+      ...gameState.hiddenCandles.slice(0, gameState.revealedCount)
+    ];
+
+    let minP = Math.min(...shownCandles.map(c => c.low));
+    let maxP = Math.max(...shownCandles.map(c => c.high));
+    const pad = (maxP - minP) * 0.1 || 1;
+    minP -= pad;
+    maxP += pad;
+
+    const leftPad = 14;
+    const rightPad = 76;
+    const topPad = 26;
+    const botPad = 16;
+    const plotW = W - leftPad - rightPad;
+    const plotH = H - topPad - botPad;
+
+    const priceToY = (p) => topPad + ((maxP - p) / (maxP - minP)) * plotH;
+
+    // Arka plan ızgara ve sağ fiyat ekseni
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#AAAAAA';
+    ctx.font = 'bold 10.5px Segoe UI';
+    for (let i = 0; i <= 5; i++) {
+      const y = topPad + (plotH / 5) * i;
+      const pVal = maxP - ((maxP - minP) / 5) * i;
+      ctx.beginPath();
+      ctx.moveTo(leftPad, y);
+      ctx.lineTo(W - rightPad, y);
+      ctx.stroke();
+      ctx.fillText(formatPrice(pVal), W - rightPad + 6, y + 3.5);
+    }
+
+    const step = plotW / totalSlots;
+    const candleW = Math.max(4, step * 0.65);
+    const cutX = leftPad + gameState.visibleCandles.length * step;
+
+    // Sağdaki gizli / gelecek bölgesi arka planı
+    ctx.fillStyle = gameState.revealedCount > 0 ? 'rgba(250, 204, 21, 0.05)' : 'rgba(255, 255, 255, 0.03)';
+    ctx.fillRect(cutX, topPad, W - rightPad - cutX, plotH);
+
+    // Mumları çiz
+    shownCandles.forEach((c, idx) => {
+      const x = leftPad + idx * step + 2;
+      const yOpen = priceToY(c.open);
+      const yClose = priceToY(c.close);
+      const yHigh = priceToY(c.high);
+      const yLow = priceToY(c.low);
+      const isUp = c.close >= c.open;
+
+      ctx.strokeStyle = isUp ? '#00E676' : '#FF1E42';
+      ctx.fillStyle = isUp ? '#00E676' : '#FF1E42';
+      ctx.lineWidth = 1.3;
+
+      ctx.beginPath();
+      ctx.moveTo(x + candleW / 2, yHigh);
+      ctx.lineTo(x + candleW / 2, yLow);
+      ctx.stroke();
+
+      const bodyTop = Math.min(yOpen, yClose);
+      const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+      ctx.fillRect(x, bodyTop, candleW, bodyH);
+    });
+
+    // Karar (Kesim) Dikey Neon Çizgisi
+    ctx.strokeStyle = '#FACC15';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cutX, topPad);
+    ctx.lineTo(cutX, H - botPad);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Kesim noktası giriş fiyatı çizgisi
+    const entryP = gameState.visibleCandles[gameState.visibleCandles.length - 1].close;
+    const entryY = priceToY(entryP);
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(leftPad, entryY);
+    ctx.lineTo(W - rightPad, entryY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FACC15';
+    ctx.fillRect(W - rightPad + 2, entryY - 9, rightPad - 4, 18);
+    ctx.fillStyle = '#000000';
+    ctx.font = '900 10.5px Segoe UI';
+    ctx.fillText(formatPrice(entryP), W - rightPad + 6, entryY + 3.5);
+
+    if (gameState.revealedCount === 0) {
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '900 18px Segoe UI';
+      ctx.fillText('? ? ?', cutX + (W - rightPad - cutX) / 2 - 22, topPad + plotH / 2);
+    }
+
+    ctx.fillStyle = '#FACC15';
+    ctx.font = '800 12px Segoe UI';
+    ctx.fillText(`GERÇEK GRAFİK KESİTİ • ${gameState.symbol} (${gameState.tf.toUpperCase()}) — SARI ÇİZGİDEN SONRASI NE OLUR?`, leftPad, 17);
+  }
+
+  // =========================================================================
+  // GİZLİ YAYIN YÖNETİMİ & SOHBET
+  // =========================================================================
   function toggleAdminBar() {
-    const bar = document.getElementById('admin-control-bar');
-    bar.classList.toggle('open');
+    document.getElementById('admin-control-bar').classList.toggle('open');
   }
 
   document.addEventListener('keydown', (e) => {
@@ -1371,7 +1931,6 @@
     } catch (e) {}
   }
 
-  // --- 7/24 İZLEYİCİ YORUMLARI & SOHBET ---
   let lastSendTime = 0;
   async function submitViewerComment(e) {
     e.preventDefault();
@@ -1457,9 +2016,7 @@
         listEl.appendChild(item);
       });
 
-      if (wasAtBottom) {
-        listEl.scrollTop = listEl.scrollHeight;
-      }
+      if (wasAtBottom) listEl.scrollTop = listEl.scrollHeight;
     } catch (e) {}
   }
 
@@ -1856,6 +2413,7 @@
     const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
     const tf = document.getElementById('liqmap-tf-select').value || '15m';
     if (currentLiqCandles.length > 0) drawLiquidityHeatmapCanvas(sym, tf, currentLiqCandles);
+    if (gameState.visibleCandles.length > 0) drawGameChartCanvas();
   });
 
   // BAŞLATMA
@@ -1865,6 +2423,7 @@
 
     await updateTop50Pairs();
     await loadAndDrawLiquidityChart();
+    startNewGameRound();
 
     await loadAllTurkishNews();
     pushNextNewsCard();
