@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D.A CONCEPT DNZTRADE — Canlı Terminal & Likidite Haritası</title>
+<title>D.A CONCEPT DNZTRADE — Canlı Terminal, Yayın & Sohbet</title>
 <style>
   @property --neon-angle {
     syntax: '<angle>';
@@ -20,10 +20,15 @@
     background-color: #000000;
     color: #FFFFFF;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
 
   @keyframes spinNeon {
     to { --neon-angle: 360deg; }
@@ -61,8 +66,9 @@
     }
   }
 
+  /* İLK TAM EKRAN TERMİNAL BÖLÜMÜ (100VH) */
   .master-screen {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     padding: 8px 10px;
     display: flex;
@@ -71,7 +77,7 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + PARANTEZSİZ TG / TT / YT BUTONLARI */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + TG / TT / YT BUTONLARI */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -159,7 +165,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
     height: 50px;
     border-top: 1px solid rgba(250, 204, 21, 0.25);
     padding-top: 6px;
@@ -168,18 +174,19 @@
   .social-btn {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     background: #0d0d0d;
     border: 2px solid #FACC15;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 7px 18px;
+    padding: 7px 16px;
     border-radius: 9px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.7px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
+    cursor: pointer;
   }
   .social-btn:hover {
     background: #FACC15;
@@ -369,7 +376,6 @@
     flex-shrink: 0;
   }
 
-  /* LİKİDİTE HARİTASI SEÇİCİLER & GRAFİK ALANI */
   .liq-controls {
     display: flex;
     align-items: center;
@@ -387,9 +393,7 @@
     outline: none;
     box-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
   }
-  .pair-select:focus {
-    border-color: #FFFFFF;
-  }
+  .pair-select:focus { border-color: #FFFFFF; }
 
   .liqmap-canvas-wrap {
     flex: 1;
@@ -407,7 +411,6 @@
     display: block;
   }
 
-  /* SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOSU */
   .edu-box-body {
     flex: 1;
     min-height: 0;
@@ -416,7 +419,6 @@
     gap: 6px;
     justify-content: space-between;
   }
-
   .edu-video-frame {
     flex: 1;
     min-height: 0;
@@ -433,7 +435,6 @@
     border: none;
     display: block;
   }
-
   .edu-upcoming-bar {
     flex-shrink: 0;
     background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%);
@@ -455,9 +456,7 @@
     text-transform: uppercase;
     text-shadow: 0 0 8px #FACC15;
   }
-  .edu-upcoming-text span {
-    color: #FACC15;
-  }
+  .edu-upcoming-text span { color: #FACC15; }
 
   /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ + %50 KESİŞİM SİNYAL BOTU */
   .bottom-split-row {
@@ -559,7 +558,6 @@
     font-weight: 700;
   }
 
-  /* 4'E BÖLÜNMÜŞ (2x2 GRID) FİBO KART ALANI */
   .fibo-grid {
     flex: 1;
     display: grid;
@@ -655,9 +653,7 @@
     object-fit: contain;
     transition: transform 0.2s ease;
   }
-  .fibo-chart-box:hover .fibo-chart-img {
-    transform: scale(1.03);
-  }
+  .fibo-chart-box:hover .fibo-chart-img { transform: scale(1.03); }
   .fibo-levels-bar {
     display: flex;
     justify-content: space-between;
@@ -668,7 +664,267 @@
     flex-shrink: 0;
   }
 
-  /* TAM EKRAN GRAFİK MODAL */
+  /* 4. SAYFA ALTI: CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
+  .live-stream-section {
+    width: 100%;
+    padding: 14px 10px 26px 10px;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .live-section-banner {
+    height: 54px;
+    background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
+    border: 2px solid #FACC15;
+    border-radius: 10px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: neonBorderPulse 2.3s infinite ease-in-out;
+  }
+  .live-section-title {
+    color: #FACC15;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    animation: neonBlinkGlow 2.3s infinite ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .admin-toggle-btn {
+    background: #141000;
+    border: 1.5px solid #FACC15;
+    color: #FACC15;
+    padding: 6px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .admin-toggle-btn:hover {
+    background: #FACC15;
+    color: #000000;
+  }
+
+  /* GİZLİ YAYIN YÖNETİM ÇUBUĞU */
+  .admin-control-bar {
+    display: none;
+    background: #0d0a00;
+    border: 2px solid #FFFFFF;
+    border-radius: 10px;
+    padding: 12px 16px;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
+  }
+  .admin-control-bar.open {
+    display: flex;
+  }
+  .admin-input {
+    background: #050505;
+    border: 1.5px solid #FACC15;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+  }
+  .admin-btn-start {
+    background: #FACC15;
+    color: #000000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .admin-btn-stop {
+    background: #FF1E42;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .stream-and-chat-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    height: 540px;
+  }
+
+  /* SOL: YOUTUBE CANLI YAYIN EKRANI (%64) */
+  .stream-player-box {
+    flex: 1.85;
+    background: #050505;
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+    position: relative;
+  }
+  .stream-player-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .stream-offline-screen {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #161100 0%, #050505 80%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+  }
+  .offline-title {
+    color: #FACC15;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+  }
+  .offline-sub {
+    color: #FFFFFF;
+    font-size: 14.5px;
+    max-width: 520px;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  /* SAĞ: 7/24 İZLEYİCİ SOHBET & YORUM KUTUSU (%36) */
+  .chat-box-container {
+    flex: 1;
+    background: #050505;
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+    min-width: 320px;
+  }
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .chat-messages-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+  }
+  .chat-msg-item {
+    background: #0c0c0c;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    border-left: 3px solid #FACC15;
+    border-radius: 6px;
+    padding: 7px 10px;
+    word-break: break-word;
+  }
+  .chat-msg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .chat-author {
+    color: #FACC15;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .chat-time {
+    color: #AAAAAA;
+    font-size: 11px;
+  }
+  .chat-del-btn {
+    background: #FF1E42;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .chat-text {
+    color: #FFFFFF;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+
+  .chat-input-form {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .chat-name-input {
+    background: #0d0d0d;
+    border: 1.5px solid rgba(250, 204, 21, 0.65);
+    color: #FACC15;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+  }
+  .chat-send-row {
+    display: flex;
+    gap: 7px;
+  }
+  .chat-msg-input {
+    flex: 1;
+    background: #0d0d0d;
+    border: 1.5px solid #FACC15;
+    color: #FFFFFF;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+  }
+  .chat-send-btn {
+    background: #FACC15;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 0 16px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .chat-send-btn:hover {
+    background: #FFFFFF;
+  }
+
+  /* TAM EKRAN FİBO GRAFİK MODAL */
   .fullscreen-modal {
     display: none;
     position: fixed;
@@ -682,9 +938,7 @@
     justify-content: center;
     gap: 12px;
   }
-  .fullscreen-modal.active {
-    display: flex;
-  }
+  .fullscreen-modal.active { display: flex; }
   .modal-top-bar {
     width: 100%;
     max-width: 1450px;
@@ -712,11 +966,6 @@
     font-size: 14px;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 0 12px #FACC15;
-  }
-  .modal-close-btn:hover {
-    background: #FFFFFF;
-    color: #000000;
   }
   .modal-img-frame {
     flex: 1;
@@ -730,7 +979,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 28px rgba(250, 204, 21, 0.55);
   }
   .modal-img-frame img {
     max-width: 100%;
@@ -754,8 +1002,9 @@
 </head>
 <body>
 
+<!-- ÜST 100VH ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + PARANTEZSİZ TG, TT VE YT BUTONLARI -->
+  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + TG, TT, YT BUTONLARI -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -780,33 +1029,37 @@
       </div>
 
       <div class="social-buttons-row">
-        <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="social-btn" title="Telegram Kanalına Git">
+        <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="social-btn">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
-          <span>TELEGRAM</span>
+          <span>TELEGRAM @DNZTRADE</span>
         </a>
 
-        <a href="https://www.tiktok.com/@daytrade76" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok Sayfasına Git">
+        <a href="https://www.tiktok.com/@daytrade76" target="_blank" rel="noopener noreferrer" class="social-btn">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
           </svg>
-          <span>TIKTOK</span>
+          <span>TIKTOK @daytrade76</span>
         </a>
 
-        <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube Eğitim Videosunu İzle">
+        <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
           </svg>
           <span>YOUTUBE EĞİTİM</span>
         </a>
+
+        <button class="social-btn" onclick="document.getElementById('live-stream-anchor').scrollIntoView({behavior:'smooth'})">
+          <span class="beacon beacon-red" style="margin-right:2px;"></span>
+          <span>CANLI YAYIN &amp; SOHBET</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- 2. ORTA 3 KUTU: SOL HABERLER | ORTA LİKİDİTE HARİTASI (ZAMAN DİLİMLİ) | SAĞ EĞİTİM VİDEOLARI -->
+  <!-- 2. ORTA 3 KUTU -->
   <div class="middle-three-row">
-    <!-- SOL KUTU: KRİPTO SON DAKİKA -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -817,18 +1070,17 @@
       </div>
     </div>
 
-    <!-- ORTA KUTU: LİKİDİTE HARİTASI (PARİTE + ZAMAN DİLİMİ SEÇİCİLİ) -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
           <span class="box-title">LİKİDİTE HARİTASI</span>
           <div class="liq-controls">
-            <select id="liqmap-pair-select" class="pair-select" onchange="loadAndDrawLiquidityChart()" title="Parite Seç">
+            <select id="liqmap-pair-select" class="pair-select" onchange="loadAndDrawLiquidityChart()">
               <option value="BTCUSDT">BTCUSDT</option>
               <option value="ETHUSDT">ETHUSDT</option>
               <option value="SOLUSDT">SOLUSDT</option>
             </select>
-            <select id="liqmap-tf-select" class="pair-select" onchange="loadAndDrawLiquidityChart()" title="Zaman Dilimi Seç">
+            <select id="liqmap-tf-select" class="pair-select" onchange="loadAndDrawLiquidityChart()">
               <option value="5m">5M</option>
               <option value="15m" selected>15M</option>
               <option value="1h">1S</option>
@@ -843,7 +1095,6 @@
       </div>
     </div>
 
-    <!-- SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOLARI -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -870,9 +1121,8 @@
     </div>
   </div>
 
-  <!-- 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ (4'LÜ) + %50 KESİŞİM SİNYAL BOTU -->
+  <!-- 3. ALT YARI: FİBO TEMAS TERMİNALİ + KESİŞİM SİNYAL BOTU -->
   <div class="bottom-split-row">
-    <!-- SOL YARIM (%50): FİBONACCİ TEMAS TERMİNALİ -->
     <div class="bottom-half">
       <div class="half-header-bar">
         <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
@@ -880,7 +1130,7 @@
       </div>
 
       <div class="fibo-wrapper">
-        <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" title="Geçmiş Fibo sinyallerine git" disabled>
+        <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" disabled>
           <span class="nav-arrow">◀</span>
           <span class="nav-label">GERİYE<br>GİT</span>
           <span id="fibo-offset-badge" class="nav-counter">CANLI</span>
@@ -896,14 +1146,13 @@
           </div>
         </div>
 
-        <button id="btn-fibo-live" class="nav-btn" onclick="jumpFiboLive()" title="En güncel canlı Fibo sinyallerine dön" disabled>
+        <button id="btn-fibo-live" class="nav-btn" onclick="jumpFiboLive()" disabled>
           <span class="nav-arrow">▶▶</span>
           <span class="nav-label">GÜNCEL<br>YER</span>
         </button>
       </div>
     </div>
 
-    <!-- SAĞ YARIM (%50): KESİŞİM SİNYAL BOTU -->
     <div class="bottom-half">
       <div class="half-header-bar">
         <div class="half-header-title">KESİŞİM SİNYAL BOTU</div>
@@ -914,7 +1163,57 @@
   </div>
 </div>
 
-<!-- TAM EKRAN GRAFİK PENCERESİ (GRAFİĞE TIKLANINCA AÇILIR) -->
+<!-- 4. SAYFA ALTI: YOUTUBE CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
+<div id="live-stream-anchor" class="live-stream-section">
+  <div class="live-section-banner">
+    <div class="live-section-title">
+      <span id="live-status-beacon" class="beacon beacon-yellow" style="width:13px; height:13px;"></span>
+      <span id="live-status-heading">D.A CONCEPT CANLI YAYIN &amp; İZLEYİCİ SOHBETİ</span>
+    </div>
+    <button class="admin-toggle-btn" onclick="toggleAdminBar()">YAYIN YÖNETİMİ (ADMİN)</button>
+  </div>
+
+  <!-- ADMİN YAYIN LİNKİ EKLEME / KAPATMA PANELİ -->
+  <div id="admin-control-bar" class="admin-control-bar">
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Admin Şifresi" style="width:150px;">
+    <input type="text" id="yt-live-url-input" class="admin-input" placeholder="YouTube Liste Dışı Yayın Linki veya Video ID yapıştır..." style="flex:1; min-width:260px;">
+    <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
+    <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
+  </div>
+
+  <div class="stream-and-chat-grid">
+    <!-- SOL: YOUTUBE CANLI YAYIN EKRANI -->
+    <div id="stream-player-box" class="stream-player-box">
+      <div class="stream-offline-screen">
+        <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
+        <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
+        <div class="offline-sub">
+          Yayın başladığında YouTube canlı yayını otomatik olarak burada açılacaktır. Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz.
+        </div>
+      </div>
+    </div>
+
+    <!-- SAĞ: 7/24 İZLEYİCİ YORUMLARI & CANLI SOHBET -->
+    <div class="chat-box-container">
+      <div class="chat-header">
+        <span class="box-title">İZLEYİCİ SOHBETİ &amp; YORUMLAR</span>
+        <span class="badge" id="chat-count-badge">7/24 AÇIK</span>
+      </div>
+
+      <div id="chat-messages-list" class="chat-messages-list"></div>
+
+      <form class="chat-input-form" onsubmit="submitViewerComment(event)">
+        <input type="text" id="viewer-name-input" class="chat-name-input" placeholder="Adınız / Takma Adınız" maxlength="24" required>
+        <div class="chat-send-row">
+          <input type="text" id="viewer-msg-input" class="chat-msg-input" placeholder="Yayın açık veya kapalıyken yorum yazın..." maxlength="220" required>
+          <button type="submit" class="chat-send-btn">GÖNDER</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- TAM EKRAN FİBO GRAFİK PENCERESİ -->
 <div id="chart-fullscreen-modal" class="fullscreen-modal" onclick="closeChartModal(event)">
   <div class="modal-top-bar" onclick="event.stopPropagation()">
     <div id="modal-chart-title" class="modal-title">FİBONACCİ GRAFİK DETAYI</div>
@@ -928,8 +1227,9 @@
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
-  const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
+  const ADMIN_PASS = "dnz2026"; // Kendi admin şifren (yayın açıp kapatmak ve yorum silmek için)
 
+  const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
   const MAX_NEWS = 4;
   const MAX_SIGNALS = 6;
   const MAX_FIBO_CARDS = 4;
@@ -941,8 +1241,10 @@
   let fiboHistory = [];
   let seenFiboKeys = new Set();
   let fiboBackOffset = 0;
-
   let currentLiqCandles = [];
+
+  let isAdminAuthenticated = false;
+  let currentActiveVideoId = "";
 
   function getRandomGif() {
     return GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
@@ -965,6 +1267,195 @@
     return `$${amount.toFixed(0)}`;
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // --- CANLI YAYIN YÖNETİMİ (YOUTUBE LİSTE DIŞI EMBED) ---
+  function toggleAdminBar() {
+    const bar = document.getElementById('admin-control-bar');
+    bar.classList.toggle('open');
+  }
+
+  function extractYouTubeId(input) {
+    const clean = input.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+    const match = clean.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : "";
+  }
+
+  async function saveLiveStreamSettings(active) {
+    const pass = document.getElementById('admin-pass-input').value;
+    if (pass !== ADMIN_PASS) {
+      alert("Hatalı admin şifresi!");
+      return;
+    }
+    isAdminAuthenticated = true;
+
+    let videoId = "";
+    if (active) {
+      const rawUrl = document.getElementById('yt-live-url-input').value;
+      videoId = extractYouTubeId(rawUrl);
+      if (!videoId) {
+        alert("Geçerli bir YouTube canlı yayın linki veya 11 haneli Video ID girin.");
+        return;
+      }
+    }
+
+    await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        aktif: active,
+        videoId: videoId,
+        guncelleme: getTimeNow()
+      })
+    });
+
+    fetchLiveStreamStatus();
+    fetchChatMessages();
+  }
+
+  async function fetchLiveStreamStatus() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`);
+      const data = await res.json();
+      const box = document.getElementById('stream-player-box');
+      const beacon = document.getElementById('live-status-beacon');
+      const heading = document.getElementById('live-status-heading');
+
+      if (data && data.aktif && data.videoId) {
+        beacon.className = "beacon beacon-red";
+        heading.textContent = "D.A CONCEPT CANLI YAYIN AKTİF • İZLEYİCİ SOHBETİ";
+
+        if (currentActiveVideoId !== data.videoId) {
+          currentActiveVideoId = data.videoId;
+          box.innerHTML = `
+            <iframe
+              src="https://www.youtube.com/embed/${data.videoId}?autoplay=1&rel=0"
+              title="D.A Concept Canlı Yayın"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowfullscreen>
+            </iframe>
+          `;
+        }
+      } else {
+        beacon.className = "beacon beacon-yellow";
+        heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
+        if (currentActiveVideoId !== "OFFLINE") {
+          currentActiveVideoId = "OFFLINE";
+          box.innerHTML = `
+            <div class="stream-offline-screen">
+              <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
+              <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
+              <div class="offline-sub">
+                Yayın başladığında YouTube canlı yayını otomatik olarak burada açılacaktır. Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz.
+              </div>
+            </div>
+          `;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // --- 7/24 İZLEYİCİ YORUMLARI & SOHBET ---
+  let lastSendTime = 0;
+  async function submitViewerComment(e) {
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lastSendTime < 3000) {
+      alert("Lütfen yeni mesaj göndermeden önce 3 saniye bekleyin.");
+      return;
+    }
+
+    const nameInput = document.getElementById('viewer-name-input');
+    const msgInput = document.getElementById('viewer-msg-input');
+    const author = nameInput.value.trim();
+    const text = msgInput.value.trim();
+
+    if (!author || !text) return;
+
+    // Dış link spam koruması
+    if (/https?:\/\/|www\.|t\.me\//i.test(text)) {
+      alert("Sohbet alanında harici link paylaşımı kapalıdır.");
+      return;
+    }
+
+    lastSendTime = now;
+    localStorage.setItem('dnz_viewer_name', author);
+    msgInput.value = '';
+
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        isim: author,
+        mesaj: text,
+        saat: getTimeNow()
+      })
+    });
+
+    fetchChatMessages();
+  }
+
+  async function deleteChatMessage(key) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${key}.json`, { method: 'DELETE' });
+    fetchChatMessages();
+  }
+
+  let lastChatSnapshot = "";
+  async function fetchChatMessages() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json?orderBy="$key"&limitToLast=40`);
+      const data = await res.json();
+      const snapshot = JSON.stringify(data) + isAdminAuthenticated;
+      if (snapshot === lastChatSnapshot) return;
+      lastChatSnapshot = snapshot;
+
+      const listEl = document.getElementById('chat-messages-list');
+      const wasAtBottom = listEl.scrollHeight - listEl.scrollTop <= listEl.clientHeight + 60;
+      listEl.innerHTML = '';
+
+      if (!data) {
+        listEl.innerHTML = `<div style="color:#888; text-align:center; margin-top:30px; font-size:13px;">Henüz yorum yok. İlk yorumu siz yazın!</div>`;
+        return;
+      }
+
+      const keys = Object.keys(data);
+      document.getElementById('chat-count-badge').textContent = `${keys.length} YORUM`;
+
+      keys.forEach(key => {
+        const m = data[key];
+        const delBtn = isAdminAuthenticated
+          ? `<button class="chat-del-btn" onclick="deleteChatMessage('${key}')">SİL</button>`
+          : '';
+        const item = document.createElement('div');
+        item.className = 'chat-msg-item';
+        item.innerHTML = `
+          <div class="chat-msg-top">
+            <span class="chat-author">${escapeHtml(m.isim || 'İzleyici')}</span>
+            <div>
+              <span class="chat-time">${escapeHtml(m.saat || '')}</span>
+              ${delBtn}
+            </div>
+          </div>
+          <div class="chat-text">${escapeHtml(m.mesaj || '')}</div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      if (wasAtBottom) {
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+    } catch (e) {}
+  }
+
+  // --- TAM EKRAN FİBO GRAFİK MODAL ---
   function openChartModal(indexInHistory) {
     const item = fiboHistory[indexInHistory];
     if (!item) return;
@@ -986,9 +1477,7 @@
   }
 
   function closeChartModal(e) {
-    if (e.target.id === 'chart-fullscreen-modal') {
-      forceCloseChartModal();
-    }
+    if (e.target.id === 'chart-fullscreen-modal') forceCloseChartModal();
   }
 
   document.addEventListener('keydown', (e) => {
@@ -1081,7 +1570,7 @@
     } catch (e) {}
   }
 
-  // 3. TOP 50 + BTC & ETH PARİTE LİSTESİ & ZAMAN DİLİMLİ LİKİDİTE HARİTASI GRAFİĞİ
+  // 3. TOP 50 + BTC & ETH LİKİDİTE HARİTASI GRAFİĞİ
   let pairSelectInitialized = false;
   async function updateTop50Pairs() {
     try {
@@ -1265,7 +1754,7 @@
     ctx.fillText(`${symbol} • ${timeframe.toUpperCase()} | SARI: SHORT LIQ • BEYAZ: LONG LIQ`, 10, 14);
   }
 
-  // 4. ALT SOL YARIM: 4'E BÖLÜNMÜŞ (2x2) FİBO KARTLARI + GERİYE / GÜNCEL BUTONLARI
+  // 4. FİBO KARTLARI
   function updateFiboNavButtons() {
     const btnPrev = document.getElementById('btn-fibo-prev');
     const btnLive = document.getElementById('btn-fibo-live');
@@ -1367,6 +1856,9 @@
 
   // BAŞLATMA
   (async () => {
+    const savedName = localStorage.getItem('dnz_viewer_name');
+    if (savedName) document.getElementById('viewer-name-input').value = savedName;
+
     await updateTop50Pairs();
     await loadAndDrawLiquidityChart();
 
@@ -1378,6 +1870,8 @@
 
     fetchBotSignals();
     fetchFiboSignals();
+    fetchLiveStreamStatus();
+    fetchChatMessages();
 
     setInterval(loadAndDrawLiquidityChart, 12000);
     setInterval(updateTop50Pairs, 60000);
@@ -1385,6 +1879,8 @@
     setInterval(loadAllTurkishNews, 3 * 60 * 1000);
     setInterval(fetchBotSignals, 2000);
     setInterval(fetchFiboSignals, 2500);
+    setInterval(fetchLiveStreamStatus, 5000);
+    setInterval(fetchChatMessages, 2500);
   })();
 </script>
 </body>
