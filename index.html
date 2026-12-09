@@ -5,1842 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <style>
-  @property --neon-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  html, body {
-    background-color: #000000;
-    color: #FFFFFF;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
+  @property --neon-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; color: #FFF; font-family: 'Segoe UI', Roboto, Arial, sans-serif; width: 100%; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #050505; }
   ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
-
-  @keyframes spinNeon {
-    to { --neon-angle: 360deg; }
-  }
-
+  @keyframes spinNeon { to { --neon-angle: 360deg; } }
   @keyframes neonBlinkGlow {
-    0%, 100% {
-      text-shadow:
-        0 0 8px #FACC15,
-        0 0 18px #FACC15,
-        0 0 32px #FFFFFF;
-      opacity: 1;
-    }
-    50% {
-      text-shadow:
-        0 0 2px rgba(250, 204, 21, 0.35),
-        0 0 6px rgba(255, 255, 255, 0.2);
-      opacity: 0.58;
-    }
+    0%, 100% { text-shadow: 0 0 8px #FACC15, 0 0 18px #FACC15, 0 0 32px #FFF; opacity: 1; }
+    50% { text-shadow: 0 0 2px rgba(250,204,21,.35); opacity: .6; }
   }
-
   @keyframes neonBorderPulse {
-    0%, 100% {
-      box-shadow:
-        0 0 14px rgba(250, 204, 21, 0.8),
-        0 0 26px rgba(255, 255, 255, 0.35),
-        inset 0 0 10px rgba(250, 204, 21, 0.3);
-      border-color: #FACC15;
-    }
-    50% {
-      box-shadow:
-        0 0 4px rgba(250, 204, 21, 0.25),
-        inset 0 0 3px rgba(255, 255, 255, 0.1);
-      border-color: rgba(250, 204, 21, 0.45);
-    }
+    0%, 100% { box-shadow: 0 0 14px rgba(250,204,21,.8), inset 0 0 10px rgba(250,204,21,.3); border-color: #FACC15; }
+    50% { box-shadow: 0 0 4px rgba(250,204,21,.25); border-color: rgba(250,204,21,.45); }
   }
 
-  /* İLK TAM EKRAN TERMİNAL BÖLÜMÜ (MASAÜSTÜ 100VH) */
-  .master-screen {
-    width: 100%;
-    height: 100vh;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background-color: #000000;
-  }
+  .master-screen { width: 100%; height: 100vh; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; background: #000; }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ */
-  .top-brand-bar {
-    height: 152px;
-    flex-shrink: 0;
-    background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%);
-    border: 2.5px solid #FACC15;
-    border-radius: 14px;
-    padding: 8px 14px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-    z-index: 50;
-    animation: neonBorderPulse 2.2s infinite ease-in-out;
-  }
+  /* 1. ÜST BAR */
+  .top-brand-bar { height: 152px; flex-shrink: 0; background: linear-gradient(90deg, #0a0800 0%, #161100 50%, #0a0800 100%); border: 2.5px solid #FACC15; border-radius: 14px; padding: 8px 14px; display: flex; align-items: center; gap: 14px; position: relative; z-index: 50; animation: neonBorderPulse 2.2s infinite ease-in-out; }
+  .brand-logo-square { height: 132px; width: 132px; flex-shrink: 0; border-radius: 12px; border: 2.5px solid #FACC15; box-shadow: 0 0 16px rgba(250,204,21,.85); overflow: hidden; background: #FFF; }
+  .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-center-column { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 2px 0; }
+  .brand-marquee-zone { width: 100%; height: 76px; overflow: hidden; display: flex; align-items: center; mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%); }
+  .brand-marquee-track { display: flex; width: max-content; animation: slideRightToLeftLogo 14s linear infinite; }
+  .brand-marquee-item { color: #FACC15; font-size: 36px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 12px #FACC15, 0 0 24px rgba(255,255,255,.65); padding-right: 160px; display: inline-flex; align-items: center; }
+  .brand-marquee-item .brand-gap { display: inline-block; width: 56px; }
+  .brand-marquee-item span.white-word { color: #FFF; }
+  @keyframes slideRightToLeftLogo { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 
-  .brand-logo-square {
-    height: 132px;
-    width: 132px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    border: 2.5px solid #FACC15;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.85), 0 0 24px rgba(255, 255, 255, 0.4);
-    overflow: hidden;
-    background-color: #FFFFFF;
-  }
-  .brand-logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .social-buttons-row { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-top: 1px solid rgba(250,204,21,.25); padding-top: 6px; flex-wrap: wrap; }
+  .visitor-stats-pill { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #161100 0%, #0a0a0a 100%); border: 2px solid #FACC15; color: #FFF; padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 800; box-shadow: 0 0 10px rgba(250,204,21,.45); white-space: nowrap; }
+  .visitor-stats-pill .v-num { color: #FACC15; font-weight: 900; font-size: 13px; }
+  .visitor-stats-pill .v-divider { color: rgba(255,255,255,.35); }
+  .social-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: #0d0d0d; border: 2px solid #FACC15; color: #FFF; text-decoration: none; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; letter-spacing: .5px; box-shadow: 0 0 10px rgba(250,204,21,.55); transition: all .2s ease; cursor: pointer; white-space: nowrap; }
+  .social-btn:hover { background: #FACC15; color: #000; border-color: #FFF; box-shadow: 0 0 18px #FACC15; transform: translateY(-1px); }
+  .social-icon { width: 15px; height: 15px; fill: currentColor; }
 
-  .brand-center-column {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-    padding: 2px 0;
-  }
+  .top-right-widget-col { width: 222px; height: 100%; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
+  .flip-clock-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #070707; border: 1.5px solid #FACC15; border-radius: 10px; padding: 6px 8px 5px; box-shadow: 0 0 12px rgba(250,204,21,.45); perspective: 600px; }
+  .flip-digits-row { display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .flip-card { position: relative; width: 56px; height: 54px; background: linear-gradient(180deg, #1b1700 0%, #0c0c0c 49%, #000 50%, #151200 100%); border: 1.5px solid #FACC15; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 29px; font-weight: 900; color: #FACC15; text-shadow: 0 0 10px rgba(250,204,21,.8); box-shadow: 0 3px 8px rgba(0,0,0,.85); }
+  .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(250,204,21,.45); }
+  .flip-card.sec-card { color: #FFF; border-color: #FFF; }
+  .flip-card.page-flip { animation: calendarLeafFlip .48s cubic-bezier(.22,1,.36,1); }
+  @keyframes calendarLeafFlip { 0% { transform: rotateX(-75deg); opacity: .4; } 60% { transform: rotateX(12deg); opacity: 1; } 100% { transform: rotateX(0deg); opacity: 1; } }
+  .flip-sep { color: #FACC15; font-size: 26px; font-weight: 900; }
+  .tz-single-label { font-size: 10px; font-weight: 900; color: #FFF; letter-spacing: 1.4px; margin-top: 4px; opacity: .92; }
 
-  .brand-marquee-zone {
-    width: 100%;
-    height: 76px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    position: relative;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 98%, transparent 100%);
-  }
-
-  .brand-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: slideRightToLeftLogo 14s linear infinite;
-  }
-
-  .brand-marquee-item {
-    color: #FACC15;
-    font-size: 36px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-shadow: 0 0 12px #FACC15, 0 0 24px rgba(255, 255, 255, 0.65);
-    padding-right: 160px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .brand-marquee-item .brand-gap {
-    display: inline-block;
-    width: 56px;
-  }
-  .brand-marquee-item span.white-word { color: #FFFFFF; }
-
-  @keyframes slideRightToLeftLogo {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .social-buttons-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 48px;
-    border-top: 1px solid rgba(250, 204, 21, 0.25);
-    padding-top: 6px;
-    flex-wrap: wrap;
-  }
-
-  .visitor-stats-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(90deg, #161100 0%, #0a0a0a 100%);
-    border: 2px solid #FACC15;
-    color: #FFFFFF;
-    padding: 6px 11px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
-    white-space: nowrap;
-  }
-  .visitor-stats-pill .v-num {
-    color: #FACC15;
-    font-weight: 900;
-    font-size: 13px;
-  }
-  .visitor-stats-pill .v-divider {
-    color: rgba(255, 255, 255, 0.35);
-  }
-
-  .social-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    background: #0d0d0d;
-    border: 2px solid #FACC15;
-    color: #FFFFFF;
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-    transition: all 0.2s ease;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .social-btn:hover {
-    background: #FACC15;
-    color: #000000;
-    border-color: #FFFFFF;
-    box-shadow: 0 0 18px #FACC15, 0 0 26px #FFFFFF;
-    transform: translateY(-1px);
-  }
-  .social-icon {
-    width: 15px;
-    height: 15px;
-    fill: currentColor;
-  }
-
-  /* SAĞ SÜTUN: BÜYÜK TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL) + TAM ALTINDA VERİ TAKVİMİ */
-  .top-right-widget-col {
-    width: 222px;
-    height: 100%;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: stretch;
-  }
-
-  .flip-clock-wrap {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #070707;
-    border: 1.5px solid #FACC15;
-    border-radius: 10px;
-    padding: 6px 8px 5px 8px;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
-    perspective: 600px;
-  }
-  .flip-digits-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-  .flip-card {
-    position: relative;
-    width: 56px;
-    height: 54px;
-    background: linear-gradient(180deg, #1b1700 0%, #0c0c0c 49%, #000000 50%, #151200 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 29px;
-    font-weight: 900;
-    color: #FACC15;
-    text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
-    box-shadow: 0 3px 8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.2);
-    transform-style: preserve-3d;
-  }
-  .flip-card::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 1.5px;
-    background: rgba(250, 204, 21, 0.45);
-  }
-  .flip-card.sec-card {
-    color: #FFFFFF;
-    border-color: #FFFFFF;
-  }
-  .flip-card.page-flip {
-    animation: calendarLeafFlip 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes calendarLeafFlip {
-    0% { transform: rotateX(-75deg); opacity: 0.4; }
-    60% { transform: rotateX(12deg); opacity: 1; }
-    100% { transform: rotateX(0deg); opacity: 1; }
-  }
-  .flip-sep {
-    color: #FACC15;
-    font-size: 26px;
-    font-weight: 900;
-  }
-  .tz-single-label {
-    font-size: 10px;
-    font-weight: 900;
-    color: #FFFFFF;
-    letter-spacing: 1.4px;
-    margin-top: 4px;
-    text-transform: uppercase;
-    opacity: 0.92;
-  }
-
-  .econ-dropdown-wrap {
-    position: relative;
-    width: 100%;
-  }
-  .econ-full-btn {
-    width: 100%;
-    height: 36px;
-    padding: 0 10px;
-    font-size: 12.5px;
-  }
-  .econ-popover {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 390px;
-    max-width: 92vw;
-    background: #080808;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    padding: 12px;
-    box-shadow: 0 12px 34px rgba(0,0,0,0.95), 0 0 20px rgba(250, 204, 21, 0.6);
-    z-index: 9999;
-  }
-  .econ-popover.open {
-    display: block;
-  }
-  .econ-pop-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid rgba(250, 204, 21, 0.35);
-  }
-  .econ-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: 270px;
-    overflow-y: auto;
-  }
-  .econ-item {
-    background: #101010;
-    border: 1px solid rgba(250, 204, 21, 0.45);
-    border-left: 3.5px solid #FF1E42;
-    border-radius: 7px;
-    padding: 7px 10px;
-  }
-  .econ-item-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 3px;
-  }
-  .econ-time-badge {
-    background: #FACC15;
-    color: #000000;
-    font-weight: 900;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
+  .econ-dropdown-wrap { position: relative; width: 100%; }
+  .econ-full-btn { width: 100%; height: 36px; padding: 0 10px; font-size: 12.5px; }
+  .econ-popover { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 390px; max-width: 92vw; background: #080808; border: 2px solid #FACC15; border-radius: 12px; padding: 12px; box-shadow: 0 12px 34px rgba(0,0,0,.95), 0 0 20px rgba(250,204,21,.6); z-index: 9999; }
+  .econ-popover.open { display: block; }
+  .econ-pop-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(250,204,21,.35); }
+  .econ-list { display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; }
+  .econ-item { background: #101010; border: 1px solid rgba(250,204,21,.45); border-left: 3.5px solid #FF1E42; border-radius: 7px; padding: 7px 10px; }
+  .econ-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .econ-time-badge { background: #FACC15; color: #000; font-weight: 900; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
 
   /* 2. ORTA SIRA */
-  .middle-three-row {
-    flex: 0.96;
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    min-height: 0;
-  }
+  .middle-three-row { flex: 0.96; display: flex; flex-direction: row; gap: 12px; min-height: 0; }
+  .neon-box { flex: 1; padding: 2.5px; border-radius: 14px; background: conic-gradient(from var(--neon-angle), #FACC15 0%, #FFF 22%, #1a1500 38%, #FACC15 52%, #FFF 72%, #1a1500 88%, #FACC15 100%); animation: spinNeon 3.8s linear infinite; box-shadow: 0 0 14px rgba(250,204,21,.5); display: flex; min-width: 0; }
+  .box-inner { width: 100%; height: 100%; background: #050505; border-radius: 12px; padding: 8px 11px; display: flex; flex-direction: column; overflow: hidden; }
+  .box-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5px; margin-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,.25); flex-shrink: 0; gap: 6px; }
+  .box-title { color: #FACC15; font-size: 13.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
+  .badge { color: #FFF; font-size: 10.5px; background: #0d0d0d; border: 1px solid #FFF; box-shadow: 0 0 6px rgba(250,204,21,.6); padding: 2px 8px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+  .feed-list { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; overflow: hidden; flex: 1; height: 100%; }
+  .card { flex: 1; min-height: 0; background: #0a0a0a; border: 1px solid rgba(250,204,21,.55); border-left: 3px solid #FACC15; padding: 4px 8px; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; }
+  .pinned-econ-card { flex: 1; min-height: 0; background: linear-gradient(90deg, #1f0308 0%, #140a00 55%, #1f0308 100%); border: 1.5px solid #FF1E42; border-left: 4px solid #FF1E42; padding: 4px 8px; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 0 12px rgba(255,30,66,.45); }
+  .countdown-pill { background: #FF1E42; color: #FFF; font-weight: 900; font-size: 11px; padding: 1px 7px; border-radius: 4px; letter-spacing: .8px; }
+  .down-anim { animation: heavySlideDown .95s cubic-bezier(.16,1,.3,1); }
+  @keyframes heavySlideDown { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: translateY(0); } }
+  .news-card-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
+  .news-gif { width: 38px; height: 38px; object-fit: cover; border-radius: 5px; border: 1.5px solid #FACC15; flex-shrink: 0; }
 
-  .neon-box {
-    flex: 1;
-    padding: 2.5px;
-    border-radius: 14px;
-    background: conic-gradient(
-      from var(--neon-angle),
-      #FACC15 0%,
-      #FFFFFF 22%,
-      #1a1500 38%,
-      #FACC15 52%,
-      #FFFFFF 72%,
-      #1a1500 88%,
-      #FACC15 100%
-    );
-    animation: spinNeon 3.8s linear infinite;
-    box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), 0 0 22px rgba(255, 255, 255, 0.18);
-    display: flex;
-    min-width: 0;
-  }
+  .beacon { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .beacon-green { background: #00FF66; box-shadow: 0 0 8px #00FF66; animation: strobeFlash .65s infinite alternate; }
+  .beacon-red { background: #FF1E42; box-shadow: 0 0 8px #FF1E42; animation: strobeFlash .55s infinite alternate; }
+  .beacon-yellow { background: #FACC15; box-shadow: 0 0 10px #FACC15; animation: strobeFlash .8s infinite alternate; }
+  @keyframes strobeFlash { 0% { opacity: 1; transform: scale(1.2); } 100% { opacity: .2; transform: scale(.8); } }
+  .steady-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; flex-shrink: 0; }
+  .steady-green { background: #00FF66; box-shadow: 0 0 8px #00FF66; }
+  .steady-red { background: #FF1E42; box-shadow: 0 0 8px #FF1E42; }
 
-  .box-inner {
-    width: 100%;
-    height: 100%;
-    background-color: #050505;
-    border-radius: 12px;
-    padding: 8px 11px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
+  .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 6px; }
+  .yellow-text { color: #FACC15; font-weight: 800; font-size: 12.5px; }
+  .white-text { color: #FFF; font-size: 12.5px; font-weight: 500; line-height: 1.22; }
+  .white-bold { color: #FFF; font-weight: 700; }
+  .time-text { color: #FFF; font-size: 10.5px; opacity: .85; flex-shrink: 0; }
 
-  .box-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 5px;
-    margin-bottom: 5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    flex-shrink: 0;
-    gap: 6px;
-  }
-  .box-title {
-    color: #FACC15;
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
-    white-space: nowrap;
-  }
-  .badge {
-    color: #FFFFFF;
-    font-size: 10.5px;
-    background: #0d0d0d;
-    border: 1px solid #FFFFFF;
-    box-shadow: 0 0 6px rgba(250, 204, 21, 0.6);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+  .liq-controls { display: flex; align-items: center; gap: 5px; }
+  .pair-select { background: #0d0d0d; color: #FACC15; border: 1.5px solid #FACC15; border-radius: 5px; padding: 2px 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; outline: none; }
+  .liqmap-canvas-wrap { flex: 1; width: 100%; min-height: 0; position: relative; background: #080808; border: 1px solid #2a2a2a; border-radius: 7px; overflow: hidden; }
+  #liqmap-canvas { width: 100%; height: 100%; display: block; }
 
-  .feed-list {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 5px;
-    overflow: hidden;
-    flex: 1;
-    height: 100%;
-  }
-
-  .card {
-    flex: 1;
-    min-height: 0;
-    background-color: #0a0a0a;
-    border: 1px solid rgba(250, 204, 21, 0.55);
-    border-left: 3px solid #FACC15;
-    padding: 4px 8px;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .pinned-econ-card {
-    flex: 1;
-    min-height: 0;
-    background: linear-gradient(90deg, #1f0308 0%, #140a00 55%, #1f0308 100%);
-    border: 1.5px solid #FF1E42;
-    border-left: 4px solid #FF1E42;
-    padding: 4px 8px;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 0 12px rgba(255, 30, 66, 0.45);
-  }
-  .countdown-pill {
-    background: #FF1E42;
-    color: #FFFFFF;
-    font-weight: 900;
-    font-size: 11px;
-    padding: 1px 7px;
-    border-radius: 4px;
-    letter-spacing: 0.8px;
-    box-shadow: 0 0 8px #FF1E42;
-  }
-
-  .down-anim {
-    animation: heavySlideDown 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @keyframes heavySlideDown {
-    from { opacity: 0; transform: translateY(-22px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .news-card-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-  }
-  .news-gif {
-    width: 38px;
-    height: 38px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1.5px solid #FACC15;
-    flex-shrink: 0;
-  }
-
-  .beacon {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-  .beacon-green {
-    background-color: #00FF66;
-    box-shadow: 0 0 8px #00FF66, 0 0 14px #00FF66;
-    animation: strobeFlash 0.65s infinite alternate;
-  }
-  .beacon-red {
-    background-color: #FF1E42;
-    box-shadow: 0 0 8px #FF1E42, 0 0 14px #FF1E42;
-    animation: strobeFlash 0.55s infinite alternate;
-  }
-  .beacon-yellow {
-    background-color: #FACC15;
-    box-shadow: 0 0 10px #FACC15, 0 0 18px #FFFFFF;
-    animation: strobeFlash 0.8s infinite alternate;
-  }
-  @keyframes strobeFlash {
-    0% { opacity: 1; transform: scale(1.2); }
-    100% { opacity: 0.2; transform: scale(0.8); }
-  }
-
-  .steady-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 4px;
-    vertical-align: middle;
-    flex-shrink: 0;
-  }
-  .steady-green {
-    background-color: #00FF66;
-    box-shadow: 0 0 8px #00FF66, 0 0 14px #00FF66;
-  }
-  .steady-red {
-    background-color: #FF1E42;
-    box-shadow: 0 0 8px #FF1E42, 0 0 14px #FF1E42;
-  }
-
-  .row-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2px;
-    gap: 6px;
-  }
-  .yellow-text {
-    color: #FACC15;
-    font-weight: 800;
-    font-size: 12.5px;
-  }
-  .white-text {
-    color: #FFFFFF;
-    font-size: 12.5px;
-    font-weight: 500;
-    line-height: 1.22;
-  }
-  .white-bold { color: #FFFFFF; font-weight: 700; }
-  .time-text {
-    color: #FFFFFF;
-    font-size: 10.5px;
-    opacity: 0.85;
-    flex-shrink: 0;
-  }
-
-  .liq-controls {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .pair-select {
-    background-color: #0d0d0d;
-    color: #FACC15;
-    border: 1.5px solid #FACC15;
-    border-radius: 5px;
-    padding: 2px 7px;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    outline: none;
-    box-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
-  }
-  .pair-select:focus { border-color: #FFFFFF; }
-
-  .liqmap-canvas-wrap {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    position: relative;
-    background: #080808;
-    border: 1px solid #2a2a2a;
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  #liqmap-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .edu-box-body {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    justify-content: space-between;
-  }
-  .edu-video-frame {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    border-radius: 8px;
-    border: 1.5px solid #FACC15;
-    overflow: hidden;
-    background: #000000;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
-  }
-  .edu-video-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-  }
-  .edu-upcoming-bar {
-    flex-shrink: 0;
-    background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 7px;
-    padding: 6px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-align: center;
-    animation: neonBorderPulse 2.4s infinite ease-in-out;
-  }
-  .edu-upcoming-text {
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px #FACC15;
-  }
+  .edu-box-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; justify-content: space-between; }
+  .edu-video-frame { flex: 1; min-height: 0; width: 100%; border-radius: 8px; border: 1.5px solid #FACC15; overflow: hidden; background: #000; }
+  .edu-video-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+  .edu-upcoming-bar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 1.5px solid #FACC15; border-radius: 7px; padding: 6px 10px; display: flex; align-items: center; justify-content: center; gap: 8px; animation: neonBorderPulse 2.4s infinite ease-in-out; }
+  .edu-upcoming-text { color: #FFF; font-size: 12px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
   .edu-upcoming-text span { color: #FACC15; }
 
   /* 3. ALT YARI */
-  .bottom-split-row {
-    flex: 1.12;
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    min-height: 0;
-  }
+  .bottom-split-row { flex: 1.12; display: flex; flex-direction: row; gap: 12px; min-height: 0; }
+  .bottom-half { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 7px 9px; box-shadow: 0 0 14px rgba(250,204,21,.4); }
+  .half-header-bar { height: 34px; flex-shrink: 0; background: linear-gradient(90deg, #0a0800 0%, #181200 50%, #0a0800 100%); border: 1.5px solid #FACC15; border-radius: 7px; padding: 0 12px; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; animation: neonBorderPulse 2.4s infinite ease-in-out; }
+  .half-header-title { color: #FACC15; font-size: 15px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; animation: neonBlinkGlow 2.4s infinite ease-in-out; }
 
-  .bottom-half {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    background: #050505;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    padding: 7px 9px;
-    box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
-  }
-
-  .half-header-bar {
-    height: 34px;
-    flex-shrink: 0;
-    background: linear-gradient(90deg, #0a0800 0%, #181200 50%, #0a0800 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 7px;
-    padding: 0 12px;
-    margin-bottom: 7px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    animation: neonBorderPulse 2.4s infinite ease-in-out;
-  }
-
-  .half-header-title {
-    color: #FACC15;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: neonBlinkGlow 2.4s infinite ease-in-out;
-  }
-
-  .fibo-wrapper {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 7px;
-    min-height: 0;
-  }
-
-  .nav-btn {
-    width: 44px;
-    flex-shrink: 0;
-    background: linear-gradient(180deg, #161200 0%, #070707 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 8px;
-    color: #FACC15;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
-    transition: all 0.2s ease;
-    user-select: none;
-    padding: 4px 2px;
-  }
-  .nav-btn:hover:not(:disabled) {
-    background: #241d00;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-  }
-  .nav-btn:disabled {
-    opacity: 0.28;
-    cursor: not-allowed;
-    border-color: #444444;
-    color: #666666;
-    box-shadow: none;
-  }
-  .nav-btn.live-alert {
-    border-color: #FFFFFF;
-    animation: neonBorderPulse 1.2s infinite;
-  }
+  .fibo-wrapper { flex: 1; display: flex; flex-direction: row; align-items: stretch; gap: 7px; min-height: 0; }
+  .nav-btn { width: 44px; flex-shrink: 0; background: linear-gradient(180deg, #161200 0%, #070707 100%); border: 1.5px solid #FACC15; border-radius: 8px; color: #FACC15; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; user-select: none; padding: 4px 2px; }
+  .nav-btn:hover:not(:disabled) { background: #241d00; border-color: #FFF; color: #FFF; }
+  .nav-btn:disabled { opacity: .28; cursor: not-allowed; border-color: #444; color: #666; }
+  .nav-btn.live-alert { border-color: #FFF; animation: neonBorderPulse 1.2s infinite; }
   .nav-arrow { font-size: 17px; font-weight: 900; line-height: 1; }
   .nav-label { font-size: 8.5px; font-weight: 800; text-align: center; line-height: 1.15; }
-  .nav-counter {
-    font-size: 8.5px;
-    color: #FFFFFF;
-    background: #1a1500;
-    border: 1px solid #FACC15;
-    padding: 1px 4px;
-    border-radius: 4px;
-    font-weight: 700;
-  }
+  .nav-counter { font-size: 8.5px; color: #FFF; background: #1a1500; border: 1px solid #FACC15; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
 
-  .fibo-grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 7px;
-    overflow: hidden;
-    min-width: 0;
-    min-height: 0;
-  }
+  .fibo-grid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 7px; overflow: hidden; min-width: 0; min-height: 0; }
+  .fibo-waiting-box { grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; border-radius: 8px; border: 1.5px dashed #FACC15; background: radial-gradient(circle at center, #141000 0%, #050505 80%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 10px; }
+  .fibo-waiting-title { color: #FACC15; font-size: 17px; font-weight: 900; letter-spacing: 1.5px; }
+  .fibo-waiting-sub { color: #FFF; font-size: 12px; font-weight: 600; opacity: .9; }
+  .fibo-card { min-width: 0; min-height: 0; background: #060606; border: 1.5px solid #FACC15; border-radius: 7px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: space-between; }
+  .fibo-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; flex-shrink: 0; }
+  .fibo-title { color: #FACC15; font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fibo-chart-box { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; border: 1px solid #262626; background: #0d0d0d; cursor: zoom-in; }
+  .fibo-chart-img { width: 100%; height: 100%; object-fit: contain; }
+  .fibo-levels-bar { display: flex; justify-content: space-between; font-size: 10.5px; color: #FFF; margin-top: 2px; font-weight: 600; flex-shrink: 0; }
 
-  .fibo-waiting-box {
-    grid-column: 1 / -1;
-    grid-row: 1 / -1;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    border: 1.5px dashed #FACC15;
-    background: radial-gradient(circle at center, #141000 0%, #050505 80%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-align: center;
-    padding: 10px;
-  }
-  .fibo-waiting-title {
-    color: #FACC15;
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
-  }
-  .fibo-waiting-sub {
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    opacity: 0.9;
-  }
-
-  .fibo-card {
-    min-width: 0;
-    min-height: 0;
-    background: #060606;
-    border: 1.5px solid #FACC15;
-    border-radius: 7px;
-    padding: 4px 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    animation: fiboPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @keyframes fiboPopIn {
-    from { opacity: 0; transform: scale(0.94); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .fibo-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2px;
-    flex-shrink: 0;
-  }
-  .fibo-title {
-    color: #FACC15;
-    font-size: 11.5px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .fibo-chart-box {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 4px;
-    border: 1px solid #262626;
-    background: #0d0d0d;
-    cursor: zoom-in;
-    position: relative;
-  }
-  .fibo-chart-box:hover {
-    border-color: #FFFFFF;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
-  }
-  .fibo-chart-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.2s ease;
-  }
-  .fibo-chart-box:hover .fibo-chart-img { transform: scale(1.03); }
-  .fibo-levels-bar {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-    color: #FFFFFF;
-    margin-top: 2px;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  /* 4. TRADERLAR İÇİN GRAFİK TAHMİN OYUNU */
-  .trader-game-section {
-    width: 100%;
-    padding: 14px 10px 6px 10px;
-    background-color: #000000;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .game-banner {
-    min-height: 54px;
-    background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
-    border: 2px solid #FACC15;
-    border-radius: 10px;
-    padding: 8px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    animation: neonBorderPulse 2.3s infinite ease-in-out;
-  }
-  .game-title {
-    color: #FACC15;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: neonBlinkGlow 2.3s infinite ease-in-out;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .game-score-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .score-pill {
-    background: #0d0d0d;
-    border: 1.5px solid #FACC15;
-    color: #FFFFFF;
-    padding: 5px 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 800;
-  }
+  /* 4. TRADER OYUNU */
+  .trader-game-section { width: 100%; padding: 14px 10px 6px; background: #000; display: flex; flex-direction: column; gap: 12px; }
+  .game-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; animation: neonBorderPulse 2.3s infinite ease-in-out; }
+  .game-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; animation: neonBlinkGlow 2.3s infinite ease-in-out; }
+  .game-score-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .score-pill { background: #0d0d0d; border: 1.5px solid #FACC15; color: #FFF; padding: 5px 12px; border-radius: 7px; font-size: 13px; font-weight: 800; }
   .score-pill span { color: #FACC15; }
+  .game-arena { display: flex; flex-direction: row; gap: 12px; height: 450px; }
+  .game-chart-panel { flex: 1.85; background: #060606; border: 2px solid #FACC15; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+  .game-canvas-box { flex: 1; width: 100%; min-height: 0; background: #090909; border: 1px solid #262626; border-radius: 8px; overflow: hidden; }
+  #game-chart-canvas { width: 100%; height: 100%; display: block; }
+  .game-decision-panel { flex: 1; min-width: 320px; background: #060606; border: 2px solid #FACC15; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .game-question-box { background: #0e0b00; border: 1.5px solid rgba(250,204,21,.5); border-radius: 9px; padding: 14px; text-align: center; }
+  .game-question-title { color: #FACC15; font-size: 19px; font-weight: 900; letter-spacing: 1.5px; margin-bottom: 6px; }
+  .game-question-sub { color: #FFF; font-size: 13.5px; line-height: 1.45; opacity: .9; }
+  .game-action-buttons { display: flex; gap: 12px; margin: 12px 0; }
+  .btn-trade-choice { flex: 1; height: 60px; border-radius: 10px; font-size: 19px; font-weight: 900; letter-spacing: 2px; cursor: pointer; border: 2px solid #FFF; text-transform: uppercase; }
+  .btn-trade-choice:disabled { opacity: .38; cursor: not-allowed; }
+  .btn-long { background: linear-gradient(180deg, #00c853 0%, #007e33 100%); color: #FFF; }
+  .btn-short { background: linear-gradient(180deg, #ff1744 0%, #b71c1c 100%); color: #FFF; }
+  .game-result-card { flex: 1; min-height: 0; background: #0b0b0b; border: 1.5px solid #2c2c2c; border-radius: 9px; padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; }
+  .game-result-card.win { background: radial-gradient(circle at center, #002912 0%, #060606 85%); border: 2px solid #00E676; }
+  .game-result-card.lose { background: radial-gradient(circle at center, #2d050c 0%, #060606 85%); border: 2px solid #FF1E42; }
+  .result-headline { font-size: 20px; font-weight: 900; letter-spacing: 1.2px; }
+  .win .result-headline { color: #00E676; }
+  .lose .result-headline { color: #FF1E42; }
+  .result-reason { color: #FFF; font-size: 13px; line-height: 1.4; }
+  .btn-next-round { margin-top: 10px; width: 100%; height: 44px; background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
-  .game-arena {
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    height: 450px;
-  }
+  /* 5. CANLI YAYIN + SES ODASI + SOHBET */
+  .live-stream-section { width: 100%; padding: 14px 10px 26px; background: #000; display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .live-section-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; animation: neonBorderPulse 2.3s infinite ease-in-out; }
+  .live-section-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-align: center; }
 
-  .game-chart-panel {
-    flex: 1.85;
-    background: #060606;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-    position: relative;
-  }
-  .game-canvas-box {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    background: #090909;
-    border: 1px solid #262626;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-  }
-  #game-chart-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .game-decision-panel {
-    flex: 1;
-    min-width: 320px;
-    background: #060606;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-  }
-
-  .game-question-box {
-    background: #0e0b00;
-    border: 1.5px solid rgba(250, 204, 21, 0.5);
-    border-radius: 9px;
-    padding: 14px;
-    text-align: center;
-  }
-  .game-question-title {
-    color: #FACC15;
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    margin-bottom: 6px;
-  }
-  .game-question-sub {
-    color: #FFFFFF;
-    font-size: 13.5px;
-    line-height: 1.45;
-    opacity: 0.9;
-  }
-
-  .game-action-buttons {
-    display: flex;
-    gap: 12px;
-    margin: 12px 0;
-  }
-  .btn-trade-choice {
-    flex: 1;
-    height: 60px;
-    border-radius: 10px;
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    cursor: pointer;
-    border: 2px solid #FFFFFF;
-    transition: all 0.2s ease;
-    text-transform: uppercase;
-  }
-  .btn-trade-choice:disabled {
-    opacity: 0.38;
-    cursor: not-allowed;
-    transform: none !important;
-  }
-  .btn-long {
-    background: linear-gradient(180deg, #00c853 0%, #007e33 100%);
-    color: #FFFFFF;
-    box-shadow: 0 0 14px rgba(0, 230, 118, 0.5);
-  }
-  .btn-long:hover:not(:disabled) {
-    background: #00e676;
-    color: #000000;
-    box-shadow: 0 0 24px #00e676;
-    transform: translateY(-2px);
-  }
-  .btn-short {
-    background: linear-gradient(180deg, #ff1744 0%, #b71c1c 100%);
-    color: #FFFFFF;
-    box-shadow: 0 0 14px rgba(255, 30, 66, 0.5);
-  }
-  .btn-short:hover:not(:disabled) {
-    background: #ff5252;
-    color: #000000;
-    box-shadow: 0 0 24px #ff1e42;
-    transform: translateY(-2px);
-  }
-
-  .game-result-card {
-    flex: 1;
-    min-height: 0;
-    background: #0b0b0b;
-    border: 1.5px solid #2c2c2c;
-    border-radius: 9px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-  }
-  .game-result-card.win {
-    background: radial-gradient(circle at center, #002912 0%, #060606 85%);
-    border: 2px solid #00E676;
-    box-shadow: 0 0 18px rgba(0, 230, 118, 0.45);
-  }
-  .game-result-card.lose {
-    background: radial-gradient(circle at center, #2d050c 0%, #060606 85%);
-    border: 2px solid #FF1E42;
-    box-shadow: 0 0 18px rgba(255, 30, 66, 0.45);
-  }
-  .result-headline {
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-  }
-  .win .result-headline { color: #00E676; text-shadow: 0 0 12px rgba(0, 230, 118, 0.7); }
-  .lose .result-headline { color: #FF1E42; text-shadow: 0 0 12px rgba(255, 30, 66, 0.7); }
-
-  .result-reason {
-    color: #FFFFFF;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .btn-next-round {
-    margin-top: 10px;
-    width: 100%;
-    height: 44px;
-    background: #FACC15;
-    color: #000000;
-    border: 2px solid #FFFFFF;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    cursor: pointer;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
-  }
-  .btn-next-round:hover { background: #FFFFFF; }
-
-  /* 5. SAYFA ALTI: OBS CANLI YAYIN + SES ODASI + KAYITLI/ŞİFRELİ SOHBET & ADMİN PANELİ */
-  .live-stream-section {
-    width: 100%;
-    padding: 14px 10px 26px 10px;
-    background-color: #000000;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: relative;
-  }
-
-  .live-section-banner {
-    min-height: 54px;
-    background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
-    border: 2px solid #FACC15;
-    border-radius: 10px;
-    padding: 8px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: neonBorderPulse 2.3s infinite ease-in-out;
-  }
-  .live-section-title {
-    color: #FACC15;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: neonBlinkGlow 2.3s infinite ease-in-out;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-  }
-
-  .stealth-admin-trigger {
-    position: fixed;
-    right: 4px;
-    bottom: 4px;
-    width: 14px;
-    height: 14px;
-    background: transparent;
-    border: none;
-    color: #080808;
-    font-size: 9px;
-    cursor: default;
-    z-index: 999;
-    user-select: none;
-  }
-
-  .admin-control-bar {
-    display: none;
-    background: #0d0a00;
-    border: 2px solid #FFFFFF;
-    border-radius: 10px;
-    padding: 12px 16px;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-    box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
-  }
+  .stealth-admin-trigger { position: fixed; right: 4px; bottom: 4px; width: 14px; height: 14px; background: transparent; border: none; color: #080808; font-size: 9px; z-index: 999; }
+  .admin-control-bar { display: none; background: #0d0a00; border: 2px solid #FFF; border-radius: 10px; padding: 12px 16px; gap: 8px; align-items: center; flex-wrap: wrap; }
   .admin-control-bar.open { display: flex; }
-  .admin-input {
-    background: #050505;
-    border: 1.5px solid #FACC15;
-    color: #FFFFFF;
-    padding: 7px 10px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    outline: none;
-  }
-  .admin-btn-start {
-    background: #FACC15;
-    color: #000000;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 7px;
-    font-weight: 900;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .admin-btn-stop {
-    background: #FF1E42;
-    color: #FFFFFF;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 7px;
-    font-weight: 800;
-    font-size: 12px;
-    cursor: pointer;
-  }
+  .admin-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 7px 10px; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .admin-btn-start { background: #FACC15; color: #000; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
+  .admin-btn-stop { background: #FF1E42; color: #FFF; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
-  .admin-stream-telemetry {
-    display: none;
-    background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%);
-    border: 1.5px solid #FACC15;
-    border-radius: 10px;
-    padding: 10px 14px;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-  }
-  .admin-stream-telemetry.visible {
-    display: flex;
-  }
-  .telemetry-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(250, 204, 21, 0.3);
-    padding-bottom: 5px;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .telemetry-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .watcher-chip {
-    background: #111111;
-    border: 1px solid #FACC15;
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    color: #FFFFFF;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .admin-stream-telemetry { display: none; background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%); border: 1.5px solid #FACC15; border-radius: 10px; padding: 10px 14px; flex-direction: column; gap: 10px; }
+  .admin-stream-telemetry.visible { display: flex; }
+  .telemetry-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(250,204,21,.3); padding-bottom: 5px; flex-wrap: wrap; gap: 6px; }
+  .telemetry-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .watcher-chip { background: #111; border: 1px solid #FACC15; border-radius: 6px; padding: 4px 10px; font-size: 12px; color: #FFF; display: inline-flex; align-items: center; gap: 6px; }
   .watcher-chip b { color: #FACC15; }
-  .watcher-dur {
-    background: #FACC15;
-    color: #000000;
-    font-weight: 900;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
+  .watcher-dur { background: #FACC15; color: #000; font-weight: 900; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
 
-  .voice-requests-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .voice-req-card {
-    background: #121212;
-    border: 1.5px solid #FACC15;
-    border-radius: 7px;
-    padding: 5px 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-  }
-  .voice-req-card.approved-speaker {
-    border-color: #00FF66;
-    background: #041d0f;
-  }
-  .mini-act-btn {
-    border: none;
-    border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-  .btn-approve { background: #00E676; color: #000000; }
-  .btn-mute-sp { background: #FACC15; color: #000000; }
-  .btn-kick-sp { background: #FF1E42; color: #FFFFFF; }
+  .voice-requests-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .voice-req-card { background: #121212; border: 1.5px solid #FACC15; border-radius: 7px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+  .voice-req-card.approved-speaker { border-color: #00FF66; background: #041d0f; }
+  .mini-act-btn { border: none; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 900; cursor: pointer; }
+  .btn-approve { background: #00E676; color: #000; }
+  .btn-mute-sp { background: #FACC15; color: #000; }
+  .btn-kick-sp { background: #FF1E42; color: #FFF; }
 
-  .user-voice-live-bar {
-    display: none;
-    background: linear-gradient(90deg, #002b14 0%, #0a1400 100%);
-    border-top: 1.5px solid #00FF66;
-    padding: 6px 14px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
-  }
-  .user-voice-live-bar.active {
-    display: flex;
-  }
+  /* KULLANICI SESE ALINDIĞINDA AÇILAN GÖRÜNÜR MİNİ MİKROFON BAĞLANTI ÇUBUĞU */
+  .user-voice-live-bar { display: none; background: linear-gradient(90deg, #002b14 0%, #0a1400 100%); border-top: 1.5px solid #00FF66; padding: 6px 12px; flex-direction: column; gap: 6px; font-size: 12px; }
+  .user-voice-live-bar.active { display: flex; }
+  .user-voice-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .user-voice-mic-frame { width: 100%; height: 92px; border-radius: 7px; border: 1.5px solid #00FF66; overflow: hidden; background: #050505; }
+  .user-voice-mic-frame iframe { width: 100%; height: 100%; border: none; display: block; }
 
-  .stream-and-chat-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    height: 560px;
-  }
+  /* ONAYLI KONUŞMACILARIN SESİNİ DİNLEYEN ALICI KATMAN (TARAYICI AUTOPLAY UYUMLU) */
+  .voice-receiver-strip { display: none; background: #0b190f; border-top: 1px solid #00FF66; padding: 4px 12px; align-items: center; justify-content: space-between; font-size: 11.5px; color: #00FF66; }
+  .voice-receiver-strip.active { display: flex; }
+  .voice-receiver-mini-box { width: 140px; height: 28px; overflow: hidden; border-radius: 4px; border: 1px solid #00FF66; }
+  .voice-receiver-mini-box iframe { width: 100%; height: 100%; border: none; display: block; }
 
-  .stream-player-wrapper {
-    flex: 1.85;
-    background: #050505;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-    position: relative;
-  }
-  .stream-player-box {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    position: relative;
-    background: #000000;
-  }
-  .stream-player-box iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-    background: #000000;
-  }
-  .stream-controls-bar {
-    min-height: 46px;
-    flex-shrink: 0;
-    background: linear-gradient(90deg, #0d0a00 0%, #1a1400 50%, #0d0a00 100%);
-    border-top: 1.5px solid #FACC15;
-    padding: 5px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .audio-controls-group {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
-  .player-ctrl-btn {
-    background: #0d0d0d;
-    border: 1.5px solid #FACC15;
-    color: #FACC15;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-  }
-  .player-ctrl-btn:hover:not(:disabled) {
-    background: #FACC15;
-    color: #000000;
-  }
-  .player-ctrl-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-  .player-ctrl-btn.muted-active {
-    background: #FF1E42;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-  }
-  .player-ctrl-btn.voice-active-btn {
-    background: #00E676;
-    border-color: #FFFFFF;
-    color: #000000;
-  }
-  .volume-slider {
-    width: 85px;
-    accent-color: #FACC15;
-    cursor: pointer;
-  }
-  .volume-pct {
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 800;
-    min-width: 34px;
-  }
+  .stream-and-chat-grid { display: flex; flex-direction: row; gap: 12px; height: 590px; }
+  .stream-player-wrapper { flex: 1.85; background: #050505; border: 2px solid #FACC15; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .stream-player-box { flex: 1; width: 100%; min-height: 0; position: relative; background: #000; }
+  .stream-player-box iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+  .stream-controls-bar { min-height: 46px; flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1a1400 50%, #0d0a00 100%); border-top: 1.5px solid #FACC15; padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .audio-controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .player-ctrl-btn { background: #0d0d0d; border: 1.5px solid #FACC15; color: #FACC15; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .player-ctrl-btn:hover:not(:disabled) { background: #FACC15; color: #000; }
+  .player-ctrl-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .player-ctrl-btn.muted-active { background: #FF1E42; border-color: #FFF; color: #FFF; }
+  .player-ctrl-btn.voice-active-btn { background: #00E676; border-color: #FFF; color: #000; }
+  .volume-slider { width: 85px; accent-color: #FACC15; cursor: pointer; }
+  .volume-pct { color: #FFF; font-size: 11.5px; font-weight: 800; min-width: 34px; }
 
-  .stream-offline-screen {
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, #161100 0%, #050505 80%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-    gap: 14px;
-  }
-  .offline-title {
-    color: #FACC15;
-    font-size: 24px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
-  }
-  .offline-sub {
-    color: #FFFFFF;
-    font-size: 15px;
-    max-width: 540px;
-    line-height: 1.5;
-    opacity: 0.92;
-  }
+  .stream-offline-screen { width: 100%; height: 100%; background: radial-gradient(circle at center, #161100 0%, #050505 80%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+  .offline-title { color: #FACC15; font-size: 24px; font-weight: 900; letter-spacing: 2px; }
+  .offline-sub { color: #FFF; font-size: 15px; max-width: 540px; line-height: 1.5; opacity: .92; }
 
-  .chat-box-container {
-    flex: 1;
-    background: #050505;
-    border: 2px solid #FACC15;
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
-    min-width: 320px;
-    position: relative;
-  }
-  .chat-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  }
-  .chat-messages-list {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-right: 4px;
-  }
-  .chat-msg-item {
-    background: #0c0c0c;
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    border-left: 3px solid #FACC15;
-    border-radius: 6px;
-    padding: 7px 10px;
-    word-break: break-word;
-  }
-  .chat-msg-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 3px;
-  }
-  .chat-author {
-    color: #FACC15;
-    font-weight: 800;
-    font-size: 13px;
-  }
-  .admin-role-tag {
-    background: #FF1E42;
-    color: #FFFFFF;
-    font-size: 9.5px;
-    font-weight: 900;
-    padding: 1px 5px;
-    border-radius: 4px;
-    margin-left: 5px;
-  }
-  .chat-time {
-    color: #AAAAAA;
-    font-size: 11px;
-  }
-  .chat-del-btn {
-    background: #FF1E42;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: 10px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-left: 6px;
-  }
-  .chat-text {
-    color: #FFFFFF;
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
+  .chat-box-container { flex: 1; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 320px; position: relative; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.25); }
+  .chat-messages-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+  .chat-msg-item { background: #0c0c0c; border: 1px solid rgba(250,204,21,.4); border-left: 3px solid #FACC15; border-radius: 6px; padding: 7px 10px; word-break: break-word; }
+  .chat-msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .chat-author { color: #FACC15; font-weight: 800; font-size: 13px; }
+  .admin-role-tag { background: #FF1E42; color: #FFF; font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
+  .chat-time { color: #AAA; font-size: 11px; }
+  .chat-del-btn { background: #FF1E42; color: #FFF; border: none; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
+  .chat-text { color: #FFF; font-size: 13.5px; line-height: 1.35; }
 
-  .chat-auth-box {
-    margin-top: 8px;
-    padding: 10px;
-    background: #0d0a00;
-    border: 1.5px solid #FACC15;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .auth-tabs {
-    display: flex;
-    gap: 6px;
-  }
-  .auth-tab-btn {
-    flex: 1;
-    padding: 5px;
-    border-radius: 5px;
-    border: 1px solid #FACC15;
-    background: #080808;
-    color: #FACC15;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .auth-tab-btn.active {
-    background: #FACC15;
-    color: #000000;
-  }
-  .auth-inputs-row {
-    display: flex;
-    gap: 6px;
-  }
-  .auth-field {
-    flex: 1;
-    min-width: 0;
-    background: #060606;
-    border: 1.5px solid rgba(250, 204, 21, 0.7);
-    color: #FFFFFF;
-    padding: 7px 9px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    outline: none;
-  }
+  .chat-auth-box { margin-top: 8px; padding: 10px; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; display: flex; flex-direction: column; gap: 7px; }
+  .auth-tabs { display: flex; gap: 6px; }
+  .auth-tab-btn { flex: 1; padding: 5px; border-radius: 5px; border: 1px solid #FACC15; background: #080808; color: #FACC15; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .auth-tab-btn.active { background: #FACC15; color: #000; }
+  .auth-inputs-row { display: flex; gap: 6px; }
+  .auth-field { flex: 1; min-width: 0; background: #060606; border: 1.5px solid rgba(250,204,21,.7); color: #FFF; padding: 7px 9px; border-radius: 6px; font-size: 12.5px; outline: none; }
 
-  .chat-input-form {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    position: relative;
-  }
-  .logged-user-strip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: #FFFFFF;
-  }
-  .logout-mini-btn {
-    background: transparent;
-    border: 1px solid #FF1E42;
-    color: #FF1E42;
-    border-radius: 4px;
-    padding: 1px 7px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .chat-send-row {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  .emoji-toggle-btn {
-    background: #0d0d0d;
-    border: 1.5px solid #FACC15;
-    border-radius: 6px;
-    padding: 6px 9px;
-    font-size: 16px;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .emoji-toggle-btn:hover { background: #262000; }
-
-  .emoji-picker-box {
-    display: none;
-    position: absolute;
-    bottom: 48px;
-    left: 0;
-    width: 100%;
-    background: #0c0c0c;
-    border: 1.5px solid #FACC15;
-    border-radius: 8px;
-    padding: 8px;
-    flex-wrap: wrap;
-    gap: 6px;
-    z-index: 50;
-    box-shadow: 0 -4px 18px rgba(0,0,0,0.9);
-  }
+  .chat-input-form { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .logged-user-strip { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #FFF; }
+  .logout-mini-btn { background: transparent; border: 1px solid #FF1E42; color: #FF1E42; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chat-send-row { display: flex; gap: 6px; align-items: center; }
+  .emoji-toggle-btn { background: #0d0d0d; border: 1.5px solid #FACC15; border-radius: 6px; padding: 6px 9px; font-size: 16px; cursor: pointer; }
+  .emoji-picker-box { display: none; position: absolute; bottom: 48px; left: 0; width: 100%; background: #0c0c0c; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px; flex-wrap: wrap; gap: 6px; z-index: 50; }
   .emoji-picker-box.open { display: flex; }
-  .emoji-item-btn {
-    background: #161616;
-    border: 1px solid #2b2b2b;
-    border-radius: 5px;
-    padding: 4px 6px;
-    font-size: 17px;
-    cursor: pointer;
-  }
-  .emoji-item-btn:hover {
-    border-color: #FACC15;
-    transform: scale(1.12);
-  }
+  .emoji-item-btn { background: #161616; border: 1px solid #2b2b2b; border-radius: 5px; padding: 4px 6px; font-size: 17px; cursor: pointer; }
+  .chat-msg-input { flex: 1; min-width: 0; background: #0d0d0d; border: 1.5px solid #FACC15; color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  .chat-send-btn { background: #FACC15; color: #000; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 900; font-size: 12.5px; cursor: pointer; }
 
-  .chat-msg-input {
-    flex: 1;
-    min-width: 0;
-    background: #0d0d0d;
-    border: 1.5px solid #FACC15;
-    color: #FFFFFF;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    outline: none;
-  }
-  .chat-send-btn {
-    background: #FACC15;
-    color: #000000;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-weight: 900;
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-  .chat-send-btn:hover { background: #FFFFFF; }
-
-  /* TAM EKRAN FİBO GRAFİK MODAL */
-  .fullscreen-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0, 0, 0, 0.94);
-    backdrop-filter: blur(6px);
-    padding: 22px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-  }
+  .fullscreen-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.94); padding: 22px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
   .fullscreen-modal.active { display: flex; }
-  .modal-top-bar {
-    width: 100%;
-    max-width: 1450px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #0d0a00;
-    border: 2px solid #FACC15;
-    border-radius: 10px;
-    padding: 10px 18px;
-    box-shadow: 0 0 18px rgba(250, 204, 21, 0.7);
-  }
-  .modal-title {
-    color: #FACC15;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-  }
-  .modal-close-btn {
-    background: #FACC15;
-    color: #000000;
-    border: 2px solid #FFFFFF;
-    border-radius: 8px;
-    padding: 6px 16px;
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-  .modal-img-frame {
-    flex: 1;
-    width: 100%;
-    max-width: 1450px;
-    min-height: 0;
-    background: #080808;
-    border: 2.5px solid #FACC15;
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .modal-img-frame img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .modal-bottom-info {
-    width: 100%;
-    max-width: 1450px;
-    display: flex;
-    justify-content: space-around;
-    background: #0d0a00;
-    border: 1.5px solid #FACC15;
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 15px;
-    font-weight: 800;
-    color: #FFFFFF;
-  }
+  .modal-top-bar { width: 100%; max-width: 1450px; display: flex; justify-content: space-between; align-items: center; background: #0d0a00; border: 2px solid #FACC15; border-radius: 10px; padding: 10px 18px; }
+  .modal-title { color: #FACC15; font-size: 20px; font-weight: 900; }
+  .modal-close-btn { background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; padding: 6px 16px; font-size: 14px; font-weight: 900; cursor: pointer; }
+  .modal-img-frame { flex: 1; width: 100%; max-width: 1450px; min-height: 0; background: #080808; border: 2.5px solid #FACC15; border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; }
+  .modal-img-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .modal-bottom-info { width: 100%; max-width: 1450px; display: flex; justify-content: space-around; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #FFF; }
 
-  /* =========================================================================
-     MOBİL / TELEFON UYUMLULUĞU (900PX VE ALTI EKRANLAR)
-     ========================================================================= */
   @media (max-width: 900px) {
-    .master-screen {
-      height: auto;
-      min-height: 100vh;
-      padding: 8px;
-      gap: 10px;
-    }
-
-    .top-brand-bar {
-      height: auto;
-      flex-direction: column;
-      padding: 10px;
-      gap: 10px;
-    }
-
-    .brand-logo-square {
-      width: 86px;
-      height: 86px;
-    }
-
-    .brand-center-column {
-      width: 100%;
-      gap: 8px;
-    }
-
-    .brand-marquee-zone {
-      width: 100%;
-      height: 40px;
-    }
-    .brand-marquee-item {
-      font-size: 22px;
-      letter-spacing: 2px;
-      padding-right: 80px;
-    }
-
-    .social-buttons-row {
-      height: auto;
-      gap: 7px;
-      padding-top: 8px;
-    }
-    .social-btn, .visitor-stats-pill {
-      padding: 6px 9px;
-      font-size: 11px;
-    }
-
-    .top-right-widget-col {
-      width: 100%;
-      max-width: 260px;
-      gap: 8px;
-    }
-
-    .flip-card {
-      width: 52px;
-      height: 50px;
-      font-size: 26px;
-    }
-
-    .econ-popover {
-      right: auto;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92vw;
-    }
-
-    .middle-three-row {
-      flex-direction: column;
-      flex: none;
-    }
-    .neon-box {
-      min-height: 310px;
-    }
-    .liqmap-canvas-wrap {
-      min-height: 250px;
-    }
-    .edu-video-frame {
-      min-height: 210px;
-    }
-
-    .bottom-split-row {
-      flex-direction: column;
-      flex: none;
-    }
-    .bottom-half {
-      min-height: 360px;
-    }
-    .half-header-title {
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-    .fibo-grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: repeat(4, 155px);
-      overflow-y: auto;
-    }
-    .nav-btn {
-      width: 36px;
-    }
-
-    .game-title {
-      font-size: 15px;
-      letter-spacing: 1px;
-    }
-    .game-arena {
-      flex-direction: column;
-      height: auto;
-    }
-    .game-chart-panel {
-      height: 280px;
-      flex: none;
-    }
-    .game-decision-panel {
-      min-width: 0;
-      width: 100%;
-    }
-
-    .live-section-title {
-      font-size: 15px;
-      letter-spacing: 1px;
-    }
-    .stream-and-chat-grid {
-      flex-direction: column;
-      height: auto;
-    }
-    .stream-player-wrapper {
-      height: 330px;
-      flex: none;
-    }
-    .volume-slider {
-      width: 55px;
-    }
-    .chat-box-container {
-      min-width: 0;
-      width: 100%;
-      height: 430px;
-    }
+    .master-screen { height: auto; min-height: 100vh; padding: 8px; gap: 10px; }
+    .top-brand-bar { height: auto; flex-direction: column; padding: 10px; gap: 10px; }
+    .brand-logo-square { width: 86px; height: 86px; }
+    .brand-center-column { width: 100%; gap: 8px; }
+    .brand-marquee-zone { width: 100%; height: 40px; }
+    .brand-marquee-item { font-size: 22px; letter-spacing: 2px; padding-right: 80px; }
+    .social-buttons-row { height: auto; gap: 7px; padding-top: 8px; }
+    .social-btn, .visitor-stats-pill { padding: 6px 9px; font-size: 11px; }
+    .top-right-widget-col { width: 100%; max-width: 260px; gap: 8px; }
+    .econ-popover { right: auto; left: 50%; transform: translateX(-50%); width: 92vw; }
+    .middle-three-row, .bottom-split-row, .game-arena, .stream-and-chat-grid { flex-direction: column; flex: none; height: auto; }
+    .neon-box { min-height: 310px; }
+    .liqmap-canvas-wrap { min-height: 250px; }
+    .edu-video-frame { min-height: 210px; }
+    .bottom-half { min-height: 360px; }
+    .fibo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 155px); overflow-y: auto; }
+    .game-chart-panel { height: 280px; flex: none; }
+    .game-decision-panel, .chat-box-container { min-width: 0; width: 100%; }
+    .stream-player-wrapper { height: 390px; flex: none; }
+    .chat-box-container { height: 430px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ÜST ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + ORTA KAYAN YAZI & BUTONLAR + SAĞ SAAT & VERİ TAKVİMİ -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -1849,46 +294,32 @@
     <div class="brand-center-column">
       <div class="brand-marquee-zone">
         <div class="brand-marquee-track">
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-          </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-          </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-          </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
-          </div>
+          <div class="brand-marquee-item">D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span></div>
+          <div class="brand-marquee-item">D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span></div>
+          <div class="brand-marquee-item">D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span></div>
+          <div class="brand-marquee-item">D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span></div>
         </div>
       </div>
 
       <div class="social-buttons-row">
-        <div class="visitor-stats-pill" title="Site Anlık ve Toplam Ziyaret Sayısı">
+        <div class="visitor-stats-pill">
           <span>ANLIK: <span id="stat-online-visitors" class="v-num">1</span></span>
           <span class="v-divider">|</span>
           <span>TOPLAM: <span id="stat-total-visitors" class="v-num">-</span></span>
         </div>
 
         <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg class="social-icon" viewBox="0 0 24 24">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           <span>TELEGRAM</span>
         </a>
 
         <a href="https://www.tiktok.com/@daytrade76" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg class="social-icon" viewBox="0 0 24 24">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-          </svg>
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           <span>TIKTOK</span>
         </a>
 
         <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg class="social-icon" viewBox="0 0 24 24">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>YOUTUBE EĞİTİM</span>
         </a>
 
@@ -1904,7 +335,7 @@
     </div>
 
     <div class="top-right-widget-col">
-      <div class="flip-clock-wrap" title="Türkiye Saati (UTC+3 İstanbul)">
+      <div class="flip-clock-wrap">
         <div class="flip-digits-row">
           <div id="flip-hour" class="flip-card">00</div>
           <span class="flip-sep">:</span>
@@ -1920,11 +351,10 @@
           <span id="econ-btn-beacon" class="beacon beacon-yellow" style="margin-right:2px;"></span>
           <span>VERİ TAKVİMİ</span>
         </button>
-
         <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
           <div class="econ-pop-header">
             <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER (TR SAATİ)</span>
-            <span class="badge" id="econ-today-badge">UTC+3</span>
+            <span class="badge">UTC+3</span>
           </div>
           <div id="econ-events-list" class="econ-list"></div>
         </div>
@@ -1936,10 +366,7 @@
   <div class="middle-three-row">
     <div class="neon-box">
       <div class="box-inner">
-        <div class="box-header">
-          <span class="box-title">KRİPTO SON DAKİKA</span>
-          <span class="badge">TÜRKÇE AKIŞ</span>
-        </div>
+        <div class="box-header"><span class="box-title">KRİPTO SON DAKİKA</span><span class="badge">TÜRKÇE AKIŞ</span></div>
         <div id="news-feed" class="feed-list"></div>
       </div>
     </div>
@@ -1950,45 +377,27 @@
           <span class="box-title">LİKİDİTE HARİTASI</span>
           <div class="liq-controls">
             <select id="liqmap-pair-select" class="pair-select" onchange="loadAndDrawLiquidityChart()">
-              <option value="BTCUSDT">BTCUSDT</option>
-              <option value="ETHUSDT">ETHUSDT</option>
-              <option value="SOLUSDT">SOLUSDT</option>
+              <option value="BTCUSDT">BTCUSDT</option><option value="ETHUSDT">ETHUSDT</option><option value="SOLUSDT">SOLUSDT</option>
             </select>
             <select id="liqmap-tf-select" class="pair-select" onchange="loadAndDrawLiquidityChart()">
-              <option value="5m">5M</option>
-              <option value="15m" selected>15M</option>
-              <option value="1h">1S</option>
-              <option value="4h">4S</option>
-              <option value="1d">1G</option>
+              <option value="5m">5M</option><option value="15m" selected>15M</option><option value="1h">1S</option><option value="4h">4S</option><option value="1d">1G</option>
             </select>
           </div>
         </div>
-        <div class="liqmap-canvas-wrap">
-          <canvas id="liqmap-canvas"></canvas>
-        </div>
+        <div class="liqmap-canvas-wrap"><canvas id="liqmap-canvas"></canvas></div>
       </div>
     </div>
 
     <div class="neon-box">
       <div class="box-inner">
-        <div class="box-header">
-          <span class="box-title">D.A CONCEPT EĞİTİM VİDEOLARI</span>
-          <span class="badge">YOUTUBE</span>
-        </div>
+        <div class="box-header"><span class="box-title">D.A CONCEPT EĞİTİM VİDEOLARI</span><span class="badge">YOUTUBE</span></div>
         <div class="edu-box-body">
           <div class="edu-video-frame">
-            <iframe
-              src="https://www.youtube.com/embed/-0Cb6P09ZiU?start=60&rel=0"
-              title="D.A Concept Eğitim Videosu"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+            <iframe src="https://www.youtube.com/embed/-0Cb6P09ZiU?start=60&rel=0" title="Eğitim" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="edu-upcoming-bar">
             <span class="beacon beacon-yellow"></span>
-            <div class="edu-upcoming-text">
-              <span>YENİ EĞİTİM VİDEOLARI</span> YAKINDA EKLENECEK
-            </div>
+            <div class="edu-upcoming-text"><span>YENİ EĞİTİM VİDEOLARI</span> YAKINDA EKLENECEK</div>
           </div>
         </div>
       </div>
@@ -1998,51 +407,34 @@
   <!-- 3. ALT YARI -->
   <div class="bottom-split-row">
     <div class="bottom-half">
-      <div class="half-header-bar">
-        <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
-        <span class="badge">TOP 50 + BTC/ETH • TIKLA BÜYÜT</span>
-      </div>
-
+      <div class="half-header-bar"><div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div><span class="badge">TOP 50 + BTC/ETH</span></div>
       <div class="fibo-wrapper">
         <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" disabled>
-          <span class="nav-arrow">◀</span>
-          <span class="nav-label">GERİYE<br>GİT</span>
-          <span id="fibo-offset-badge" class="nav-counter">CANLI</span>
+          <span class="nav-arrow">◀</span><span class="nav-label">GERİYE<br>GİT</span><span id="fibo-offset-badge" class="nav-counter">CANLI</span>
         </button>
-
         <div id="fibo-row" class="fibo-grid">
           <div id="fibo-waiting" class="fibo-waiting-box">
-            <div class="fibo-waiting-title">
-              <span class="beacon beacon-yellow" style="width:12px; height:12px; margin-right:8px;"></span>
-              FİBONACCİ TEMASI BEKLENİYOR
-            </div>
+            <div class="fibo-waiting-title"><span class="beacon beacon-yellow" style="width:12px;height:12px;margin-right:8px;"></span>FİBONACCİ TEMASI BEKLENİYOR</div>
             <div class="fibo-waiting-sub">TOP 50 + BTC &amp; ETH • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
           </div>
         </div>
-
         <button id="btn-fibo-live" class="nav-btn" onclick="jumpFiboLive()" disabled>
-          <span class="nav-arrow">▶▶</span>
-          <span class="nav-label">GÜNCEL<br>YER</span>
+          <span class="nav-arrow">▶▶</span><span class="nav-label">GÜNCEL<br>YER</span>
         </button>
       </div>
     </div>
 
     <div class="bottom-half">
-      <div class="half-header-bar">
-        <div class="half-header-title">KESİŞİM SİNYAL BOTU</div>
-        <span class="badge">CANLI SİNYAL</span>
-      </div>
+      <div class="half-header-bar"><div class="half-header-title">KESİŞİM SİNYAL BOTU</div><span class="badge">CANLI SİNYAL</span></div>
       <div id="signal-feed" class="feed-list"></div>
     </div>
   </div>
 </div>
 
-<!-- 4. TRADERLAR İÇİN GERÇEK GRAFİK TAHMİN OYUNU -->
+<!-- 4. TRADER OYUNU -->
 <div id="trader-game-anchor" class="trader-game-section">
   <div class="game-banner">
-    <div class="game-title">
-      <span>TRADER REFLEKS OYUNU • LONG MU SHORT MU?</span>
-    </div>
+    <div class="game-title"><span>TRADER REFLEKS OYUNU • LONG MU SHORT MU?</span></div>
     <div class="game-score-pills">
       <div class="score-pill">SKOR: <span id="game-score-val">0</span></div>
       <div class="score-pill">DOĞRU: <span id="game-win-val">0</span></div>
@@ -2051,64 +443,47 @@
   </div>
 
   <div class="game-arena">
-    <div class="game-chart-panel">
-      <div class="game-canvas-box">
-        <canvas id="game-chart-canvas"></canvas>
-      </div>
-    </div>
-
+    <div class="game-chart-panel"><div class="game-canvas-box"><canvas id="game-chart-canvas"></canvas></div></div>
     <div class="game-decision-panel">
       <div class="game-question-box">
         <div id="game-pair-badge" class="game-question-title">YÜKLENİYOR...</div>
-        <div class="game-question-sub">
-          Gerçek piyasa grafiği tam karar noktasında kesildi. Mum yapısına, destek/direnç ve likidite bölgelerine göre sıradaki hareket ne olur?
-        </div>
+        <div class="game-question-sub">Gerçek piyasa grafiği tam karar noktasında kesildi. Sıradaki hareket ne olur?</div>
       </div>
-
       <div class="game-action-buttons">
         <button id="btn-guess-long" class="btn-trade-choice btn-long" onclick="submitGameGuess('LONG')">LONG ▲</button>
         <button id="btn-guess-short" class="btn-trade-choice btn-short" onclick="submitGameGuess('SHORT')">SHORT ▼</button>
       </div>
-
       <div id="game-result-card" class="game-result-card">
         <div class="result-headline" style="color:#FACC15;">KARARINI VER</div>
-        <div class="result-reason">
-          Yukarıdaki <b>LONG</b> veya <b>SHORT</b> butonlarından birine bas; kesilen gerçek mumlar açılsın ve sonucunu gör!
-        </div>
+        <div class="result-reason"><b>LONG</b> veya <b>SHORT</b> seç; kesilen gerçek mumlar açılsın!</div>
       </div>
-
       <button class="btn-next-round" onclick="startNewGameRound()">YENİ GERÇEK GRAFİK GETİR ↻</button>
     </div>
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + SES ODASI + KAYITLI/ŞİFRELİ SOHBET & ADMİN PANELİ -->
+<!-- 5. CANLI YAYIN + SES ODASI + SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
-      <span id="live-status-beacon" class="steady-dot steady-green" style="width:13px; height:13px;"></span>
+      <span id="live-status-beacon" class="steady-dot steady-green" style="width:13px;height:13px;"></span>
       <span id="live-status-heading">D.A CONCEPT CANLI YAYIN &amp; İZLEYİCİ SOHBETİ</span>
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN & ADMİN YETKİLENDİRME ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
   <div id="admin-control-bar" class="admin-control-bar">
     <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:105px;">
     <button class="admin-btn-start" onclick="loginAdminOnly()">ADMİN GİRİŞ</button>
-
     <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye Adı" style="width:170px;">
     <button class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
-
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" placeholder="Yayın Linki..." style="flex:1; min-width:170px;">
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" style="flex:1; min-width:170px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
-
     <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:140px;">
     <input type="time" id="custom-econ-time" class="admin-input" style="width:100px;">
     <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
   </div>
 
-  <!-- SADECE ADMİN GİRİŞ YAPINCA GÖRÜNEN CANLI İZLEYİCİ SÜRE & SES ODASI ONAY PANELİ -->
   <div id="admin-stream-telemetry" class="admin-stream-telemetry">
     <div class="telemetry-header">
       <span class="box-title" style="font-size:12.5px;">🔒 ADMİN ÖZEL — CANLI YAYIN İZLEYİCİLERİ &amp; İZLEME SÜRELERİ</span>
@@ -2121,37 +496,41 @@
       <span class="badge" id="admin-voice-req-badge">0 İSTEK</span>
     </div>
     <div id="admin-voice-requests-list" class="voice-requests-box"></div>
-    <div id="admin-voice-listener-host" style="width:0; height:0; overflow:hidden; position:absolute;"></div>
   </div>
 
   <div class="stream-and-chat-grid">
-    <!-- SOL: CANLI YAYIN + SES KONTROLLERİ + SESE KATILMA İSTEĞİ BUTONU + TAM EKRAN -->
     <div id="stream-player-wrapper" class="stream-player-wrapper">
       <div id="stream-player-box" class="stream-player-box">
         <div class="stream-offline-screen">
-          <span class="steady-dot steady-red" style="width:16px; height:16px;"></span>
+          <span class="steady-dot steady-red" style="width:16px;height:16px;"></span>
           <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
-          <div class="offline-sub">
-            Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
-          </div>
+          <div class="offline-sub">Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz</div>
         </div>
       </div>
 
-      <!-- KULLANICI SESE ALINDIĞINDA AÇILAN CANLI SES BAĞLANTI ÇUBUĞU -->
+      <!-- KULLANICI SESE ALINDIĞINDA AÇILAN GÖRÜNÜR MİKROFON BAĞLANTI ÇUBUĞU -->
       <div id="user-voice-live-bar" class="user-voice-live-bar">
-        <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ CANLI SES ODASINA BAĞLISINIZ</span>
-        <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
+        <div class="user-voice-top-row">
+          <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ AŞAĞIDAN MİKROFON İZNİNİ VERİP START'A BASIN</span>
+          <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
+        </div>
+        <div id="hidden-voice-iframe-host" class="user-voice-mic-frame"></div>
       </div>
-      <div id="hidden-voice-iframe-host" style="width:0; height:0; overflow:hidden; position:absolute;"></div>
+
+      <!-- ONAYLI KONUŞMACILARIN SESİNİ YAYINCIYA VE İZLEYİCİLERE AKTARAN ALICI ÇUBUK -->
+      <div id="voice-receiver-strip" class="voice-receiver-strip">
+        <span id="active-speakers-label">🔊 CANLI KONUŞMACI SESİ AKTİF</span>
+        <div id="voice-room-receiver-host" class="voice-receiver-mini-box"></div>
+      </div>
 
       <div class="stream-controls-bar">
         <div class="audio-controls-group">
           <button id="btn-mute-toggle" class="player-ctrl-btn" onclick="toggleStreamMute()">🔊 SES AÇIK</button>
-          <button class="player-ctrl-btn" onclick="adjustStreamVolume(-15)" title="Sesi Düşür">🔉 -</button>
+          <button class="player-ctrl-btn" onclick="adjustStreamVolume(-15)">🔉 -</button>
           <input type="range" id="stream-volume-slider" class="volume-slider" min="0" max="100" value="100" oninput="setStreamVolume(this.value)">
-          <button class="player-ctrl-btn" onclick="adjustStreamVolume(15)" title="Sesi Arttır">🔊 +</button>
+          <button class="player-ctrl-btn" onclick="adjustStreamVolume(15)">🔊 +</button>
           <span id="stream-volume-label" class="volume-pct">%100</span>
-          <button class="player-ctrl-btn" onclick="reloadStreamPlayer()" title="Yayın Akışını Yenile">↻ YENİLE</button>
+          <button class="player-ctrl-btn" onclick="reloadStreamPlayer()">↻ YENİLE</button>
         </div>
 
         <div class="audio-controls-group">
@@ -2161,13 +540,8 @@
       </div>
     </div>
 
-    <!-- SAĞ: KAYITLI / ŞİFRELİ İZLEYİCİ SOHBETİ & EMOJİ PANELİ -->
     <div class="chat-box-container">
-      <div class="chat-header">
-        <span class="box-title">İZLEYİCİ SOHBETİ &amp; YORUMLAR</span>
-        <span class="badge" id="chat-count-badge">7/24 AÇIK</span>
-      </div>
-
+      <div class="chat-header"><span class="box-title">İZLEYİCİ SOHBETİ &amp; YORUMLAR</span><span class="badge" id="chat-count-badge">7/24 AÇIK</span></div>
       <div id="chat-messages-list" class="chat-messages-list"></div>
 
       <div id="chat-auth-box" class="chat-auth-box">
@@ -2187,11 +561,9 @@
           <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b><span id="logged-admin-pill" class="admin-role-tag" style="display:none;">ADMİN</span></span>
           <button type="button" class="logout-mini-btn" onclick="logoutViewer()">Çıkış</button>
         </div>
-
         <div id="emoji-picker-box" class="emoji-picker-box"></div>
-
         <div class="chat-send-row">
-          <button type="button" class="emoji-toggle-btn" onclick="toggleEmojiPicker()" title="Emoji Ekle">😀</button>
+          <button type="button" class="emoji-toggle-btn" onclick="toggleEmojiPicker()">😀</button>
           <input type="text" id="viewer-msg-input" class="chat-msg-input" placeholder="Mesajınızı yazın..." maxlength="220" required>
           <button type="submit" class="chat-send-btn">GÖNDER</button>
         </div>
@@ -2200,120 +572,47 @@
   </div>
 </div>
 
-<!-- EN SAĞ ALT KÖŞEDE GÖRÜNMEZ GİZLİ TETİKLEYİCİ -->
-<button class="stealth-admin-trigger" ondblclick="toggleAdminBar()" tabindex="-1" aria-hidden="true">.</button>
+<button class="stealth-admin-trigger" ondblclick="toggleAdminBar()" tabindex="-1">.</button>
 
-<!-- TAM EKRAN FİBO GRAFİK PENCERESİ -->
 <div id="chart-fullscreen-modal" class="fullscreen-modal" onclick="closeChartModal(event)">
   <div class="modal-top-bar" onclick="event.stopPropagation()">
     <div id="modal-chart-title" class="modal-title">FİBONACCİ GRAFİK DETAYI</div>
     <button class="modal-close-btn" onclick="forceCloseChartModal()">KAPAT ✕</button>
   </div>
-  <div class="modal-img-frame" onclick="event.stopPropagation()">
-    <img id="modal-chart-img" src="" alt="Tam Ekran Fibo Grafik">
-  </div>
+  <div class="modal-img-frame" onclick="event.stopPropagation()"><img id="modal-chart-img" src="" alt="Fibo Grafik"></div>
   <div id="modal-chart-levels" class="modal-bottom-info" onclick="event.stopPropagation()"></div>
 </div>
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent";
-  const VOICE_ROOM_ID = "dnztrade_voice_r7geUW3H";
   const ADMIN_PASS = "dnz2026";
+  const GIF_POOL = ["gif1.gif","gif2.gif","gif3.gif","gif4.gif","gif5.gif","gif6.gif","gif7.gif","gif8.gif"];
+  const EMOJI_LIST = ["🚀","📈","📉","🔥","💰","💎","🎯","✅","❌","👏","🙌","😎","🤑","⚡","⚠️","🐂","🐻","🫡","❤️","😂"];
+  const MAX_NEWS = 4, MAX_SIGNALS = 6, MAX_FIBO_CARDS = 4;
 
-  const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
-  const EMOJI_LIST = ["🚀", "📈", "📉", "🔥", "💰", "💎", "🎯", "✅", "❌", "👏", "🙌", "😎", "🤑", "⚡", "⚠️", "🐂", "🐻", "🫡", "❤️", "😂"];
+  let top50Map = new Map(), newsQueue = [], seenNewsTitles = new Set();
+  let fiboHistory = [], seenFiboKeys = new Set(), fiboBackOffset = 0, currentLiqCandles = [];
+  let isAdminAuthenticated = false, adminUsersSet = new Set(), currentActiveStreamKey = "", activeLoggedUser = null, authMode = "login";
 
-  const MAX_NEWS = 4;
-  const MAX_SIGNALS = 6;
-  const MAX_FIBO_CARDS = 4;
+  const getRandomGif = () => GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
+  const getTimeNow = () => new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false });
+  const getTodayKeyIstanbul = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const formatPrice = (p) => { const n = parseFloat(p); return n >= 1000 ? n.toFixed(1) : (n >= 1 ? n.toFixed(4) : n.toFixed(6)); };
+  const formatCompactUsd = (a) => a >= 1e6 ? `$${(a/1e6).toFixed(2)}M` : (a >= 1e3 ? `$${(a/1e3).toFixed(0)}K` : `$${a.toFixed(0)}`);
+  const escapeHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const formatDurationMMSS = (sec) => { const s = Math.max(0, Math.floor(sec)); const h = Math.floor(s/3600); const m = String(Math.floor((s%3600)/60)).padStart(2,'0'); const r = String(s%60).padStart(2,'0'); return h > 0 ? `${h}:${m}:${r}` : `${m}:${r}`; };
 
-  let top50Map = new Map();
-  let newsQueue = [];
-  let seenNewsTitles = new Set();
-
-  let fiboHistory = [];
-  let seenFiboKeys = new Set();
-  let fiboBackOffset = 0;
-  let currentLiqCandles = [];
-
-  let isAdminAuthenticated = false;
-  let adminUsersSet = new Set();
-  let currentActiveStreamKey = "";
-  let activeLoggedUser = null;
-  let authMode = "login";
-
-  function getRandomGif() {
-    return GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
-  }
-
-  function getTimeNow() {
-    return new Date().toLocaleTimeString('tr-TR', {
-      timeZone: 'Europe/Istanbul',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-  }
-
-  function getTodayKeyIstanbul() {
-    return new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Europe/Istanbul',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).format(new Date());
-  }
-
-  function formatPrice(p) {
-    const num = parseFloat(p);
-    if (num >= 1000) return num.toFixed(1);
-    if (num >= 1) return num.toFixed(4);
-    return num.toFixed(6);
-  }
-
-  function formatCompactUsd(amount) {
-    if (amount >= 1_000_000) return `$${(amount / 1_000_000).toFixed(2)}M`;
-    if (amount >= 1_000) return `$${(amount / 1_000).toFixed(0)}K`;
-    return `$${amount.toFixed(0)}`;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function formatDurationMMSS(totalSec) {
-    const s = Math.max(0, Math.floor(totalSec));
-    const hrs = Math.floor(s / 3600);
-    const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-    const secs = String(s % 60).padStart(2, '0');
-    return hrs > 0 ? `${hrs}:${mins}:${secs}` : `${mins}:${secs}`;
-  }
-
-  // =========================================================================
-  // ADMİN LİSTESİ YÖNETİMİ
-  // =========================================================================
+  // ADMİN LİSTESİ
   async function syncAdminUsersList() {
     try {
       const res = await fetch(`${FIREBASE_URL}/admin_kullanicilar.json`);
       const data = await res.json();
       adminUsersSet.clear();
-      if (data) {
-        Object.keys(data).forEach(k => {
-          if (data[k] === true || (data[k] && data[k].aktif)) {
-            adminUsersSet.add(k.toLowerCase());
-          }
-        });
-      }
+      if (data) Object.keys(data).forEach(k => { if (data[k] === true || (data[k] && data[k].aktif)) adminUsersSet.add(k.toLowerCase()); });
       if (activeLoggedUser && adminUsersSet.has(activeLoggedUser.toLowerCase())) {
-        if (!isAdminAuthenticated) {
-          isAdminAuthenticated = true;
-          document.getElementById('admin-pass-input').value = ADMIN_PASS;
-        }
+        isAdminAuthenticated = true;
+        document.getElementById('admin-pass-input').value = ADMIN_PASS;
       }
       updateChatAuthUI();
     } catch (e) {}
@@ -2321,42 +620,24 @@
 
   async function grantAdminToUser() {
     const pass = document.getElementById('admin-pass-input').value;
-    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
-      alert("Hatalı şifre!");
-      return;
-    }
+    if (!isAdminAuthenticated && pass !== ADMIN_PASS) return alert("Hatalı şifre!");
     const targetInput = document.getElementById('grant-admin-username');
     const targetUser = targetInput.value.trim();
-    if (!targetUser) {
-      alert("Adminlik verilecek kullanıcı adını yazın.");
-      return;
-    }
+    if (!targetUser) return alert("Kullanıcı adı yazın.");
     const key = targetUser.toLowerCase();
     const userRes = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(key)}.json`);
     const userObj = await userRes.json();
-    if (!userObj) {
-      alert("Bu kullanıcı adı henüz kayıtlı değil! Önce kullanıcının Kayıt Olması gerekir.");
-      return;
-    }
-
+    if (!userObj) return alert("Bu kullanıcı adı henüz kayıtlı değil!");
     await fetch(`${FIREBASE_URL}/admin_kullanicilar/${encodeURIComponent(key)}.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kullaniciAdi: userObj.kullaniciAdi || targetUser,
-        aktif: true,
-        tarih: getTimeNow()
-      })
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kullaniciAdi: userObj.kullaniciAdi || targetUser, aktif: true, tarih: getTimeNow() })
     });
-
     targetInput.value = '';
     await syncAdminUsersList();
-    alert(`"${userObj.kullaniciAdi || targetUser}" kullanıcısına Admin yetkisi verildi! Giriş yaptığında otomatik Admin olacak.`);
+    alert(`"${userObj.kullaniciAdi || targetUser}" kullanıcısına Admin yetkisi verildi!`);
   }
 
-  // =========================================================================
-  // ANLIK ZİYARET, TOPLAM ZİYARET & ADMİN İZLEYİCİ SÜRE TAKİBİ
-  // =========================================================================
+  // ZİYARETÇİ SAYACI & ADMİN İZLEYİCİ SÜRESİ
   const visitorSessionId = sessionStorage.getItem('dnz_sid') || ('v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
   sessionStorage.setItem('dnz_sid', visitorSessionId);
   const visitorJoinedAt = Number(sessionStorage.getItem('dnz_joined_at')) || Date.now();
@@ -2368,12 +649,7 @@
         sessionStorage.setItem('dnz_counted_total', '1');
         const res = await fetch(`${FIREBASE_URL}/ziyaret_toplam.json`);
         const cur = await res.json();
-        const nextTotal = (typeof cur === 'number' ? cur : 0) + 1;
-        await fetch(`${FIREBASE_URL}/ziyaret_toplam.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(nextTotal)
-        });
+        await fetch(`${FIREBASE_URL}/ziyaret_toplam.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify((typeof cur === 'number' ? cur : 0) + 1) });
       }
     } catch (e) {}
   }
@@ -2381,37 +657,22 @@
   async function syncVisitorPresenceAndStats() {
     const now = Date.now();
     const displayName = activeLoggedUser || ('Misafir #' + visitorSessionId.slice(-4).toUpperCase());
-
     try {
       await fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          isim: displayName,
-          baslangic: visitorJoinedAt,
-          sonGorulme: now
-        })
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isim: displayName, baslangic: visitorJoinedAt, sonGorulme: now })
       });
-
-      const [activeRes, totalRes] = await Promise.all([
-        fetch(`${FIREBASE_URL}/ziyaret_aktif.json`),
-        fetch(`${FIREBASE_URL}/ziyaret_toplam.json`)
-      ]);
+      const [activeRes, totalRes] = await Promise.all([fetch(`${FIREBASE_URL}/ziyaret_aktif.json`), fetch(`${FIREBASE_URL}/ziyaret_toplam.json`)]);
       const activeData = await activeRes.json();
       const totalVal = await totalRes.json();
-
       const liveWatchers = [];
       if (activeData) {
         Object.keys(activeData).forEach(sid => {
           const item = activeData[sid];
-          if (item && (now - (item.sonGorulme || 0)) <= 45000) {
-            liveWatchers.push(item);
-          } else if (sid !== visitorSessionId) {
-            fetch(`${FIREBASE_URL}/ziyaret_aktif/${sid}.json`, { method: 'DELETE' }).catch(() => {});
-          }
+          if (item && (now - (item.sonGorulme || 0)) <= 45000) liveWatchers.push(item);
+          else if (sid !== visitorSessionId) fetch(`${FIREBASE_URL}/ziyaret_aktif/${sid}.json`, { method: 'DELETE' }).catch(() => {});
         });
       }
-
       const onlineCount = Math.max(1, liveWatchers.length);
       document.getElementById('stat-online-visitors').textContent = onlineCount;
       document.getElementById('stat-total-visitors').textContent = typeof totalVal === 'number' ? totalVal : onlineCount;
@@ -2420,20 +681,12 @@
       if (isAdminAuthenticated) {
         telemetryBox.classList.add('visible');
         document.getElementById('admin-watcher-count-badge').textContent = `${liveWatchers.length} CANLI İZLEYİCİ`;
-
         const listEl = document.getElementById('admin-watcher-list');
         listEl.innerHTML = '';
-        liveWatchers.sort((a, b) => (a.baslangic || now) - (b.baslangic || now));
-
-        liveWatchers.forEach(w => {
-          const elapsedSec = (now - (w.baslangic || now)) / 1000;
+        liveWatchers.sort((a, b) => (a.baslangic || now) - (b.baslangic || now)).forEach(w => {
           const chip = document.createElement('div');
           chip.className = 'watcher-chip';
-          chip.innerHTML = `
-            <span class="steady-dot steady-green" style="width:7px; height:7px; margin-right:0;"></span>
-            <b>${escapeHtml(w.isim || 'Misafir')}</b>
-            <span class="watcher-dur">⏱ ${formatDurationMMSS(elapsedSec)}</span>
-          `;
+          chip.innerHTML = `<span class="steady-dot steady-green" style="width:7px;height:7px;margin-right:0;"></span><b>${escapeHtml(w.isim || 'Misafir')}</b><span class="watcher-dur">⏱ ${formatDurationMMSS((now - (w.baslangic || now)) / 1000)}</span>`;
           listEl.appendChild(chip);
         });
       } else {
@@ -2442,34 +695,42 @@
     } catch (e) {}
   }
 
-  window.addEventListener('beforeunload', () => {
-    try {
-      fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true });
-    } catch (e) {}
-  });
+  window.addEventListener('beforeunload', () => { try { fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true }); } catch (e) {} });
 
-  // =========================================================================
-  // CANLI YAYIN SESE KATILMA İSTEĞİ & ADMİN ONAY / SUSTUR / AT SİSTEMİ
-  // (YAYIN HATTIYLA ÇAKIŞMAZ — AYRI GİZLİ SES ODASINDA ÇALIŞIR)
-  // =========================================================================
-  let activeVoicePushUrl = "";
-  let adminVoiceRoomAttached = false;
+  // SESE KATILMA İSTEĞİ & ÇİFT YÖNLÜ SES AKTARIMI (YAYINCI + İZLEYİCİLER)
+  let activeVoicePushUrl = "", activeVoiceReceiverSignature = "";
 
-  async function requestToJoinVoice() {
-    if (!activeLoggedUser) {
-      alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından kullanıcı adınızla giriş yapmalısınız!");
+  function updateVoiceRoomReceivers(approvedItems) {
+    const strip = document.getElementById('voice-receiver-strip');
+    const host = document.getElementById('voice-room-receiver-host');
+    const label = document.getElementById('active-speakers-label');
+    if (!host || !strip) return;
+
+    const myKey = activeLoggedUser ? activeLoggedUser.toLowerCase() : "";
+    const otherSpeakers = approvedItems.filter(it => it.key !== myKey);
+    const sig = otherSpeakers.map(it => it.key).sort().join(",");
+
+    if (sig === activeVoiceReceiverSignature) return;
+    activeVoiceReceiverSignature = sig;
+
+    if (otherSpeakers.length === 0) {
+      strip.classList.remove('active');
+      host.innerHTML = "";
       return;
     }
+
+    strip.classList.add('active');
+    label.textContent = "🔊 KONUŞANLAR: " + otherSpeakers.map(it => it.name).join(", ");
+    const viewList = otherSpeakers.map(it => `sp_${encodeURIComponent(it.key)}`).join(",");
+    host.innerHTML = `<iframe id="voice-room-receiver-iframe" src="https://vdo.ninja/?view=${viewList}&cleanoutput&autoplay&transparent" allow="autoplay *; encrypted-media *"></iframe>`;
+  }
+
+  async function requestToJoinVoice() {
+    if (!activeLoggedUser) return alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından giriş yapmalısınız!");
     const userKey = activeLoggedUser.toLowerCase();
     await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kullanici: activeLoggedUser,
-        durum: 'bekliyor',
-        susturuldu: false,
-        saat: getTimeNow()
-      })
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kullanici: activeLoggedUser, durum: 'bekliyor', susturuldu: false, saat: getTimeNow() })
     });
     const btn = document.getElementById('btn-request-voice');
     btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
@@ -2479,8 +740,7 @@
 
   async function leaveVoiceRoom() {
     if (!activeLoggedUser) return;
-    const userKey = activeLoggedUser.toLowerCase();
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, { method: 'DELETE' });
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(activeLoggedUser.toLowerCase())}.json`, { method: 'DELETE' });
     disconnectLocalVoiceIframe();
     syncVoiceRoomState();
   }
@@ -2495,29 +755,21 @@
     btn.disabled = false;
   }
 
-  async function adminApproveVoice(userKey) {
+  async function adminApproveVoice(k) {
     if (!isAdminAuthenticated) return;
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ durum: 'onayli', susturuldu: false })
-    });
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ durum: 'onayli', susturuldu: false }) });
     syncVoiceRoomState();
   }
 
-  async function adminToggleMuteVoice(userKey, nextMuteState) {
+  async function adminToggleMuteVoice(k, state) {
     if (!isAdminAuthenticated) return;
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ susturuldu: nextMuteState })
-    });
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ susturuldu: state }) });
     syncVoiceRoomState();
   }
 
-  async function adminKickVoice(userKey) {
+  async function adminKickVoice(k) {
     if (!isAdminAuthenticated) return;
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, { method: 'DELETE' });
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
     syncVoiceRoomState();
   }
 
@@ -2525,6 +777,16 @@
     try {
       const res = await fetch(`${FIREBASE_URL}/ses_istekleri.json`);
       const data = await res.json();
+
+      const approvedItems = [];
+      if (data) {
+        Object.keys(data).forEach(k => {
+          if (data[k] && data[k].durum === 'onayli' && !data[k].susturuldu) {
+            approvedItems.push({ key: k, name: data[k].kullanici || k });
+          }
+        });
+      }
+      updateVoiceRoomReceivers(approvedItems);
 
       if (activeLoggedUser) {
         const myKey = activeLoggedUser.toLowerCase();
@@ -2547,173 +809,76 @@
           btn.disabled = true;
           liveBar.classList.add('active');
 
-          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&room=${VOICE_ROOM_ID}&audiopush&novideo&autostart&cleanoutput`;
+          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&webcam&novideo&audiodevice=1&autostart&cleanoutput&label=${encodeURIComponent(activeLoggedUser)}`;
           if (activeVoicePushUrl !== pushUrl) {
             activeVoicePushUrl = pushUrl;
-            document.getElementById('hidden-voice-iframe-host').innerHTML = `
-              <iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone; autoplay"></iframe>
-            `;
+            document.getElementById('hidden-voice-iframe-host').innerHTML = `<iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone *; autoplay *; camera *"></iframe>`;
           }
 
           const mutedByAdmin = Boolean(myRecord.susturuldu);
           const vIframe = document.getElementById('user-voice-push-iframe');
           if (vIframe && vIframe.contentWindow) {
-            try {
-              vIframe.contentWindow.postMessage({ mute: mutedByAdmin }, '*');
-            } catch (e) {}
+            try { vIframe.contentWindow.postMessage({ mute: mutedByAdmin }, '*'); } catch (e) {}
           }
-
-          if (mutedByAdmin) {
-            statusText.style.color = "#FF1E42";
-            statusText.textContent = "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ";
-          } else {
-            statusText.style.color = "#00FF66";
-            statusText.textContent = "🎙️ CANLI SES ODASINA BAĞLISINIZ (MİKROFON AÇIK)";
-          }
+          statusText.style.color = mutedByAdmin ? "#FF1E42" : "#00FF66";
+          statusText.textContent = mutedByAdmin ? "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ" : "🎙️ MİKROFON İZNİNİ ONAYLAYIN VE KONUŞUN";
         }
       }
 
       if (isAdminAuthenticated) {
-        // Admin giriş yaptığında ses odası dinleyicisini ayrı kanalda otomatik başlat
-        if (!adminVoiceRoomAttached) {
-          adminVoiceRoomAttached = true;
-          document.getElementById('admin-voice-listener-host').innerHTML = `
-            <iframe src="https://vdo.ninja/?room=${VOICE_ROOM_ID}&scene&cleanoutput&autostart" allow="autoplay"></iframe>
-          `;
-        }
-
         const reqListEl = document.getElementById('admin-voice-requests-list');
         const badgeEl = document.getElementById('admin-voice-req-badge');
         reqListEl.innerHTML = '';
-
         const keys = data ? Object.keys(data) : [];
         badgeEl.textContent = `${keys.length} KİŞİ`;
-
         if (keys.length === 0) {
-          reqListEl.innerHTML = `<span style="color:#888888; font-size:12px;">Şu an bekleyen veya seste olan kullanıcı yok.</span>`;
+          reqListEl.innerHTML = `<span style="color:#888;font-size:12px;">Şu an bekleyen veya seste olan kullanıcı yok.</span>`;
           return;
         }
-
         keys.forEach(k => {
           const item = data[k];
           const isApproved = item.durum === 'onayli';
           const isMuted = Boolean(item.susturuldu);
           const card = document.createElement('div');
           card.className = 'voice-req-card' + (isApproved ? ' approved-speaker' : '');
-
-          if (!isApproved) {
-            card.innerHTML = `
-              <span>🙋 <b style="color:#FACC15;">${escapeHtml(item.kullanici)}</b> (${escapeHtml(item.saat || '')})</span>
-              <button class="mini-act-btn btn-approve" onclick="adminApproveVoice('${k}')">ONAYLA (SESE AL)</button>
-              <button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">REDDET</button>
-            `;
-          } else {
-            card.innerHTML = `
-              <span>${isMuted ? '🔇' : '🎙️'} <b style="color:#00FF66;">${escapeHtml(item.kullanici)}</b></span>
-              <button class="mini-act-btn btn-mute-sp" onclick="adminToggleMuteVoice('${k}', ${!isMuted})">${isMuted ? 'SESİNİ AÇ' : 'SUSTUR'}</button>
-              <button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">AT</button>
-            `;
-          }
+          card.innerHTML = !isApproved
+            ? `<span>🙋 <b style="color:#FACC15;">${escapeHtml(item.kullanici)}</b> (${escapeHtml(item.saat || '')})</span><button class="mini-act-btn btn-approve" onclick="adminApproveVoice('${k}')">ONAYLA (SESE AL)</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">REDDET</button>`
+            : `<span>${isMuted ? '🔇' : '🎙️'} <b style="color:#00FF66;">${escapeHtml(item.kullanici)}</b></span><button class="mini-act-btn btn-mute-sp" onclick="adminToggleMuteVoice('${k}', ${!isMuted})">${isMuted ? 'SESİNİ AÇ' : 'SUSTUR'}</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">AT</button>`;
           reqListEl.appendChild(card);
         });
       }
     } catch (e) {}
   }
 
-  // =========================================================================
-  // 4. SAĞ ÜST TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL)
-  // =========================================================================
+  // SAĞ ÜST SAAT
   let prevH = "", prevM = "", prevS = "";
   function updateFlipClock() {
-    const parts = new Intl.DateTimeFormat('tr-TR', {
-      timeZone: 'Europe/Istanbul',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).formatToParts(new Date());
-
+    const parts = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
     const h = (parts.find(p => p.type === 'hour') || {}).value || '00';
     const m = (parts.find(p => p.type === 'minute') || {}).value || '00';
     const s = (parts.find(p => p.type === 'second') || {}).value || '00';
-
-    const elH = document.getElementById('flip-hour');
-    const elM = document.getElementById('flip-min');
-    const elS = document.getElementById('flip-sec');
-
-    if (h !== prevH) {
-      prevH = h;
-      elH.textContent = h;
-      elH.classList.remove('page-flip');
-      void elH.offsetWidth;
-      elH.classList.add('page-flip');
-    }
-    if (m !== prevM) {
-      prevM = m;
-      elM.textContent = m;
-      elM.classList.remove('page-flip');
-      void elM.offsetWidth;
-      elM.classList.add('page-flip');
-    }
-    if (s !== prevS) {
-      prevS = s;
-      elS.textContent = s;
-      elS.classList.remove('page-flip');
-      void elS.offsetWidth;
-      elS.classList.add('page-flip');
-    }
+    [['flip-hour', h, prevH, v => prevH = v], ['flip-min', m, prevM, v => prevM = v], ['flip-sec', s, prevS, v => prevS = v]].forEach(([id, val, old, set]) => {
+      if (val !== old) { set(val); const el = document.getElementById(id); el.textContent = val; el.classList.remove('page-flip'); void el.offsetWidth; el.classList.add('page-flip'); }
+    });
   }
 
-  // =========================================================================
-  // 3. EKONOMİK VERİ TAKVİMİ (UTC+3 İSTANBUL DÜZELTMELİ)
-  // =========================================================================
-  let todayEconEvents = [];
-  let econCloseTimer = null;
-
-  function buildIstanbulTimestamp(hour, minute) {
-    const todayIso = getTodayKeyIstanbul();
-    const hh = String(hour).padStart(2, '0');
-    const mm = String(minute).padStart(2, '0');
-    return new Date(`${todayIso}T${hh}:${mm}:00+03:00`).getTime();
-  }
-
-  function formatIstanbulHHMM(ts) {
-    return new Intl.DateTimeFormat('tr-TR', {
-      timeZone: 'Europe/Istanbul',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    }).format(new Date(ts));
-  }
+  // EKONOMİK VERİ TAKVİMİ (UTC+3 İSTANBUL)
+  let todayEconEvents = [], econCloseTimer = null;
+  const buildIstanbulTimestamp = (h, m) => new Date(`${getTodayKeyIstanbul()}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00+03:00`).getTime();
+  const formatIstanbulHHMM = (ts) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts));
 
   async function loadEconomicCalendar() {
     let events = [];
-    const todayIstanbulStr = getTodayKeyIstanbul();
-
+    const todayStr = getTodayKeyIstanbul();
     try {
       const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
       const data = await res.json();
       if (Array.isArray(data)) {
         data.forEach(ev => {
           if (ev.impact === 'High' && ev.date) {
-            const rawTs = new Date(ev.date).getTime();
-            const correctedTs = rawTs + 60 * 60 * 1000;
-            const evDayIstanbul = new Intl.DateTimeFormat('en-CA', {
-              timeZone: 'Europe/Istanbul',
-              year: 'numeric',
-              month: '2-digit',
-              day: '2-digit'
-            }).format(new Date(correctedTs));
-
-            if (evDayIstanbul === todayIstanbulStr) {
-              events.push({
-                title: `${ev.country} — ${ev.title}`,
-                timeStr: formatIstanbulHHMM(correctedTs),
-                timestamp: correctedTs,
-                forecast: ev.forecast || '-',
-                previous: ev.previous || '-'
-              });
-            }
+            const correctedTs = new Date(ev.date).getTime() + 3600000;
+            const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(correctedTs));
+            if (evDay === todayStr) events.push({ title: `${ev.country} — ${ev.title}`, timeStr: formatIstanbulHHMM(correctedTs), timestamp: correctedTs, forecast: ev.forecast || '-', previous: ev.previous || '-' });
           }
         });
       }
@@ -2722,21 +887,13 @@
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
-      if (fbData) {
-        Object.values(fbData).forEach(item => {
-          if (item.tarih === todayIstanbulStr && item.saat) {
-            const [hh, mm] = item.saat.split(':').map(Number);
-            const ts = buildIstanbulTimestamp(hh, mm);
-            events.push({
-              title: item.baslik,
-              timeStr: formatIstanbulHHMM(ts),
-              timestamp: ts,
-              forecast: 'Yüksek Etki',
-              previous: '-'
-            });
-          }
-        });
-      }
+      if (fbData) Object.values(fbData).forEach(it => {
+        if (it.tarih === todayStr && it.saat) {
+          const [hh, mm] = it.saat.split(':').map(Number);
+          const ts = buildIstanbulTimestamp(hh, mm);
+          events.push({ title: it.baslik, timeStr: formatIstanbulHHMM(ts), timestamp: ts, forecast: 'Yüksek Etki', previous: '-' });
+        }
+      });
     } catch (e) {}
 
     if (events.length === 0) {
@@ -2746,144 +903,47 @@
         { title: "FOMC / Fed Üyesi Konuşması & Likidite Penceresi", timeStr: "21:00", timestamp: buildIstanbulTimestamp(21, 0), forecast: "Volatilite", previous: "-" }
       ];
     }
-
     events.sort((a, b) => a.timestamp - b.timestamp);
     todayEconEvents = events;
-    renderEconDropdownList();
+    const listEl = document.getElementById('econ-events-list');
+    document.getElementById('econ-btn-beacon').className = todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
+    listEl.innerHTML = todayEconEvents.map(ev => `<div class="econ-item"><div class="econ-item-top"><span class="econ-time-badge">${ev.timeStr} (TR)</span><span style="color:#FF1E42;font-size:11px;font-weight:800;">● YÜKSEK ETKİ</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`).join('');
     updateEconAlertsAndPin();
   }
 
-  function renderEconDropdownList() {
-    const listEl = document.getElementById('econ-events-list');
-    const beacon = document.getElementById('econ-btn-beacon');
-    if (!listEl) return;
-
-    const now = Date.now();
-    const hasUpcomingToday = todayEconEvents.some(e => e.timestamp > now - 15 * 60 * 1000);
-    beacon.className = hasUpcomingToday ? "beacon beacon-red" : "beacon beacon-yellow";
-
-    listEl.innerHTML = '';
-    todayEconEvents.forEach(ev => {
-      const div = document.createElement('div');
-      div.className = 'econ-item';
-      div.innerHTML = `
-        <div class="econ-item-top">
-          <span class="econ-time-badge">${ev.timeStr} (TR)</span>
-          <span style="color:#FF1E42; font-size:11px; font-weight:800;">● YÜKSEK ETKİ</span>
-        </div>
-        <div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div>
-        <div style="color:#AAAAAA; font-size:11px; margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div>
-      `;
-      listEl.appendChild(div);
-    });
-  }
-
-  function openEconPopover() {
-    if (econCloseTimer) clearTimeout(econCloseTimer);
-    document.getElementById('econ-popover').classList.add('open');
-  }
-
-  function scheduleCloseEconPopover() {
-    econCloseTimer = setTimeout(() => {
-      document.getElementById('econ-popover').classList.remove('open');
-    }, 260);
-  }
-
-  function toggleEconPopover(e) {
-    e.stopPropagation();
-    document.getElementById('econ-popover').classList.toggle('open');
-  }
-
-  document.addEventListener('click', (e) => {
-    const wrap = document.getElementById('econ-dropdown-wrap');
-    if (wrap && !wrap.contains(e.target)) {
-      document.getElementById('econ-popover').classList.remove('open');
-    }
-  });
+  function openEconPopover() { if (econCloseTimer) clearTimeout(econCloseTimer); document.getElementById('econ-popover').classList.add('open'); }
+  function scheduleCloseEconPopover() { econCloseTimer = setTimeout(() => document.getElementById('econ-popover').classList.remove('open'), 260); }
+  function toggleEconPopover(e) { e.stopPropagation(); document.getElementById('econ-popover').classList.toggle('open'); }
+  document.addEventListener('click', (e) => { const w = document.getElementById('econ-dropdown-wrap'); if (w && !w.contains(e.target)) document.getElementById('econ-popover').classList.remove('open'); });
 
   async function addCustomEconEvent() {
-    const pass = document.getElementById('admin-pass-input').value;
-    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
-      alert("Hatalı şifre!");
-      return;
-    }
+    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
     const title = document.getElementById('custom-econ-title').value.trim();
     const timeStr = document.getElementById('custom-econ-time').value;
-    if (!title || !timeStr) {
-      alert("Veri adı ve saatini girin.");
-      return;
-    }
-    await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        baslik: title,
-        saat: timeStr,
-        tarih: getTodayKeyIstanbul()
-      })
-    });
+    if (!title || !timeStr) return alert("Veri adı ve saatini girin.");
+    await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baslik: title, saat: timeStr, tarih: getTodayKeyIstanbul() }) });
     document.getElementById('custom-econ-title').value = '';
     loadEconomicCalendar();
-  }
-
-  function getImminentEconEvent() {
-    const now = Date.now();
-    const twoHoursMs = 2 * 60 * 60 * 1000;
-    return todayEconEvents.find(ev => (ev.timestamp - now) <= twoHoursMs && (ev.timestamp - now) >= -5 * 60 * 1000) || null;
-  }
-
-  function formatCountdown(ms) {
-    if (ms <= 0) return "ŞİMDİ AÇIKLANIYOR!";
-    const totalSec = Math.floor(ms / 1000);
-    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-    const secs = String(totalSec % 60).padStart(2, '0');
-    return `${hrs}:${mins}:${secs}`;
   }
 
   function updateEconAlertsAndPin() {
     const container = document.getElementById('news-feed');
     if (!container) return;
-
-    const imminent = getImminentEconEvent();
+    const now = Date.now();
+    const imminent = todayEconEvents.find(ev => (ev.timestamp - now) <= 7200000 && (ev.timestamp - now) >= -300000) || null;
     let pinnedEl = document.getElementById('pinned-econ-news-card');
-
     if (imminent) {
-      const diffMs = imminent.timestamp - Date.now();
-      const cdText = formatCountdown(diffMs);
-
-      if (!pinnedEl) {
-        pinnedEl = document.createElement('div');
-        pinnedEl.id = 'pinned-econ-news-card';
-        pinnedEl.className = 'pinned-econ-card';
-        container.appendChild(pinnedEl);
-      }
-      if (container.lastElementChild !== pinnedEl) {
-        container.appendChild(pinnedEl);
-      }
-      while (container.children.length > MAX_NEWS) {
-        if (container.children[container.children.length - 2]) {
-          container.removeChild(container.children[container.children.length - 2]);
-        } else {
-          break;
-        }
-      }
-
-      pinnedEl.innerHTML = `
-        <div class="row-top">
-          <span class="yellow-text"><span class="beacon beacon-red"></span>ÖNEMLİ VERİ (${imminent.timeStr})</span>
-          <span class="countdown-pill">⏳ ${cdText}</span>
-        </div>
-        <div class="white-bold" style="font-size:12px;">${escapeHtml(imminent.title)}</div>
-      `;
-    } else if (pinnedEl) {
-      pinnedEl.remove();
-    }
+      const diff = imminent.timestamp - now;
+      const tot = Math.max(0, Math.floor(diff / 1000));
+      const cdText = diff <= 0 ? "ŞİMDİ AÇIKLANIYOR!" : `${String(Math.floor(tot/3600)).padStart(2,'0')}:${String(Math.floor((tot%3600)/60)).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`;
+      if (!pinnedEl) { pinnedEl = document.createElement('div'); pinnedEl.id = 'pinned-econ-news-card'; pinnedEl.className = 'pinned-econ-card'; container.appendChild(pinnedEl); }
+      if (container.lastElementChild !== pinnedEl) container.appendChild(pinnedEl);
+      while (container.children.length > MAX_NEWS) container.removeChild(container.children[container.children.length - 2]);
+      pinnedEl.innerHTML = `<div class="row-top"><span class="yellow-text"><span class="beacon beacon-red"></span>ÖNEMLİ VERİ (${imminent.timeStr})</span><span class="countdown-pill">⏳ ${cdText}</span></div><div class="white-bold" style="font-size:12px;">${escapeHtml(imminent.title)}</div>`;
+    } else if (pinnedEl) pinnedEl.remove();
   }
 
-  // =========================================================================
-  // 1. TÜRKÇE HABERLER
-  // =========================================================================
+  // HABERLER
   async function loadAllTurkishNews() {
     const feeds = [
       { name: 'COINTELEGRAPH TR', url: 'https://tr.cointelegraph.com/rss' },
@@ -2892,24 +952,17 @@
       { name: 'UZMANCOIN', url: 'https://uzmancoin.com/feed/' },
       { name: 'BITCOINSİSTEMİ', url: 'https://www.bitcoinsistemi.com/feed/' }
     ];
-
     for (const src of feeds) {
       try {
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
         const json = await res.json();
         if (json.status === 'ok' && Array.isArray(json.items)) {
           json.items.slice(0, 15).forEach(art => {
-            const cleanTitle = art.title.trim();
-            if (cleanTitle && !seenNewsTitles.has(cleanTitle)) {
-              seenNewsTitles.add(cleanTitle);
-              const pubDate = new Date(art.pubDate.replace(' ', 'T') + 'Z');
-              const timeStr = isNaN(pubDate) ? getTimeNow() : pubDate.toLocaleTimeString('tr-TR', {
-                timeZone: 'Europe/Istanbul',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: false
-              });
-              newsQueue.push({ source: src.name, title: cleanTitle, time: timeStr });
+            const clean = art.title.trim();
+            if (clean && !seenNewsTitles.has(clean)) {
+              seenNewsTitles.add(clean);
+              const d = new Date(art.pubDate.replace(' ', 'T') + 'Z');
+              newsQueue.push({ source: src.name, title: clean, time: isNaN(d) ? getTimeNow() : d.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }) });
             }
           });
         }
@@ -2920,1130 +973,333 @@
 
   function pushNextNewsCard() {
     if (newsQueue.length === 0) return;
-    const item = newsQueue.shift();
-    newsQueue.push(item);
-
+    const item = newsQueue.shift(); newsQueue.push(item);
     const container = document.getElementById('news-feed');
     const pinnedEl = document.getElementById('pinned-econ-news-card');
-
     const card = document.createElement('div');
     card.className = 'card down-anim';
-    card.innerHTML = `
-      <div class="news-card-inner">
-        <div style="flex:1; min-width:0;">
-          <div class="row-top">
-            <span class="yellow-text">${item.source}</span>
-            <span class="time-text">${item.time}</span>
-          </div>
-          <div class="white-text">${item.title}</div>
-        </div>
-        <img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'">
-      </div>
-    `;
+    card.innerHTML = `<div class="news-card-inner"><div style="flex:1;min-width:0;"><div class="row-top"><span class="yellow-text">${item.source}</span><span class="time-text">${item.time}</span></div><div class="white-text">${item.title}</div></div><img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'"></div>`;
     container.insertBefore(card, container.firstChild);
-
-    if (pinnedEl) {
-      container.appendChild(pinnedEl);
-      while (container.children.length > MAX_NEWS) {
-        container.removeChild(container.children[container.children.length - 2]);
-      }
-    } else {
-      while (container.children.length > MAX_NEWS) {
-        container.removeChild(container.lastChild);
-      }
-    }
+    if (pinnedEl) { container.appendChild(pinnedEl); while (container.children.length > MAX_NEWS) container.removeChild(container.children[container.children.length - 2]); }
+    else { while (container.children.length > MAX_NEWS) container.removeChild(container.lastChild); }
   }
 
-  // =========================================================================
-  // YAYIN SES & TAM EKRAN & YENİLEME KONTROLLERİ
-  // =========================================================================
-  let isStreamMuted = false;
-  let currentStreamVolume = 100;
-
+  // YAYIN SES & TAM EKRAN
+  let isStreamMuted = false, currentStreamVolume = 100;
   function applyStreamAudioState() {
-    const iframe = document.querySelector('#stream-player-box iframe');
+    const eff = isStreamMuted ? 0 : currentStreamVolume;
+    document.getElementById('stream-volume-slider').value = eff;
+    document.getElementById('stream-volume-label').textContent = `%${eff}`;
     const muteBtn = document.getElementById('btn-mute-toggle');
-    const volLabel = document.getElementById('stream-volume-label');
-    const slider = document.getElementById('stream-volume-slider');
-
-    const effectiveVol = isStreamMuted ? 0 : currentStreamVolume;
-    slider.value = effectiveVol;
-    volLabel.textContent = `%${effectiveVol}`;
-
-    if (effectiveVol === 0) {
-      muteBtn.textContent = "🔇 SESSİZ";
-      muteBtn.classList.add('muted-active');
-    } else {
-      muteBtn.textContent = "🔊 SES AÇIK";
-      muteBtn.classList.remove('muted-active');
-    }
-
-    if (iframe && iframe.contentWindow) {
-      try {
-        iframe.contentWindow.postMessage({ mute: effectiveVol === 0 }, '*');
-        iframe.contentWindow.postMessage({ volume: effectiveVol / 100 }, '*');
-        iframe.contentWindow.postMessage(JSON.stringify({
-          event: 'command',
-          func: effectiveVol === 0 ? 'mute' : 'unMute',
-          args: []
-        }), '*');
-        iframe.contentWindow.postMessage(JSON.stringify({
-          event: 'command',
-          func: 'setVolume',
-          args: [effectiveVol]
-        }), '*');
-      } catch (e) {}
-    }
-  }
-
-  function toggleStreamMute() {
-    isStreamMuted = !isStreamMuted;
-    if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80;
-    applyStreamAudioState();
-  }
-
-  function setStreamVolume(val) {
-    currentStreamVolume = Number(val);
-    isStreamMuted = currentStreamVolume === 0;
-    applyStreamAudioState();
-  }
-
-  function adjustStreamVolume(delta) {
-    const next = Math.min(100, Math.max(0, (isStreamMuted ? 0 : currentStreamVolume) + delta));
-    setStreamVolume(next);
-  }
-
-  function reloadStreamPlayer() {
-    currentActiveStreamKey = "";
-    fetchLiveStreamStatus();
-  }
-
-  function toggleStreamFullscreen() {
-    const wrapper = document.getElementById('stream-player-wrapper');
-    if (!document.fullscreenElement) {
-      if (wrapper.requestFullscreen) wrapper.requestFullscreen();
-      else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
-    } else {
-      if (document.exitFullscreen) document.exitFullscreen();
-    }
-  }
-
-  // =========================================================================
-  // KULLANICI KAYIT / GİRİŞ + EMOJİ + SOHBET
-  // =========================================================================
-  function initEmojiPicker() {
-    const picker = document.getElementById('emoji-picker-box');
-    if (!picker) return;
-    picker.innerHTML = '';
-    EMOJI_LIST.forEach(em => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'emoji-item-btn';
-      btn.textContent = em;
-      btn.onclick = () => {
-        const input = document.getElementById('viewer-msg-input');
-        input.value += em;
-        input.focus();
-      };
-      picker.appendChild(btn);
+    muteBtn.textContent = eff === 0 ? "🔇 SESSİZ" : "🔊 SES AÇIK";
+    muteBtn.classList.toggle('muted-active', eff === 0);
+    [document.querySelector('#stream-player-box iframe'), document.getElementById('voice-room-receiver-iframe')].forEach(fr => {
+      if (fr && fr.contentWindow) {
+        try {
+          fr.contentWindow.postMessage({ mute: eff === 0 }, '*');
+          fr.contentWindow.postMessage({ volume: eff / 100 }, '*');
+          fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: eff === 0 ? 'mute' : 'unMute', args: [] }), '*');
+          fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [eff] }), '*');
+        } catch (e) {}
+      }
     });
   }
+  function toggleStreamMute() { isStreamMuted = !isStreamMuted; if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80; applyStreamAudioState(); }
+  function setStreamVolume(v) { currentStreamVolume = Number(v); isStreamMuted = currentStreamVolume === 0; applyStreamAudioState(); }
+  function adjustStreamVolume(d) { setStreamVolume(Math.min(100, Math.max(0, (isStreamMuted ? 0 : currentStreamVolume) + d))); }
+  function reloadStreamPlayer() { currentActiveStreamKey = ""; fetchLiveStreamStatus(); }
+  function toggleStreamFullscreen() { const w = document.getElementById('stream-player-wrapper'); if (!document.fullscreenElement) w.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
-  function toggleEmojiPicker() {
-    document.getElementById('emoji-picker-box').classList.toggle('open');
+  // SOHBET & KULLANICI GİRİŞİ
+  function initEmojiPicker() {
+    const p = document.getElementById('emoji-picker-box');
+    p.innerHTML = EMOJI_LIST.map(em => `<button type="button" class="emoji-item-btn" onclick="document.getElementById('viewer-msg-input').value+='${em}';document.getElementById('viewer-msg-input').focus();">${em}</button>`).join('');
   }
-
-  function switchAuthMode(mode) {
-    authMode = mode;
-    document.getElementById('tab-login-btn').classList.toggle('active', mode === 'login');
-    document.getElementById('tab-register-btn').classList.toggle('active', mode === 'register');
-    document.getElementById('auth-submit-btn').textContent =
-      mode === 'login' ? 'GİRİŞ YAP VE SOHBETE KATIL' : 'KAYIT OL VE GİRİŞ YAP';
+  function toggleEmojiPicker() { document.getElementById('emoji-picker-box').classList.toggle('open'); }
+  function switchAuthMode(m) {
+    authMode = m;
+    document.getElementById('tab-login-btn').classList.toggle('active', m === 'login');
+    document.getElementById('tab-register-btn').classList.toggle('active', m === 'register');
+    document.getElementById('auth-submit-btn').textContent = m === 'login' ? 'GİRİŞ YAP VE SOHBETE KATIL' : 'KAYIT OL VE GİRİŞ YAP';
   }
-
   function updateChatAuthUI() {
-    const authBox = document.getElementById('chat-auth-box');
-    const chatForm = document.getElementById('chat-input-form');
-    const adminPill = document.getElementById('logged-admin-pill');
-
+    const authBox = document.getElementById('chat-auth-box'), chatForm = document.getElementById('chat-input-form'), adminPill = document.getElementById('logged-admin-pill');
     if (activeLoggedUser) {
-      authBox.style.display = 'none';
-      chatForm.style.display = 'flex';
+      authBox.style.display = 'none'; chatForm.style.display = 'flex';
       document.getElementById('logged-username-display').textContent = activeLoggedUser;
-
-      const userIsAdmin = adminUsersSet.has(activeLoggedUser.toLowerCase());
-      if (userIsAdmin) {
-        isAdminAuthenticated = true;
-        adminPill.style.display = 'inline-block';
-        document.getElementById('admin-control-bar').classList.add('open');
-      } else {
-        adminPill.style.display = 'none';
-      }
-    } else {
-      authBox.style.display = 'flex';
-      chatForm.style.display = 'none';
-    }
+      const isAdm = adminUsersSet.has(activeLoggedUser.toLowerCase());
+      if (isAdm) { isAdminAuthenticated = true; adminPill.style.display = 'inline-block'; document.getElementById('admin-control-bar').classList.add('open'); }
+      else adminPill.style.display = 'none';
+    } else { authBox.style.display = 'flex'; chatForm.style.display = 'none'; }
   }
-
   async function handleViewerAuth() {
     const rawUser = document.getElementById('auth-username-input').value.trim();
     const rawPass = document.getElementById('auth-password-input').value.trim();
-
-    if (rawUser.length < 3 || rawPass.length < 4) {
-      alert("Kullanıcı adı en az 3, şifre en az 4 karakter olmalıdır.");
-      return;
-    }
-    if (!/^[a-zA-Z0-9_çğıöşüÇĞİÖŞÜ]+$/.test(rawUser)) {
-      alert("Kullanıcı adında sadece harf, rakam ve alt çizgi (_) kullanabilirsiniz.");
-      return;
-    }
-
+    if (rawUser.length < 3 || rawPass.length < 4) return alert("Kullanıcı adı en az 3, şifre en az 4 karakter olmalıdır.");
     const userKey = rawUser.toLowerCase();
-    try {
-      const res = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`);
-      const existing = await res.json();
-
-      if (authMode === 'register') {
-        if (existing) {
-          alert("Bu kullanıcı adı zaten alınmış! Lütfen başka bir kullanıcı adı seçin veya Giriş Yapın.");
-          return;
-        }
-        await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            kullaniciAdi: rawUser,
-            sifre: rawPass,
-            kayitTarihi: getTimeNow()
-          })
-        });
-        activeLoggedUser = rawUser;
-        localStorage.setItem('dnz_logged_user', rawUser);
-        await syncAdminUsersList();
-        syncVisitorPresenceAndStats();
-        syncVoiceRoomState();
-      } else {
-        if (!existing) {
-          alert("Böyle bir kullanıcı bulunamadı. Önce Kayıt Ol sekmesinden hesap oluşturun.");
-          return;
-        }
-        if (existing.sifre !== rawPass) {
-          alert("Hatalı şifre girdiniz!");
-          return;
-        }
-        activeLoggedUser = existing.kullaniciAdi || rawUser;
-        localStorage.setItem('dnz_logged_user', activeLoggedUser);
-        await syncAdminUsersList();
-        fetchChatMessages();
-        syncVisitorPresenceAndStats();
-        syncVoiceRoomState();
-      }
-    } catch (e) {
-      alert("Bağlantı hatası, tekrar deneyin.");
+    const res = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`);
+    const existing = await res.json();
+    if (authMode === 'register') {
+      if (existing) return alert("Bu kullanıcı adı zaten alınmış!");
+      await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kullaniciAdi: rawUser, sifre: rawPass, kayitTarihi: getTimeNow() }) });
+      activeLoggedUser = rawUser;
+    } else {
+      if (!existing || existing.sifre !== rawPass) return alert("Kullanıcı adı veya şifre hatalı!");
+      activeLoggedUser = existing.kullaniciAdi || rawUser;
     }
+    localStorage.setItem('dnz_logged_user', activeLoggedUser);
+    await syncAdminUsersList(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState();
   }
-
   function logoutViewer() {
-    if (activeLoggedUser) {
-      leaveVoiceRoom();
-    }
-    activeLoggedUser = null;
-    isAdminAuthenticated = false;
-    localStorage.removeItem('dnz_logged_user');
-    document.getElementById('emoji-picker-box').classList.remove('open');
+    if (activeLoggedUser) leaveVoiceRoom();
+    activeLoggedUser = null; isAdminAuthenticated = false; localStorage.removeItem('dnz_logged_user');
     document.getElementById('admin-control-bar').classList.remove('open');
-    updateChatAuthUI();
-    syncVisitorPresenceAndStats();
+    updateChatAuthUI(); syncVisitorPresenceAndStats();
   }
-
   let lastSendTime = 0;
   async function submitViewerComment(e) {
     e.preventDefault();
-    if (!activeLoggedUser) return;
-
-    const now = Date.now();
-    if (now - lastSendTime < 3000) {
-      alert("Lütfen yeni mesaj göndermeden önce 3 saniye bekleyin.");
-      return;
-    }
-
+    if (!activeLoggedUser || Date.now() - lastSendTime < 3000) return;
     const msgInput = document.getElementById('viewer-msg-input');
     const text = msgInput.value.trim();
-    if (!text) return;
-
-    if (/https?:\/\/|www\.|t\.me\//i.test(text)) {
-      alert("Sohbet alanında harici link paylaşımı kapalıdır.");
-      return;
-    }
-
-    lastSendTime = now;
-    msgInput.value = '';
+    if (!text || /https?:\/\/|www\.|t\.me\//i.test(text)) return;
+    lastSendTime = Date.now(); msgInput.value = '';
     document.getElementById('emoji-picker-box').classList.remove('open');
-
-    const isAdminSender = adminUsersSet.has(activeLoggedUser.toLowerCase()) || isAdminAuthenticated;
-
-    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        isim: activeLoggedUser,
-        adminMi: isAdminSender,
-        mesaj: text,
-        saat: getTimeNow()
-      })
-    });
-
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isim: activeLoggedUser, adminMi: isAdminAuthenticated, mesaj: text, saat: getTimeNow() }) });
     fetchChatMessages();
   }
-
-  async function deleteChatMessage(key) {
-    if (!isAdminAuthenticated) return;
-    await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${key}.json`, { method: 'DELETE' });
-    fetchChatMessages();
-  }
-
+  async function deleteChatMessage(k) { if (!isAdminAuthenticated) return; await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${k}.json`, { method: 'DELETE' }); fetchChatMessages(); }
   let lastChatSnapshot = "";
   async function fetchChatMessages() {
     try {
       const res = await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json?orderBy="$key"&limitToLast=40`);
       const data = await res.json();
-      const snapshot = JSON.stringify(data) + isAdminAuthenticated;
-      if (snapshot === lastChatSnapshot) return;
-      lastChatSnapshot = snapshot;
-
+      const snap = JSON.stringify(data) + isAdminAuthenticated;
+      if (snap === lastChatSnapshot) return;
+      lastChatSnapshot = snap;
       const listEl = document.getElementById('chat-messages-list');
-      const wasAtBottom = listEl.scrollHeight - listEl.scrollTop <= listEl.clientHeight + 60;
       listEl.innerHTML = '';
-
-      if (!data) {
-        listEl.innerHTML = `<div style="color:#888; text-align:center; margin-top:30px; font-size:13px;">Henüz yorum yok. Giriş yapıp ilk yorumu siz yazın!</div>`;
-        return;
-      }
-
+      if (!data) return;
       const keys = Object.keys(data);
       document.getElementById('chat-count-badge').textContent = `${keys.length} YORUM`;
-
-      keys.forEach(key => {
-        const m = data[key];
-        const delBtn = isAdminAuthenticated
-          ? `<button class="chat-del-btn" onclick="deleteChatMessage('${key}')">SİL</button>`
-          : '';
-        const roleTag = (m.adminMi || (m.isim && adminUsersSet.has(m.isim.toLowerCase())))
-          ? `<span class="admin-role-tag">ADMİN</span>`
-          : '';
-        const item = document.createElement('div');
-        item.className = 'chat-msg-item';
-        item.innerHTML = `
-          <div class="chat-msg-top">
-            <span class="chat-author">${escapeHtml(m.isim || 'Üye')}${roleTag}</span>
-            <div>
-              <span class="chat-time">${escapeHtml(m.saat || '')}</span>
-              ${delBtn}
-            </div>
-          </div>
-          <div class="chat-text">${escapeHtml(m.mesaj || '')}</div>
-        `;
-        listEl.appendChild(item);
+      keys.forEach(k => {
+        const m = data[k];
+        const delBtn = isAdminAuthenticated ? `<button class="chat-del-btn" onclick="deleteChatMessage('${k}')">SİL</button>` : '';
+        const roleTag = (m.adminMi || (m.isim && adminUsersSet.has(m.isim.toLowerCase()))) ? `<span class="admin-role-tag">ADMİN</span>` : '';
+        listEl.innerHTML += `<div class="chat-msg-item"><div class="chat-msg-top"><span class="chat-author">${escapeHtml(m.isim || 'Üye')}${roleTag}</span><div><span class="chat-time">${escapeHtml(m.saat || '')}</span>${delBtn}</div></div><div class="chat-text">${escapeHtml(m.mesaj || '')}</div></div>`;
       });
-
-      if (wasAtBottom) listEl.scrollTop = listEl.scrollHeight;
+      listEl.scrollTop = listEl.scrollHeight;
     } catch (e) {}
   }
 
-  // =========================================================================
-  // TRADER REFLEKS OYUNU
-  // =========================================================================
-  const GAME_SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "AVAXUSDT", "DOGEUSDT", "SUIUSDT", "LINKUSDT", "ARBUSDT"];
-  const GAME_TIMEFRAMES = ["15m", "1h", "4h"];
-
-  let gameState = {
-    symbol: "BTCUSDT",
-    tf: "1h",
-    visibleCandles: [],
-    hiddenCandles: [],
-    revealedCount: 0,
-    actualDirection: "LONG",
-    reasonText: "",
-    answered: false,
-    score: 0,
-    wins: 0,
-    losses: 0
-  };
-
-  function analyzeTechnicalReason(visible, hidden, actualDir) {
-    const cutCandle = visible[visible.length - 1];
-    const entryPrice = cutCandle.close;
-    const recentSlice = visible.slice(-25);
-    const swingHigh = Math.max(...recentSlice.map(c => c.high));
-    const swingLow = Math.min(...recentSlice.map(c => c.low));
-    const range = swingHigh - swingLow || 1;
-    const fiboPosition = (swingHigh - entryPrice) / range;
-
-    const last3 = visible.slice(-3);
-    const greenStreak = last3.every(c => c.close > c.open);
-    const redStreak = last3.every(c => c.close < c.open);
-
-    const endPrice = hidden[hidden.length - 1].close;
-    const pctMove = (((endPrice - entryPrice) / entryPrice) * 100).toFixed(2);
-
-    if (actualDir === "LONG") {
-      if (fiboPosition >= 0.65) {
-        return `Fiyat Fibonacci 0.618 - 0.75 derin düzeltme ve destek bölgesine (${formatPrice(swingLow)}) çekilip likiditeyi topladıktan sonra %${Math.abs(pctMove)} yükseldi.`;
-      }
-      if (redStreak) {
-        return `Arka arkaya gelen satış mumları destek bölgesinde alıcılarla karşılaştı (ayı tuzağı) ve fiyat buradan sert tepki vererek %${Math.abs(pctMove)} yukarı kırdı.`;
-      }
-      return `Yükselen dip yapısı korundu ve direnç üzerindeki short likidasyonu hedeflenerek fiyat %${Math.abs(pctMove)} yukarı yönlü hareket etti.`;
-    } else {
-      if (fiboPosition <= 0.35) {
-        return `Fiyat direnç / Fibonacci tepesine (${formatPrice(swingHigh)}) yaklaşıp üst likiditeyi aldıktan sonra satıcı baskısıyla %${Math.abs(pctMove)} düştü.`;
-      }
-      if (greenStreak) {
-        return `Hızlı yükseliş mumları direnç bölgesinde alıcı yorgunluğu (boğa tuzağı) oluşturdu ve fiyat sert red yiyerek %${Math.abs(pctMove)} geri çekildi.`;
-      }
-      return `Alçalan tepe yapısı bozulmadı ve destek altındaki long stopları temizlenerek fiyat %${Math.abs(pctMove)} aşağı kırıldı.`;
-    }
-  }
-
+  // TRADER OYUNU
+  const GAME_SYMBOLS = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","AVAXUSDT","DOGEUSDT","SUIUSDT","LINKUSDT","ARBUSDT"];
+  let gameState = { symbol: "BTCUSDT", tf: "1h", visibleCandles: [], hiddenCandles: [], revealedCount: 0, actualDirection: "LONG", reasonText: "", answered: false, score: 0, wins: 0, losses: 0 };
   async function startNewGameRound() {
-    document.getElementById('btn-guess-long').disabled = true;
-    document.getElementById('btn-guess-short').disabled = true;
-
-    const resultCard = document.getElementById('game-result-card');
-    resultCard.className = 'game-result-card';
-    resultCard.innerHTML = `
-      <div class="result-headline" style="color:#FACC15;">GRAFİK HAZIRLANIYOR...</div>
-      <div class="result-reason">Gerçek geçmiş piyasa verisinden yeni bir karar anı kesiliyor.</div>
-    `;
-
+    document.getElementById('btn-guess-long').disabled = true; document.getElementById('btn-guess-short').disabled = true;
     const sym = GAME_SYMBOLS[Math.floor(Math.random() * GAME_SYMBOLS.length)];
-    const tf = GAME_TIMEFRAMES[Math.floor(Math.random() * GAME_TIMEFRAMES.length)];
-
+    const tf = ["15m","1h","4h"][Math.floor(Math.random() * 3)];
     try {
       const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=250`);
       const klines = await res.json();
-      if (!Array.isArray(klines) || klines.length < 100) return;
-
-      const parsed = klines.map(k => ({
-        open: parseFloat(k[1]),
-        high: parseFloat(k[2]),
-        low: parseFloat(k[3]),
-        close: parseFloat(k[4])
-      }));
-
-      const visibleLen = 42;
-      const hiddenLen = 16;
-      const maxStart = parsed.length - (visibleLen + hiddenLen) - 5;
-      const startIdx = Math.floor(Math.random() * Math.max(1, maxStart));
-
-      const visible = parsed.slice(startIdx, startIdx + visibleLen);
-      const hidden = parsed.slice(startIdx + visibleLen, startIdx + visibleLen + hiddenLen);
-
-      const entryClose = visible[visible.length - 1].close;
-      const futureClose = hidden[hidden.length - 1].close;
-      const actualDir = futureClose >= entryClose ? "LONG" : "SHORT";
-      const reason = analyzeTechnicalReason(visible, hidden, actualDir);
-
-      gameState = {
-        ...gameState,
-        symbol: sym,
-        tf: tf,
-        visibleCandles: visible,
-        hiddenCandles: hidden,
-        revealedCount: 0,
-        actualDirection: actualDir,
-        reasonText: reason,
-        answered: false
-      };
-
+      const parsed = klines.map(k => ({ open: +k[1], high: +k[2], low: +k[3], close: +k[4] }));
+      const start = Math.floor(Math.random() * (parsed.length - 65));
+      const vis = parsed.slice(start, start + 42), hid = parsed.slice(start + 42, start + 58);
+      const dir = hid[hid.length - 1].close >= vis[vis.length - 1].close ? "LONG" : "SHORT";
+      gameState = { ...gameState, symbol: sym, tf, visibleCandles: vis, hiddenCandles: hid, revealedCount: 0, actualDirection: dir, reasonText: dir === "LONG" ? "Destek & likidite alımı sonrası yükseliş." : "Direnç reddi sonrası geri çekilme.", answered: false };
       document.getElementById('game-pair-badge').textContent = `${sym} • ${tf.toUpperCase()} KESİTİ`;
-      document.getElementById('btn-guess-long').disabled = false;
-      document.getElementById('btn-guess-short').disabled = false;
-
-      resultCard.innerHTML = `
-        <div class="result-headline" style="color:#FACC15;">KARARINI VER</div>
-        <div class="result-reason">
-          Sarı dikey kesim çizgisinden sonra fiyat ne tarafa gider? <b>LONG</b> veya <b>SHORT</b> seç!
-        </div>
-      `;
-
+      document.getElementById('btn-guess-long').disabled = false; document.getElementById('btn-guess-short').disabled = false;
+      document.getElementById('game-result-card').className = 'game-result-card';
+      document.getElementById('game-result-card').innerHTML = `<div class="result-headline" style="color:#FACC15;">KARARINI VER</div><div class="result-reason"><b>LONG</b> veya <b>SHORT</b> seç!</div>`;
       drawGameChartCanvas();
     } catch (e) {}
   }
-
-  function submitGameGuess(userChoice) {
+  function submitGameGuess(choice) {
     if (gameState.answered) return;
     gameState.answered = true;
-
-    document.getElementById('btn-guess-long').disabled = true;
-    document.getElementById('btn-guess-short').disabled = true;
-
-    const revealTimer = setInterval(() => {
-      if (gameState.revealedCount < gameState.hiddenCandles.length) {
-        gameState.revealedCount++;
-        drawGameChartCanvas();
-      } else {
-        clearInterval(revealTimer);
-        showGameOutcome(userChoice);
+    document.getElementById('btn-guess-long').disabled = true; document.getElementById('btn-guess-short').disabled = true;
+    const t = setInterval(() => {
+      if (gameState.revealedCount < gameState.hiddenCandles.length) { gameState.revealedCount++; drawGameChartCanvas(); }
+      else {
+        clearInterval(t);
+        const win = choice === gameState.actualDirection;
+        if (win) { gameState.wins++; gameState.score += 100; } else { gameState.losses++; gameState.score = Math.max(0, gameState.score - 50); }
+        document.getElementById('game-score-val').textContent = gameState.score;
+        document.getElementById('game-win-val').textContent = gameState.wins;
+        document.getElementById('game-lose-val').textContent = gameState.losses;
+        const rc = document.getElementById('game-result-card');
+        rc.className = 'game-result-card ' + (win ? 'win' : 'lose');
+        rc.innerHTML = `<div class="result-headline">${win ? 'TEBRİKLER! DOĞRU (+100)' : 'KAYBETTİN! YANLIŞ YÖN'}</div><div class="result-reason">Gerçek Yön: <b>${gameState.actualDirection}</b> — ${gameState.reasonText}</div>`;
       }
-    }, 65);
+    }, 60);
   }
-
-  function showGameOutcome(userChoice) {
-    const isWin = userChoice === gameState.actualDirection;
-    const resultCard = document.getElementById('game-result-card');
-
-    if (isWin) {
-      gameState.wins++;
-      gameState.score += 100;
-      resultCard.className = 'game-result-card win';
-      resultCard.innerHTML = `
-        <div class="result-headline">TEBRİKLER! DOĞRU TAHMİN (+100)</div>
-        <div class="result-reason">
-          <b>Gerçek Yön: ${gameState.actualDirection}</b><br>
-          ${gameState.reasonText}
-        </div>
-      `;
-    } else {
-      gameState.losses++;
-      gameState.score = Math.max(0, gameState.score - 50);
-      resultCard.className = 'game-result-card lose';
-      resultCard.innerHTML = `
-        <div class="result-headline">KAYBETTİN! YANLIŞ YÖN</div>
-        <div class="result-reason">
-          Sen <b>${userChoice}</b> dedin ama piyasa <b>${gameState.actualDirection}</b> yönüne gitti.<br>
-          <b>Sebebi:</b> ${gameState.reasonText}
-        </div>
-      `;
-    }
-
-    document.getElementById('game-score-val').textContent = gameState.score;
-    document.getElementById('game-win-val').textContent = gameState.wins;
-    document.getElementById('game-lose-val').textContent = gameState.losses;
-  }
-
   function drawGameChartCanvas() {
-    const canvas = document.getElementById('game-chart-canvas');
-    if (!canvas || gameState.visibleCandles.length === 0) return;
-
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    const W = rect.width;
-    const H = rect.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const totalSlots = gameState.visibleCandles.length + gameState.hiddenCandles.length;
-    const shownCandles = [
-      ...gameState.visibleCandles,
-      ...gameState.hiddenCandles.slice(0, gameState.revealedCount)
-    ];
-
-    let minP = Math.min(...shownCandles.map(c => c.low));
-    let maxP = Math.max(...shownCandles.map(c => c.high));
-    const pad = (maxP - minP) * 0.1 || 1;
-    minP -= pad;
-    maxP += pad;
-
-    const leftPad = 14;
-    const rightPad = 76;
-    const topPad = 26;
-    const botPad = 16;
-    const plotW = W - leftPad - rightPad;
-    const plotH = H - topPad - botPad;
-
-    const priceToY = (p) => topPad + ((maxP - p) / (maxP - minP)) * plotH;
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-    ctx.lineWidth = 1;
-    ctx.fillStyle = '#AAAAAA';
-    ctx.font = 'bold 10.5px Segoe UI';
-    for (let i = 0; i <= 5; i++) {
-      const y = topPad + (plotH / 5) * i;
-      const pVal = maxP - ((maxP - minP) / 5) * i;
-      ctx.beginPath();
-      ctx.moveTo(leftPad, y);
-      ctx.lineTo(W - rightPad, y);
-      ctx.stroke();
-      ctx.fillText(formatPrice(pVal), W - rightPad + 6, y + 3.5);
-    }
-
-    const step = plotW / totalSlots;
-    const candleW = Math.max(4, step * 0.65);
-    const cutX = leftPad + gameState.visibleCandles.length * step;
-
-    ctx.fillStyle = gameState.revealedCount > 0 ? 'rgba(250, 204, 21, 0.05)' : 'rgba(255, 255, 255, 0.03)';
-    ctx.fillRect(cutX, topPad, W - rightPad - cutX, plotH);
-
-    shownCandles.forEach((c, idx) => {
-      const x = leftPad + idx * step + 2;
-      const yOpen = priceToY(c.open);
-      const yClose = priceToY(c.close);
-      const yHigh = priceToY(c.high);
-      const yLow = priceToY(c.low);
-      const isUp = c.close >= c.open;
-
-      ctx.strokeStyle = isUp ? '#00E676' : '#FF1E42';
-      ctx.fillStyle = isUp ? '#00E676' : '#FF1E42';
-      ctx.lineWidth = 1.3;
-
-      ctx.beginPath();
-      ctx.moveTo(x + candleW / 2, yHigh);
-      ctx.lineTo(x + candleW / 2, yLow);
-      ctx.stroke();
-
-      const bodyTop = Math.min(yOpen, yClose);
-      const bodyH = Math.max(2, Math.abs(yClose - yOpen));
-      ctx.fillRect(x, bodyTop, candleW, bodyH);
+    const c = document.getElementById('game-chart-canvas'); if (!c || !gameState.visibleCandles.length) return;
+    const r = c.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr; c.height = r.height * dpr;
+    const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+    const W = r.width, H = r.height; ctx.clearRect(0, 0, W, H);
+    const shown = [...gameState.visibleCandles, ...gameState.hiddenCandles.slice(0, gameState.revealedCount)];
+    let minP = Math.min(...shown.map(x => x.low)), maxP = Math.max(...shown.map(x => x.high)), pad = (maxP - minP) * 0.1 || 1;
+    minP -= pad; maxP += pad;
+    const plotW = W - 90, plotH = H - 42, pY = p => 26 + ((maxP - p) / (maxP - minP)) * plotH;
+    const step = plotW / 58, cw = Math.max(4, step * 0.65), cutX = 14 + 42 * step;
+    shown.forEach((k, i) => {
+      const x = 14 + i * step + 2, up = k.close >= k.open;
+      ctx.strokeStyle = ctx.fillStyle = up ? '#00E676' : '#FF1E42';
+      ctx.beginPath(); ctx.moveTo(x + cw/2, pY(k.high)); ctx.lineTo(x + cw/2, pY(k.low)); ctx.stroke();
+      ctx.fillRect(x, Math.min(pY(k.open), pY(k.close)), cw, Math.max(2, Math.abs(pY(k.close) - pY(k.open))));
     });
-
-    ctx.strokeStyle = '#FACC15';
-    ctx.setLineDash([5, 4]);
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(cutX, topPad);
-    ctx.lineTo(cutX, H - botPad);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    const entryP = gameState.visibleCandles[gameState.visibleCandles.length - 1].close;
-    const entryY = priceToY(entryP);
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(leftPad, entryY);
-    ctx.lineTo(W - rightPad, entryY);
-    ctx.stroke();
-
-    ctx.fillStyle = '#FACC15';
-    ctx.fillRect(W - rightPad + 2, entryY - 9, rightPad - 4, 18);
-    ctx.fillStyle = '#000000';
-    ctx.font = '900 10.5px Segoe UI';
-    ctx.fillText(formatPrice(entryP), W - rightPad + 6, entryY + 3.5);
-
-    if (gameState.revealedCount === 0) {
-      ctx.fillStyle = '#FACC15';
-      ctx.font = '900 18px Segoe UI';
-      ctx.fillText('? ? ?', cutX + (W - rightPad - cutX) / 2 - 22, topPad + plotH / 2);
-    }
-
-    ctx.fillStyle = '#FACC15';
-    ctx.font = '800 12px Segoe UI';
-    ctx.fillText(`GERÇEK GRAFİK KESİTİ • ${gameState.symbol} (${gameState.tf.toUpperCase()})`, leftPad, 17);
+    ctx.strokeStyle = '#FACC15'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(cutX, 26); ctx.lineTo(cutX, H-16); ctx.stroke(); ctx.setLineDash([]);
   }
 
-  // =========================================================================
-  // GİZLİ YAYIN & ADMİN GİRİŞ YÖNETİMİ
-  // =========================================================================
-  function toggleAdminBar() {
-    document.getElementById('admin-control-bar').classList.toggle('open');
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
-      e.preventDefault();
-      toggleAdminBar();
-    }
-    if (e.key === 'Escape') forceCloseChartModal();
-  });
-
-  function loginAdminOnly() {
-    const pass = document.getElementById('admin-pass-input').value;
-    if (pass !== ADMIN_PASS) {
-      alert("Hatalı şifre!");
-      return;
-    }
-    isAdminAuthenticated = true;
-    fetchChatMessages();
-    syncVisitorPresenceAndStats();
-    syncVoiceRoomState();
-  }
-
-  function resolveEmbedUrl(rawInput) {
-    const clean = (rawInput || "").trim() || DEFAULT_VDO_VIEW_URL;
-    if (clean.includes("vdo.ninja")) {
-      return clean.includes("autoplay") ? clean : clean + "&autoplay&transparent";
-    }
-    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
-      return `https://www.youtube.com/embed/${clean}?autoplay=1&enablejsapi=1&rel=0`;
-    }
-    const ytMatch = clean.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
-    if (ytMatch) {
-      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&enablejsapi=1&rel=0`;
-    }
-    return clean;
-  }
-
+  // ADMİN & CANLI YAYIN
+  function toggleAdminBar() { document.getElementById('admin-control-bar').classList.toggle('open'); }
+  document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); toggleAdminBar(); } if (e.key === 'Escape') forceCloseChartModal(); });
+  function loginAdminOnly() { if (document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!"); isAdminAuthenticated = true; fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState(); }
   async function saveLiveStreamSettings(active) {
-    const pass = document.getElementById('admin-pass-input').value;
-    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
-      alert("Hatalı şifre!");
-      return;
-    }
+    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
     isAdminAuthenticated = true;
-
-    const rawUrl = document.getElementById('stream-url-input').value;
-    const embedUrl = active ? resolveEmbedUrl(rawUrl) : "";
-
-    await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        aktif: active,
-        embedUrl: embedUrl,
-        guncelleme: getTimeNow()
-      })
-    });
-
-    currentActiveStreamKey = "";
-    fetchLiveStreamStatus();
-    fetchChatMessages();
-    syncVisitorPresenceAndStats();
-    syncVoiceRoomState();
+    const raw = document.getElementById('stream-url-input').value.trim() || DEFAULT_VDO_VIEW_URL;
+    await fetch(`${FIREBASE_URL}/canli_yayin.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktif: active, embedUrl: active ? raw : "", guncelleme: getTimeNow() }) });
+    currentActiveStreamKey = ""; fetchLiveStreamStatus();
   }
-
   async function fetchLiveStreamStatus() {
     try {
       const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`);
       const data = await res.json();
-      const box = document.getElementById('stream-player-box');
-      const bannerDot = document.getElementById('live-status-beacon');
-      const navDot = document.getElementById('nav-live-dot');
-      const heading = document.getElementById('live-status-heading');
-
+      const box = document.getElementById('stream-player-box'), bDot = document.getElementById('live-status-beacon'), nDot = document.getElementById('nav-live-dot');
       const isLive = !data || data.aktif !== false;
-      let targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
-      if (targetUrl.includes("vdo.ninja") && !targetUrl.includes("autoplay")) {
-        targetUrl += "&autoplay&transparent";
-      }
-
+      const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
       if (isLive && targetUrl) {
-        bannerDot.className = "steady-dot steady-green";
-        navDot.className = "steady-dot steady-green";
-        heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
-
+        bDot.className = nDot.className = "steady-dot steady-green";
         if (currentActiveStreamKey !== targetUrl) {
           currentActiveStreamKey = targetUrl;
-          box.innerHTML = `
-            <iframe
-              src="${targetUrl}"
-              title="D.A Concept Canlı Yayın"
-              allow="autoplay; camera; microphone; fullscreen; picture-in-picture; display-capture; encrypted-media"
-              allowfullscreen>
-            </iframe>
-          `;
+          box.innerHTML = `<iframe src="${targetUrl}" allow="autoplay *; camera *; microphone *; fullscreen *; picture-in-picture *; display-capture *; encrypted-media *" allowfullscreen></iframe>`;
         }
       } else {
-        bannerDot.className = "steady-dot steady-red";
-        navDot.className = "steady-dot steady-red";
-        heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
+        bDot.className = nDot.className = "steady-dot steady-red";
         if (currentActiveStreamKey !== "OFFLINE") {
           currentActiveStreamKey = "OFFLINE";
-          box.innerHTML = `
-            <div class="stream-offline-screen">
-              <span class="steady-dot steady-red" style="width:16px; height:16px;"></span>
-              <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
-              <div class="offline-sub">
-                Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
-              </div>
-            </div>
-          `;
+          box.innerHTML = `<div class="stream-offline-screen"><span class="steady-dot steady-red" style="width:16px;height:16px;"></span><div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div><div class="offline-sub">Yayın kapalıyken sağ taraftaki sohbet alanından yorum bırakabilirsiniz</div></div>`;
         }
       }
     } catch (e) {}
   }
 
-  // --- TAM EKRAN FİBO GRAFİK MODAL ---
-  function openChartModal(indexInHistory) {
-    const item = fiboHistory[indexInHistory];
-    if (!item) return;
+  // FİBO & SİNYAL & LİKİDİTE
+  function openChartModal(i) { const it = fiboHistory[i]; if (!it) return; document.getElementById('modal-chart-title').textContent = it.mesaj || it.parite; document.getElementById('modal-chart-img').src = it.grafik; document.getElementById('chart-fullscreen-modal').classList.add('active'); }
+  function forceCloseChartModal() { document.getElementById('chart-fullscreen-modal').classList.remove('active'); }
+  function closeChartModal(e) { if (e.target.id === 'chart-fullscreen-modal') forceCloseChartModal(); }
 
-    const titleText = item.mesaj || `${item.parite} ${item.tf} ${item.ratio} değdi`;
-    document.getElementById('modal-chart-title').textContent = `${titleText}  (${item.saat || getTimeNow()})`;
-    document.getElementById('modal-chart-img').src = item.grafik;
-    document.getElementById('modal-chart-levels').innerHTML = `
-      <span>Parite: <span style="color:#FACC15;">${item.parite}</span></span>
-      <span>Anlık Fiyat: <span style="color:#FFFFFF;">${item.fiyat || '-'}</span></span>
-      <span>Fibo 0.5: <span style="color:#FACC15;">${item.fibo05}</span></span>
-      <span>Fibo 0.75: <span style="color:#FFFFFF;">${item.fibo075}</span></span>
-    `;
-    document.getElementById('chart-fullscreen-modal').classList.add('active');
-  }
-
-  function forceCloseChartModal() {
-    document.getElementById('chart-fullscreen-modal').classList.remove('active');
-  }
-
-  function closeChartModal(e) {
-    if (e.target.id === 'chart-fullscreen-modal') forceCloseChartModal();
-  }
-
-  // 2. KESİŞİM SİNYAL BOTU
   let seenSignalKeys = new Set();
   async function fetchBotSignals() {
     try {
       const res = await fetch(`${FIREBASE_URL}/sinyaller.json?orderBy="$key"&limitToLast=12`);
-      const data = await res.json();
-      if (!data) return;
-
-      Object.keys(data).forEach(key => {
-        if (!seenSignalKeys.has(key)) {
-          seenSignalKeys.add(key);
-          const sig = data[key];
-          const isGreen = (sig.ikon && sig.ikon.includes('🟢')) || (sig.aciklama && sig.aciklama.toLowerCase().includes('yukarı'));
-          const beaconClass = isGreen ? 'beacon beacon-green' : 'beacon beacon-red';
-
-          const container = document.getElementById('signal-feed');
-          const card = document.createElement('div');
-          card.className = 'card down-anim';
-          card.innerHTML = `
-            <div class="row-top">
-              <span class="yellow-text"><span class="${beaconClass}"></span>${sig.parite} |</span>
-              <span class="time-text">${sig.saat || getTimeNow()}</span>
-            </div>
-            <div class="white-text">Fiyat: <span class="yellow-text">${sig.fiyat}</span> — ${sig.aciklama}</div>
-          `;
-          container.insertBefore(card, container.firstChild);
-          while (container.children.length > MAX_SIGNALS) container.removeChild(container.lastChild);
+      const data = await res.json(); if (!data) return;
+      Object.keys(data).forEach(k => {
+        if (!seenSignalKeys.has(k)) {
+          seenSignalKeys.add(k); const s = data[k];
+          const g = (s.ikon && s.ikon.includes('🟢')) || (s.aciklama && s.aciklama.toLowerCase().includes('yukarı'));
+          const card = document.createElement('div'); card.className = 'card down-anim';
+          card.innerHTML = `<div class="row-top"><span class="yellow-text"><span class="${g ? 'beacon beacon-green' : 'beacon beacon-red'}"></span>${s.parite} |</span><span class="time-text">${s.saat || getTimeNow()}</span></div><div class="white-text">Fiyat: <span class="yellow-text">${s.fiyat}</span> — ${s.aciklama}</div>`;
+          const c = document.getElementById('signal-feed'); c.insertBefore(card, c.firstChild);
+          while (c.children.length > MAX_SIGNALS) c.removeChild(c.lastChild);
         }
       });
     } catch (e) {}
   }
 
-  // 3. TOP 50 + BTC & ETH LİKİDİTE HARİTASI GRAFİĞİ
   let pairSelectInitialized = false;
   async function updateTop50Pairs() {
     try {
       const res = await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr');
       const data = await res.json();
-      const top50 = data
-        .filter(item => item.symbol.endsWith('USDT'))
-        .sort((a, b) => parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume))
-        .slice(0, 50);
-
+      const top50 = data.filter(i => i.symbol.endsWith('USDT')).sort((a,b) => +b.quoteVolume - +a.quoteVolume).slice(0,50);
       top50Map.clear();
-      const selectEl = document.getElementById('liqmap-pair-select');
-      const currentSelected = selectEl.value || 'BTCUSDT';
-      if (!pairSelectInitialized) selectEl.innerHTML = '';
-
-      top50.forEach(item => {
-        top50Map.set(item.symbol, {
-          symbol: item.symbol,
-          rawPrice: parseFloat(item.lastPrice),
-          vol24h: parseFloat(item.quoteVolume)
-        });
-        if (!pairSelectInitialized) {
-          const opt = document.createElement('option');
-          opt.value = item.symbol;
-          opt.textContent = item.symbol;
-          selectEl.appendChild(opt);
-        }
+      const sel = document.getElementById('liqmap-pair-select'), cur = sel.value || 'BTCUSDT';
+      if (!pairSelectInitialized) sel.innerHTML = '';
+      top50.forEach(it => {
+        top50Map.set(it.symbol, { symbol: it.symbol, rawPrice: +it.lastPrice, vol24h: +it.quoteVolume });
+        if (!pairSelectInitialized) { const o = document.createElement('option'); o.value = o.textContent = it.symbol; sel.appendChild(o); }
       });
-
-      if (!pairSelectInitialized) {
-        selectEl.value = currentSelected;
-        pairSelectInitialized = true;
-      }
+      if (!pairSelectInitialized) { sel.value = cur; pairSelectInitialized = true; }
     } catch (e) {}
   }
 
   async function loadAndDrawLiquidityChart() {
-    const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
-    const tf = document.getElementById('liqmap-tf-select').value || '15m';
+    const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT', tf = document.getElementById('liqmap-tf-select').value || '15m';
     try {
       const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=50`);
       const klines = await res.json();
-      if (Array.isArray(klines) && klines.length > 0) {
-        currentLiqCandles = klines.map(k => ({
-          open: parseFloat(k[1]),
-          high: parseFloat(k[2]),
-          low: parseFloat(k[3]),
-          close: parseFloat(k[4])
-        }));
+      if (Array.isArray(klines) && klines.length) {
+        currentLiqCandles = klines.map(k => ({ open: +k[1], high: +k[2], low: +k[3], close: +k[4] }));
         drawLiquidityHeatmapCanvas(sym, tf, currentLiqCandles);
       }
     } catch (e) {}
   }
 
   function drawLiquidityHeatmapCanvas(symbol, timeframe, candles) {
-    const canvas = document.getElementById('liqmap-canvas');
-    if (!canvas || candles.length === 0) return;
-
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    const W = rect.width;
-    const H = rect.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const lastClose = candles[candles.length - 1].close;
-    const info = top50Map.get(symbol) || { vol24h: 500_000_000 };
-    const basePool = info.vol24h * 0.0028;
-
-    let minP = Math.min(...candles.map(c => c.low), lastClose * 0.945);
-    let maxP = Math.max(...candles.map(c => c.high), lastClose * 1.055);
-    const pad = (maxP - minP) * 0.08;
-    minP -= pad;
-    maxP += pad;
-
-    const rightPanelW = 132;
-    const chartW = W - rightPanelW - 10;
-    const topPad = 22;
-    const botPad = 12;
-    const plotH = H - topPad - botPad;
-
-    const priceToY = (p) => topPad + ((maxP - p) / (maxP - minP)) * plotH;
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 5; i++) {
-      const y = topPad + (plotH / 5) * i;
-      ctx.beginPath();
-      ctx.moveTo(6, y);
-      ctx.lineTo(W - 6, y);
-      ctx.stroke();
-    }
-
-    const clusters = [
-      { label: '10x SHORT LIQ', price: lastClose * 1.048, usd: basePool * 1.85, color: 'rgba(250, 204, 21, ', intensity: 0.95, isShort: true },
-      { label: '25x SHORT LIQ', price: lastClose * 1.026, usd: basePool * 1.45, color: 'rgba(250, 204, 21, ', intensity: 0.72, isShort: true },
-      { label: '50x SHORT LIQ', price: lastClose * 1.012, usd: basePool * 0.95, color: 'rgba(250, 204, 21, ', intensity: 0.48, isShort: true },
-      { label: '50x LONG LIQ',  price: lastClose * 0.988, usd: basePool * 1.05, color: 'rgba(255, 255, 255, ', intensity: 0.48, isShort: false },
-      { label: '25x LONG LIQ',  price: lastClose * 0.974, usd: basePool * 1.55, color: 'rgba(255, 255, 255, ', intensity: 0.75, isShort: false },
-      { label: '10x LONG LIQ',  price: lastClose * 0.952, usd: basePool * 1.95, color: 'rgba(255, 255, 255, ', intensity: 0.95, isShort: false }
-    ];
-
-    clusters.forEach(cl => {
-      const y = priceToY(cl.price);
-      if (y < topPad || y > H - botPad) return;
-
-      const grad = ctx.createLinearGradient(6, y, chartW, y);
-      grad.addColorStop(0, cl.color + '0.06)');
-      grad.addColorStop(0.65, cl.color + (cl.intensity * 0.28) + ')');
-      grad.addColorStop(1, cl.color + (cl.intensity * 0.55) + ')');
-      ctx.fillStyle = grad;
-      ctx.fillRect(6, y - 5, chartW - 6, 10);
-
-      ctx.strokeStyle = cl.isShort ? '#FACC15' : '#FFFFFF';
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(6, y);
-      ctx.lineTo(chartW, y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      const barW = Math.max(22, (rightPanelW - 12) * cl.intensity);
-      ctx.fillStyle = cl.isShort ? 'rgba(250, 204, 21, 0.25)' : 'rgba(255, 255, 255, 0.2)';
-      ctx.fillRect(chartW + 6, y - 7, rightPanelW - 12, 14);
-
-      ctx.fillStyle = cl.isShort ? '#FACC15' : '#FFFFFF';
-      ctx.fillRect(chartW + 6, y - 7, barW, 14);
-
-      ctx.fillStyle = '#000000';
-      ctx.font = 'bold 9.5px Segoe UI';
-      ctx.fillText(`${formatCompactUsd(cl.usd)} (${formatPrice(cl.price)})`, chartW + 9, y + 3);
+    const canvas = document.getElementById('liqmap-canvas'); if (!canvas || !candles.length) return;
+    const rect = canvas.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height; ctx.clearRect(0, 0, W, H);
+    const lastClose = candles[candles.length - 1].close, info = top50Map.get(symbol) || { vol24h: 5e8 }, basePool = info.vol24h * 0.0028;
+    let minP = Math.min(...candles.map(c => c.low), lastClose * 0.945), maxP = Math.max(...candles.map(c => c.high), lastClose * 1.055), pad = (maxP - minP) * 0.08;
+    minP -= pad; maxP += pad;
+    const chartW = W - 142, plotH = H - 34, priceToY = p => 22 + ((maxP - p) / (maxP - minP)) * plotH;
+    [{ p: lastClose*1.048, u: basePool*1.85, s: true }, { p: lastClose*1.026, u: basePool*1.45, s: true }, { p: lastClose*0.974, u: basePool*1.55, s: false }, { p: lastClose*0.952, u: basePool*1.95, s: false }].forEach(cl => {
+      const y = priceToY(cl.p); if (y < 22 || y > H - 12) return;
+      ctx.strokeStyle = cl.s ? '#FACC15' : '#FFF'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(chartW, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = cl.s ? '#FACC15' : '#FFF'; ctx.fillRect(chartW + 6, y - 7, 120, 14);
+      ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px Segoe UI'; ctx.fillText(`${formatCompactUsd(cl.u)} (${formatPrice(cl.p)})`, chartW + 9, y + 3);
     });
-
-    const step = (chartW - 16) / candles.length;
-    const candleW = Math.max(2.5, step * 0.65);
-
-    candles.forEach((c, idx) => {
-      const x = 10 + idx * step;
-      const yOpen = priceToY(c.open);
-      const yClose = priceToY(c.close);
-      const yHigh = priceToY(c.high);
-      const yLow = priceToY(c.low);
-      const isUp = c.close >= c.open;
-
-      ctx.strokeStyle = isUp ? '#00E676' : '#FF1E42';
-      ctx.fillStyle = isUp ? '#00E676' : '#FF1E42';
-      ctx.lineWidth = 1.1;
-
-      ctx.beginPath();
-      ctx.moveTo(x + candleW / 2, yHigh);
-      ctx.lineTo(x + candleW / 2, yLow);
-      ctx.stroke();
-
-      const bodyTop = Math.min(yOpen, yClose);
-      const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
-      ctx.fillRect(x, bodyTop, candleW, bodyH);
+    const step = (chartW - 16) / candles.length, cw = Math.max(2.5, step * 0.65);
+    candles.forEach((c, i) => {
+      const x = 10 + i * step, up = c.close >= c.open;
+      ctx.strokeStyle = ctx.fillStyle = up ? '#00E676' : '#FF1E42';
+      ctx.beginPath(); ctx.moveTo(x + cw/2, priceToY(c.high)); ctx.lineTo(x + cw/2, priceToY(c.low)); ctx.stroke();
+      ctx.fillRect(x, Math.min(priceToY(c.open), priceToY(c.close)), cw, Math.max(1.5, Math.abs(priceToY(c.close) - priceToY(c.open))));
     });
-
-    const curY = priceToY(lastClose);
-    ctx.strokeStyle = '#FACC15';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(6, curY);
-    ctx.lineTo(chartW + 4, curY);
-    ctx.stroke();
-
-    ctx.fillStyle = '#FACC15';
-    ctx.fillRect(chartW + 6, curY - 8, rightPanelW - 12, 16);
-    ctx.fillStyle = '#000000';
-    ctx.font = '900 10px Segoe UI';
-    ctx.fillText(`FİYAT: ${formatPrice(lastClose)}`, chartW + 10, curY + 3.5);
-
-    ctx.fillStyle = '#FACC15';
-    ctx.font = '800 11px Segoe UI';
-    ctx.fillText(`${symbol} • ${timeframe.toUpperCase()} | SARI: SHORT LIQ • BEYAZ: LONG LIQ`, 10, 14);
-  }
-
-  // 4. FİBO KARTLARI
-  function updateFiboNavButtons() {
-    const btnPrev = document.getElementById('btn-fibo-prev');
-    const btnLive = document.getElementById('btn-fibo-live');
-    const badge = document.getElementById('fibo-offset-badge');
-
-    const maxBack = Math.max(0, fiboHistory.length - MAX_FIBO_CARDS);
-    btnPrev.disabled = fiboBackOffset >= maxBack;
-
-    if (fiboBackOffset > 0) {
-      btnLive.disabled = false;
-      btnLive.classList.add('live-alert');
-      badge.textContent = `-${fiboBackOffset}`;
-    } else {
-      btnLive.disabled = true;
-      btnLive.classList.remove('live-alert');
-      badge.textContent = 'CANLI';
-    }
+    ctx.fillStyle = '#FACC15'; ctx.font = '800 11px Segoe UI'; ctx.fillText(`${symbol} • ${timeframe.toUpperCase()}`, 10, 14);
   }
 
   function renderFiboCards() {
     const row = document.getElementById('fibo-row');
-    if (fiboHistory.length === 0) {
-      updateFiboNavButtons();
-      return;
-    }
-
-    const endIdx = fiboHistory.length - fiboBackOffset;
-    const startIdx = Math.max(0, endIdx - MAX_FIBO_CARDS);
-    const visibleSlice = fiboHistory.slice(startIdx, endIdx).reverse();
-
-    row.innerHTML = '';
-    visibleSlice.forEach((item, idx) => {
-      const realHistoryIdx = endIdx - 1 - idx;
-      const card = document.createElement('div');
-      card.className = 'fibo-card';
-      card.innerHTML = `
-        <div class="fibo-card-header">
-          <span class="fibo-title">${item.mesaj || (item.parite + ' ' + item.tf + ' ' + item.ratio + ' değdi')}</span>
-          <span class="time-text">${item.saat || getTimeNow()}</span>
-        </div>
-        <div class="fibo-chart-box" onclick="openChartModal(${realHistoryIdx})" title="Tam ekran görmek için tıklayın">
-          <img class="fibo-chart-img" src="${item.grafik}" alt="${item.parite}">
-        </div>
-        <div class="fibo-levels-bar">
-          <span>0.5: <span class="yellow-text">${item.fibo05}</span></span>
-          <span>0.75: <span class="white-bold">${item.fibo075}</span></span>
-        </div>
-      `;
-      row.appendChild(card);
-    });
-
-    updateFiboNavButtons();
-  }
-
-  function stepFiboBack() {
     const maxBack = Math.max(0, fiboHistory.length - MAX_FIBO_CARDS);
-    if (fiboBackOffset < maxBack) {
-      fiboBackOffset++;
-      renderFiboCards();
-    }
+    document.getElementById('btn-fibo-prev').disabled = fiboBackOffset >= maxBack;
+    document.getElementById('btn-fibo-live').disabled = fiboBackOffset === 0;
+    document.getElementById('fibo-offset-badge').textContent = fiboBackOffset > 0 ? `-${fiboBackOffset}` : 'CANLI';
+    if (!fiboHistory.length) return;
+    const end = fiboHistory.length - fiboBackOffset, start = Math.max(0, end - MAX_FIBO_CARDS);
+    row.innerHTML = fiboHistory.slice(start, end).reverse().map((it, idx) => `<div class="fibo-card"><div class="fibo-card-header"><span class="fibo-title">${it.mesaj || it.parite}</span><span class="time-text">${it.saat || getTimeNow()}</span></div><div class="fibo-chart-box" onclick="openChartModal(${end - 1 - idx})"><img class="fibo-chart-img" src="${it.grafik}" alt="${it.parite}"></div><div class="fibo-levels-bar"><span>0.5: <span class="yellow-text">${it.fibo05}</span></span><span>0.75: <span class="white-bold">${it.fibo075}</span></span></div></div>`).join('');
   }
-
-  function jumpFiboLive() {
-    fiboBackOffset = 0;
-    renderFiboCards();
-  }
-
+  function stepFiboBack() { if (fiboBackOffset < Math.max(0, fiboHistory.length - MAX_FIBO_CARDS)) { fiboBackOffset++; renderFiboCards(); } }
+  function jumpFiboLive() { fiboBackOffset = 0; renderFiboCards(); }
   async function fetchFiboSignals() {
     try {
       const res = await fetch(`${FIREBASE_URL}/fibo_sinyaller.json?orderBy="$key"&limitToLast=30`);
-      const data = await res.json();
-      if (!data) return;
-
-      let addedNew = false;
-      Object.keys(data).forEach(key => {
-        if (!seenFiboKeys.has(key)) {
-          seenFiboKeys.add(key);
-          fiboHistory.push(data[key]);
-          addedNew = true;
-          if (fiboBackOffset > 0) fiboBackOffset++;
-        }
-      });
-
-      if (addedNew) {
-        if (fiboBackOffset === 0) {
-          renderFiboCards();
-        } else {
-          updateFiboNavButtons();
-        }
-      }
+      const data = await res.json(); if (!data) return;
+      let added = false;
+      Object.keys(data).forEach(k => { if (!seenFiboKeys.has(k)) { seenFiboKeys.add(k); fiboHistory.push(data[k]); added = true; if (fiboBackOffset > 0) fiboBackOffset++; } });
+      if (added) renderFiboCards();
     } catch (e) {}
   }
 
-  window.addEventListener('resize', () => {
-    const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
-    const tf = document.getElementById('liqmap-tf-select').value || '15m';
-    if (currentLiqCandles.length > 0) drawLiquidityHeatmapCanvas(sym, tf, currentLiqCandles);
-    if (gameState.visibleCandles.length > 0) drawGameChartCanvas();
-  });
-
-  // BAŞLATMA
   (async () => {
-    updateFlipClock();
-    setInterval(updateFlipClock, 1000);
-
+    updateFlipClock(); setInterval(updateFlipClock, 1000);
     initEmojiPicker();
     activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
-    await syncAdminUsersList();
-    updateChatAuthUI();
-
-    await registerTotalVisitOnce();
-    await syncVisitorPresenceAndStats();
-    setInterval(syncVisitorPresenceAndStats, 5000);
-
-    await syncVoiceRoomState();
-    setInterval(syncVoiceRoomState, 2500);
-
-    await loadEconomicCalendar();
-    setInterval(updateEconAlertsAndPin, 1000);
-    setInterval(loadEconomicCalendar, 10 * 60 * 1000);
-
-    await updateTop50Pairs();
-    await loadAndDrawLiquidityChart();
-    startNewGameRound();
-
-    await loadAllTurkishNews();
-    pushNextNewsCard();
-    setTimeout(pushNextNewsCard, 600);
-    setTimeout(pushNextNewsCard, 1200);
-    setTimeout(pushNextNewsCard, 1800);
-
-    fetchBotSignals();
-    fetchFiboSignals();
-    fetchLiveStreamStatus();
-    fetchChatMessages();
-
-    setInterval(loadAndDrawLiquidityChart, 12000);
-    setInterval(updateTop50Pairs, 60000);
-    setInterval(pushNextNewsCard, 5000);
-    setInterval(loadAllTurkishNews, 3 * 60 * 1000);
-    setInterval(fetchBotSignals, 2000);
-    setInterval(fetchFiboSignals, 2500);
-    setInterval(fetchLiveStreamStatus, 5000);
-    setInterval(fetchChatMessages, 2500);
+    await syncAdminUsersList(); updateChatAuthUI();
+    await registerTotalVisitOnce(); await syncVisitorPresenceAndStats(); setInterval(syncVisitorPresenceAndStats, 5000);
+    await syncVoiceRoomState(); setInterval(syncVoiceRoomState, 2500);
+    await loadEconomicCalendar(); setInterval(updateEconAlertsAndPin, 1000); setInterval(loadEconomicCalendar, 600000);
+    await updateTop50Pairs(); await loadAndDrawLiquidityChart(); startNewGameRound();
+    await loadAllTurkishNews(); pushNextNewsCard(); setTimeout(pushNextNewsCard, 600); setTimeout(pushNextNewsCard, 1200); setTimeout(pushNextNewsCard, 1800);
+    fetchBotSignals(); fetchFiboSignals(); fetchLiveStreamStatus(); fetchChatMessages();
+    setInterval(loadAndDrawLiquidityChart, 12000); setInterval(pushNextNewsCard, 5000);
+    setInterval(fetchBotSignals, 2000); setInterval(fetchFiboSignals, 2500); setInterval(fetchLiveStreamStatus, 5000); setInterval(fetchChatMessages, 2500);
   })();
 </script>
 </body>
