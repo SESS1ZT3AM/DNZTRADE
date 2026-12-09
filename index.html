@@ -664,7 +664,7 @@
     flex-shrink: 0;
   }
 
-  /* 4. TRADERLAR İÇİN GRAFİK TAHMİN OYUNU (LONG MU SHORT MU?) */
+  /* 4. TRADERLAR İÇİN GRAFİK TAHMİN OYUNU */
   .trader-game-section {
     width: 100%;
     padding: 14px 10px 6px 10px;
@@ -878,11 +878,9 @@
     cursor: pointer;
     box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
   }
-  .btn-next-round:hover {
-    background: #FFFFFF;
-  }
+  .btn-next-round:hover { background: #FFFFFF; }
 
-  /* 5. SAYFA ALTI: CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
+  /* 5. SAYFA ALTI: OBS CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -1381,7 +1379,7 @@
   </div>
 </div>
 
-<!-- 4. TRADERLAR İÇİN GERÇEK GRAFİK TAHMİN OYUNU (LONG MU SHORT MU?) -->
+<!-- 4. TRADERLAR İÇİN GERÇEK GRAFİK TAHMİN OYUNU -->
 <div id="trader-game-anchor" class="trader-game-section">
   <div class="game-banner">
     <div class="game-title">
@@ -1396,14 +1394,12 @@
   </div>
 
   <div class="game-arena">
-    <!-- SOL: GERÇEK KESİLMİŞ MUM GRAFİĞİ -->
     <div class="game-chart-panel">
       <div class="game-canvas-box">
         <canvas id="game-chart-canvas"></canvas>
       </div>
     </div>
 
-    <!-- SAĞ: KARAR BUTONLARI & SONUÇ / TEKNİK SEBEP EKRANI -->
     <div class="game-decision-panel">
       <div class="game-question-box">
         <div id="game-pair-badge" class="game-question-title">YÜKLENİYOR...</div>
@@ -1429,7 +1425,7 @@
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: YOUTUBE CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
+<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -1438,10 +1434,10 @@
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU -->
+  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
   <div id="admin-control-bar" class="admin-control-bar">
     <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:140px;">
-    <input type="text" id="yt-live-url-input" class="admin-input" placeholder="YouTube Liste Dışı Yayın Linki veya Video ID..." style="flex:1; min-width:260px;">
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="VDO.Ninja veya YouTube Yayın Linki..." style="flex:1; min-width:260px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
   </div>
@@ -1493,6 +1489,7 @@
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
+  const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart";
   const ADMIN_PASS = "dnz2026";
 
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
@@ -1510,7 +1507,7 @@
   let currentLiqCandles = [];
 
   let isAdminAuthenticated = false;
-  let currentActiveVideoId = "";
+  let currentActiveStreamKey = "";
 
   function getRandomGif() {
     return GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
@@ -1542,7 +1539,7 @@
   }
 
   // =========================================================================
-  // TRADER REFLEKS OYUNU (GERÇEK GRAFİK KESİTİ -> LONG MU SHORT MU?)
+  // TRADER REFLEKS OYUNU
   // =========================================================================
   const GAME_SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "AVAXUSDT", "DOGEUSDT", "SUIUSDT", "LINKUSDT", "ARBUSDT"];
   const GAME_TIMEFRAMES = ["15m", "1h", "4h"];
@@ -1568,7 +1565,7 @@
     const swingHigh = Math.max(...recentSlice.map(c => c.high));
     const swingLow = Math.min(...recentSlice.map(c => c.low));
     const range = swingHigh - swingLow || 1;
-    const fiboPosition = (swingHigh - entryPrice) / range; // 0 = tepe, 1 = dip
+    const fiboPosition = (swingHigh - entryPrice) / range;
 
     const last3 = visible.slice(-3);
     const greenStreak = last3.every(c => c.close > c.open);
@@ -1622,7 +1619,6 @@
         close: parseFloat(k[4])
       }));
 
-      // Rastgele geçmiş bir kesit seç (42 mum görünür, sonraki 16 mum gizli)
       const visibleLen = 42;
       const hiddenLen = 16;
       const maxStart = parsed.length - (visibleLen + hiddenLen) - 5;
@@ -1670,7 +1666,6 @@
     document.getElementById('btn-guess-long').disabled = true;
     document.getElementById('btn-guess-short').disabled = true;
 
-    // Gizlenen mumları tek tek animasyonla aç
     const revealTimer = setInterval(() => {
       if (gameState.revealedCount < gameState.hiddenCandles.length) {
         gameState.revealedCount++;
@@ -1752,7 +1747,6 @@
 
     const priceToY = (p) => topPad + ((maxP - p) / (maxP - minP)) * plotH;
 
-    // Arka plan ızgara ve sağ fiyat ekseni
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
     ctx.lineWidth = 1;
     ctx.fillStyle = '#AAAAAA';
@@ -1771,11 +1765,9 @@
     const candleW = Math.max(4, step * 0.65);
     const cutX = leftPad + gameState.visibleCandles.length * step;
 
-    // Sağdaki gizli / gelecek bölgesi arka planı
     ctx.fillStyle = gameState.revealedCount > 0 ? 'rgba(250, 204, 21, 0.05)' : 'rgba(255, 255, 255, 0.03)';
     ctx.fillRect(cutX, topPad, W - rightPad - cutX, plotH);
 
-    // Mumları çiz
     shownCandles.forEach((c, idx) => {
       const x = leftPad + idx * step + 2;
       const yOpen = priceToY(c.open);
@@ -1798,7 +1790,6 @@
       ctx.fillRect(x, bodyTop, candleW, bodyH);
     });
 
-    // Karar (Kesim) Dikey Neon Çizgisi
     ctx.strokeStyle = '#FACC15';
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.8;
@@ -1808,7 +1799,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Kesim noktası giriş fiyatı çizgisi
     const entryP = gameState.visibleCandles[gameState.visibleCandles.length - 1].close;
     const entryY = priceToY(entryP);
     ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
@@ -1836,7 +1826,7 @@
   }
 
   // =========================================================================
-  // GİZLİ YAYIN YÖNETİMİ & SOHBET
+  // OBS VDO.NINJA / YOUTUBE CANLI YAYIN YÖNETİMİ & SOHBET
   // =========================================================================
   function toggleAdminBar() {
     document.getElementById('admin-control-bar').classList.toggle('open');
@@ -1850,11 +1840,19 @@
     if (e.key === 'Escape') forceCloseChartModal();
   });
 
-  function extractYouTubeId(input) {
-    const clean = input.trim();
-    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-    const match = clean.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
-    return match ? match[1] : "";
+  function resolveEmbedUrl(rawInput) {
+    const clean = (rawInput || "").trim() || DEFAULT_VDO_VIEW_URL;
+    if (clean.includes("vdo.ninja")) {
+      return clean;
+    }
+    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
+      return `https://www.youtube.com/embed/${clean}?autoplay=1&rel=0`;
+    }
+    const ytMatch = clean.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+    }
+    return clean;
   }
 
   async function saveLiveStreamSettings(active) {
@@ -1865,22 +1863,15 @@
     }
     isAdminAuthenticated = true;
 
-    let videoId = "";
-    if (active) {
-      const rawUrl = document.getElementById('yt-live-url-input').value;
-      videoId = extractYouTubeId(rawUrl);
-      if (!videoId) {
-        alert("Geçerli bir YouTube canlı yayın linki veya 11 haneli Video ID girin.");
-        return;
-      }
-    }
+    const rawUrl = document.getElementById('stream-url-input').value;
+    const embedUrl = active ? resolveEmbedUrl(rawUrl) : "";
 
     await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         aktif: active,
-        videoId: videoId,
+        embedUrl: embedUrl,
         guncelleme: getTimeNow()
       })
     });
@@ -1897,17 +1888,21 @@
       const beacon = document.getElementById('live-status-beacon');
       const heading = document.getElementById('live-status-heading');
 
-      if (data && data.aktif && data.videoId) {
-        beacon.className = "beacon beacon-red";
-        heading.textContent = "D.A CONCEPT CANLI YAYIN AKTİF • İZLEYİCİ SOHBETİ";
+      // İlk kez açılıyorsa veya aktif yayın varsa VDO.Ninja sabit yayınını göster
+      const isLive = !data || data.aktif !== false;
+      const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
 
-        if (currentActiveVideoId !== data.videoId) {
-          currentActiveVideoId = data.videoId;
+      if (isLive && targetUrl) {
+        beacon.className = "beacon beacon-red";
+        heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
+
+        if (currentActiveStreamKey !== targetUrl) {
+          currentActiveStreamKey = targetUrl;
           box.innerHTML = `
             <iframe
-              src="https://www.youtube.com/embed/${data.videoId}?autoplay=1&rel=0"
+              src="${targetUrl}"
               title="D.A Concept Canlı Yayın"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allow="autoplay; camera; microphone; fullscreen; picture-in-picture; display-capture"
               allowfullscreen>
             </iframe>
           `;
@@ -1915,8 +1910,8 @@
       } else {
         beacon.className = "beacon beacon-yellow";
         heading.textContent = "D.A CONCEPT CANLI YAYIN & İZLEYİCİ SOHBETİ";
-        if (currentActiveVideoId !== "OFFLINE") {
-          currentActiveVideoId = "OFFLINE";
+        if (currentActiveStreamKey !== "OFFLINE") {
+          currentActiveStreamKey = "OFFLINE";
           box.innerHTML = `
             <div class="stream-offline-screen">
               <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
