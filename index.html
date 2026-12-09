@@ -71,7 +71,7 @@
     background-color: #000000;
   }
 
-  /* 1. GENİŞLETİLMİŞ ÜST BAŞLIK ÇERÇEVESİ + BÜYÜK KARE GÖRSEL + ALTINDA TG / TT / YT BUTONLARI */
+  /* 1. GENİŞLETİLMİŞ ÜST BAŞLIK ÇERÇEVESİ + BÜYÜK KARE GÖRSEL + ALTINDA AKTİF TG / TT / YT BUTONLARI */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -181,20 +181,12 @@
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
   }
-  .social-btn:hover:not(.disabled-btn) {
+  .social-btn:hover {
     background: #FACC15;
     color: #000000;
     border-color: #FFFFFF;
     box-shadow: 0 0 18px #FACC15, 0 0 26px #FFFFFF;
     transform: translateY(-1px);
-  }
-  .social-btn.disabled-btn {
-    opacity: 0.42;
-    cursor: not-allowed;
-    border-color: #555555;
-    color: #999999;
-    box-shadow: none;
-    pointer-events: none;
   }
   .social-icon {
     width: 18px;
@@ -204,7 +196,7 @@
 
   /* 2. ORTA SIRA: 3 DİKEY KUTU (HABERLER | KESİŞİM BOTU | EĞİTİM VİDEOLARI) */
   .middle-three-row {
-    flex: 0.90;
+    flex: 0.92;
     display: flex;
     flex-direction: row;
     gap: 12px;
@@ -374,38 +366,61 @@
     flex-shrink: 0;
   }
 
+  /* SAĞ ÜST KUTU: YOUTUBE VİDEO OYNATICI + YENİ VİDEOLAR YAKINDA BANNERI */
   .edu-box-body {
     flex: 1;
-    background: radial-gradient(circle at center, #181200 0%, #060606 80%);
-    border: 1.5px solid rgba(250, 204, 21, 0.55);
-    border-radius: 8px;
-    padding: 14px;
+    min-height: 0;
     display: flex;
     flex-direction: column;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .edu-video-frame {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border-radius: 8px;
+    border: 1.5px solid #FACC15;
+    overflow: hidden;
+    background: #000000;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+  }
+  .edu-video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .edu-upcoming-bar {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%);
+    border: 1.5px solid #FACC15;
+    border-radius: 7px;
+    padding: 6px 10px;
+    display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     text-align: center;
-    gap: 10px;
+    animation: neonBorderPulse 2.4s infinite ease-in-out;
   }
-  .edu-main-msg {
+  .edu-upcoming-text {
     color: #FFFFFF;
-    font-size: 18px;
+    font-size: 12px;
     font-weight: 900;
-    line-height: 1.4;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    text-shadow:
-      0 0 10px #FACC15,
-      0 0 20px rgba(250, 204, 21, 0.75),
-      0 0 30px rgba(255, 255, 255, 0.4);
+    text-shadow: 0 0 8px #FACC15;
   }
-  .edu-main-msg span {
+  .edu-upcoming-text span {
     color: #FACC15;
   }
 
-  /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ (4'LÜ 2x2 IZGARA) + %50 LİKİDİTE HARİTASI GRAFİĞİ */
+  /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ + %50 LİKİDİTE HARİTASI GRAFİĞİ */
   .bottom-split-row {
-    flex: 1.18;
+    flex: 1.16;
     display: flex;
     flex-direction: row;
     gap: 12px;
@@ -503,7 +518,6 @@
     font-weight: 700;
   }
 
-  /* 4'E BÖLÜNMÜŞ (2x2 GRID) FİBO KART ALANI */
   .fibo-grid {
     flex: 1;
     display: grid;
@@ -612,7 +626,7 @@
     flex-shrink: 0;
   }
 
-  /* TAM EKRAN GRAFİK MODAL (LIGHTBOX) */
+  /* TAM EKRAN GRAFİK MODAL */
   .fullscreen-modal {
     display: none;
     position: fixed;
@@ -732,7 +746,7 @@
 <body>
 
 <div class="master-screen">
-  <!-- 1. GENİŞLETİLMİŞ ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + ALTINDA SABİT TG, TT VE PASİF YT BUTONLARI -->
+  <!-- 1. GENİŞLETİLMİŞ ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + ALTINDA TG, TT VE AKTİF YOUTUBE BUTONLARI -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -771,17 +785,17 @@
           <span>TIKTOK (@daytrade76)</span>
         </a>
 
-        <span class="social-btn disabled-btn" title="YouTube Yakında Aktif Olacak">
+        <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube Eğitim Videosunu İzle">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
           </svg>
-          <span>YOUTUBE (YAKINDA)</span>
-        </span>
+          <span>YOUTUBE EĞİTİM</span>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- 2. ORTA 3 KUTU: SOL HABERLER | ORTA KESİŞİM BOTU | SAĞ EĞİTİM VİDEOLARI -->
+  <!-- 2. ORTA 3 KUTU: SOL HABERLER | ORTA KESİŞİM BOTU | SAĞ YOUTUBE EĞİTİM VİDEOLARI -->
   <div class="middle-three-row">
     <div class="neon-box">
       <div class="box-inner">
@@ -803,16 +817,27 @@
       </div>
     </div>
 
+    <!-- SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOSU + YENİ VİDEOLAR YAKINDA BANNERI -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
           <span class="box-title">D.A CONCEPT EĞİTİM VİDEOLARI</span>
-          <span class="badge">EĞİTİM</span>
+          <span class="badge">YOUTUBE</span>
         </div>
         <div class="edu-box-body">
-          <span class="beacon beacon-yellow" style="width:14px; height:14px;"></span>
-          <div class="edu-main-msg">
-            YAKINDA <span>BASİT TRADE VİDEOLARI</span> BURADA VE <span>YOUTUBE</span> SAYFASINDA
+          <div class="edu-video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/-0Cb6P09ZiU?start=60&rel=0"
+              title="D.A Concept Eğitim Videosu"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="edu-upcoming-bar">
+            <span class="beacon beacon-yellow"></span>
+            <div class="edu-upcoming-text">
+              <span>YENİ EĞİTİM VİDEOLARI</span> YAKINDA EKLENECEK
+            </div>
           </div>
         </div>
       </div>
@@ -891,7 +916,7 @@
 
   const MAX_NEWS = 4;
   const MAX_SIGNALS = 5;
-  const MAX_FIBO_CARDS = 4; // 4'e bölünmüş (2x2) alanda son gelen 4 sinyal görünür
+  const MAX_FIBO_CARDS = 4;
 
   let top50Map = new Map();
   let newsQueue = [];
@@ -924,7 +949,6 @@
     return `$${amount.toFixed(0)}`;
   }
 
-  // TAM EKRAN GRAFİK AÇMA / KAPAMA FONKSİYONLARI
   function openChartModal(indexInHistory) {
     const item = fiboHistory[indexInHistory];
     if (!item) return;
@@ -1253,7 +1277,6 @@
 
     const endIdx = fiboHistory.length - fiboBackOffset;
     const startIdx = Math.max(0, endIdx - MAX_FIBO_CARDS);
-    // En yeni sinyal sol üstte olacak şekilde ters çevirerek 4 kutuya yerleştir
     const visibleSlice = fiboHistory.slice(startIdx, endIdx).reverse();
 
     row.innerHTML = '';
