@@ -1120,9 +1120,25 @@
       if (Array.isArray(data)) {
         data.forEach(ev => {
           if (ev.impact === 'High' && ev.date) {
-            const correctedTs = new Date(ev.date).getTime() + 3600000;
-            const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(correctedTs));
-            if (evDay === todayStr) events.push({ title: `${ev.country} — ${ev.title}`, timeStr: formatIstanbulHHMM(correctedTs), timestamp: correctedTs, forecast: ev.forecast || '-', previous: ev.previous || '-' });
+            const rawTs = new Date(ev.date).getTime();
+            if (Number.isNaN(rawTs)) return;
+
+            const evDay = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Europe/Istanbul',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).format(new Date(rawTs));
+
+            if (evDay === todayStr) {
+              events.push({
+                title: `${ev.country} — ${ev.title}`,
+                timeStr: formatIstanbulHHMM(rawTs),
+                timestamp: rawTs,
+                forecast: ev.forecast || '-',
+                previous: ev.previous || '-'
+              });
+            }
           }
         });
       }
@@ -1131,13 +1147,25 @@
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
-      if (fbData) Object.values(fbData).forEach(it => {
-        if (it.tarih === todayStr && it.saat) {
-          const [hh, mm] = it.saat.split(':').map(Number);
-          const ts = buildIstanbulTimestamp(hh, mm);
-          events.push({ title: it.baslik, timeStr: formatIstanbulHHMM(ts), timestamp: ts, forecast: 'Yüksek Etki', previous: '-' });
-        }
-      });
+      if (fbData) {
+        Object.values(fbData).forEach(it => {
+          if (it && it.tarih === todayStr && it.saat && it.baslik) {
+            const parts = String(it.saat).split(':').map(Number);
+            const hh = parts[0];
+            const mm = parts[1];
+            if (Number.isNaN(hh) || Number.isNaN(mm)) return;
+
+            const ts = buildIstanbulTimestamp(hh, mm);
+            events.push({
+              title: it.baslik,
+              timeStr: formatIstanbulHHMM(ts),
+              timestamp: ts,
+              forecast: 'Yüksek Etki',
+              previous: '-'
+            });
+          }
+        });
+      }
     } catch (e) {}
 
     if (events.length === 0) {
