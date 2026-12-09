@@ -66,7 +66,7 @@
     }
   }
 
-  /* İLK TAM EKRAN TERMİNAL BÖLÜMÜ (100VH) */
+  /* İLK TAM EKRAN TERMİNAL BÖLÜMÜ (MASAÜSTÜ 100VH) */
   .master-screen {
     width: 100%;
     height: 100vh;
@@ -77,7 +77,7 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + BUTONLAR */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + SAĞ ÜST TAKVİM YAPRAĞI SAAT + BUTONLAR */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -87,8 +87,9 @@
     padding: 7px 14px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    overflow: hidden;
+    gap: 14px;
+    position: relative;
+    z-index: 50;
     animation: neonBorderPulse 2.2s infinite ease-in-out;
   }
 
@@ -119,8 +120,16 @@
     padding: 2px 0;
   }
 
+  .brand-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 66px;
+  }
+
   .brand-marquee-zone {
-    width: 100%;
+    flex: 1;
     height: 64px;
     overflow: hidden;
     display: flex;
@@ -138,7 +147,7 @@
 
   .brand-marquee-item {
     color: #FACC15;
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 900;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -152,41 +161,113 @@
     display: inline-block;
     width: 56px;
   }
-  .brand-marquee-item span.white-word {
-    color: #FFFFFF;
-  }
+  .brand-marquee-item span.white-word { color: #FFFFFF; }
 
   @keyframes slideRightToLeftLogo {
     0% { transform: translateX(0%); }
     100% { transform: translateX(-50%); }
   }
 
+  /* SAĞ ÜST: TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE */
+  .flip-clock-wrap {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #070707;
+    border: 1.5px solid #FACC15;
+    border-radius: 10px;
+    padding: 5px 9px;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+    perspective: 500px;
+  }
+  .flip-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .flip-card {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(180deg, #1b1700 0%, #0c0c0c 49%, #000000 50%, #151200 100%);
+    border: 1.5px solid #FACC15;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+    color: #FACC15;
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform-style: preserve-3d;
+  }
+  .flip-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: rgba(250, 204, 21, 0.45);
+  }
+  .flip-card.sec-card {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+  }
+  .flip-card.page-flip {
+    animation: calendarLeafFlip 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes calendarLeafFlip {
+    0% { transform: rotateX(-75deg); opacity: 0.4; }
+    60% { transform: rotateX(12deg); opacity: 1; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+  .flip-sep {
+    color: #FACC15;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .flip-caption {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  /* BUTONLAR SATIRI + EKONOMİK VERİ DROPDOWN */
   .social-buttons-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
     height: 50px;
     border-top: 1px solid rgba(250, 204, 21, 0.25);
     padding-top: 6px;
+    flex-wrap: wrap;
   }
 
   .social-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     background: #0d0d0d;
     border: 2px solid #FACC15;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 7px 16px;
+    padding: 6px 13px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.6px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
     cursor: pointer;
+    white-space: nowrap;
   }
   .social-btn:hover {
     background: #FACC15;
@@ -196,9 +277,68 @@
     transform: translateY(-1px);
   }
   .social-icon {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
     fill: currentColor;
+  }
+
+  /* EKONOMİK VERİ TAKVİMİ AÇILIR PANELİ */
+  .econ-dropdown-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .econ-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 390px;
+    max-width: 92vw;
+    background: #080808;
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.95), 0 0 20px rgba(250, 204, 21, 0.6);
+    z-index: 9999;
+  }
+  .econ-popover.open {
+    display: block;
+  }
+  .econ-pop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+  }
+  .econ-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 270px;
+    overflow-y: auto;
+  }
+  .econ-item {
+    background: #101010;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-left: 3.5px solid #FF1E42;
+    border-radius: 7px;
+    padding: 7px 10px;
+  }
+  .econ-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .econ-time-badge {
+    background: #FACC15;
+    color: #000000;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
   }
 
   /* 2. ORTA SIRA: SOL HABERLER | ORTA LİKİDİTE HARİTASI | SAĞ EĞİTİM VİDEOLARI */
@@ -295,6 +435,31 @@
     justify-content: center;
   }
 
+  /* 4. HABER KUTUSUNDA SABİTLENEN EKONOMİK VERİ GERİ SAYIM KARTI */
+  .pinned-econ-card {
+    flex: 1;
+    min-height: 0;
+    background: linear-gradient(90deg, #1f0308 0%, #140a00 55%, #1f0308 100%);
+    border: 1.5px solid #FF1E42;
+    border-left: 4px solid #FF1E42;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(255, 30, 66, 0.45);
+  }
+  .countdown-pill {
+    background: #FF1E42;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 8px #FF1E42;
+  }
+
   .down-anim {
     animation: heavySlideDown 0.95s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -335,7 +500,7 @@
   .beacon-red {
     background-color: #FF1E42;
     box-shadow: 0 0 8px #FF1E42, 0 0 14px #FF1E42;
-    animation: strobeFlash 0.65s infinite alternate;
+    animation: strobeFlash 0.55s infinite alternate;
   }
   .beacon-yellow {
     background-color: #FACC15;
@@ -343,8 +508,8 @@
     animation: strobeFlash 0.8s infinite alternate;
   }
   @keyframes strobeFlash {
-    0% { opacity: 1; transform: scale(1.15); }
-    100% { opacity: 0.25; transform: scale(0.85); }
+    0% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.2; transform: scale(0.8); }
   }
 
   .row-top {
@@ -365,10 +530,7 @@
     font-weight: 500;
     line-height: 1.22;
   }
-  .white-bold {
-    color: #FFFFFF;
-    font-weight: 700;
-  }
+  .white-bold { color: #FFFFFF; font-weight: 700; }
   .time-text {
     color: #FFFFFF;
     font-size: 10.5px;
@@ -675,21 +837,23 @@
   }
 
   .game-banner {
-    height: 54px;
+    min-height: 54px;
     background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
     border: 2px solid #FACC15;
     border-radius: 10px;
-    padding: 0 18px;
+    padding: 8px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
     animation: neonBorderPulse 2.3s infinite ease-in-out;
   }
   .game-title {
     color: #FACC15;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     animation: neonBlinkGlow 2.3s infinite ease-in-out;
     display: flex;
@@ -699,7 +863,8 @@
   .game-score-pills {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .score-pill {
     background: #0d0d0d;
@@ -787,9 +952,9 @@
   }
   .btn-trade-choice {
     flex: 1;
-    height: 62px;
+    height: 60px;
     border-radius: 10px;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 900;
     letter-spacing: 2px;
     cursor: pointer;
@@ -831,13 +996,13 @@
     background: #0b0b0b;
     border: 1.5px solid #2c2c2c;
     border-radius: 9px;
-    padding: 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 8px;
+    gap: 6px;
   }
   .game-result-card.win {
     background: radial-gradient(circle at center, #002912 0%, #060606 85%);
@@ -850,9 +1015,9 @@
     box-shadow: 0 0 18px rgba(255, 30, 66, 0.45);
   }
   .result-headline {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 900;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
   }
   .win .result-headline { color: #00E676; text-shadow: 0 0 12px rgba(0, 230, 118, 0.7); }
@@ -860,8 +1025,8 @@
 
   .result-reason {
     color: #FFFFFF;
-    font-size: 13.5px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.4;
   }
 
   .btn-next-round {
@@ -872,7 +1037,7 @@
     color: #000000;
     border: 2px solid #FFFFFF;
     border-radius: 8px;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 900;
     letter-spacing: 1.2px;
     cursor: pointer;
@@ -880,7 +1045,7 @@
   }
   .btn-next-round:hover { background: #FFFFFF; }
 
-  /* 5. SAYFA ALTI: OBS CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM BÖLÜMÜ */
+  /* 5. SAYFA ALTI: OBS CANLI YAYIN (TAM EKRAN & SES TUŞLU) + KAYITLI/ŞİFRELİ SOHBET & EMOJİ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -892,11 +1057,11 @@
   }
 
   .live-section-banner {
-    height: 54px;
+    min-height: 54px;
     background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%);
     border: 2px solid #FACC15;
     border-radius: 10px;
-    padding: 0 18px;
+    padding: 8px 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -904,17 +1069,17 @@
   }
   .live-section-title {
     color: #FACC15;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     animation: neonBlinkGlow 2.3s infinite ease-in-out;
     display: flex;
     align-items: center;
     gap: 10px;
+    text-align: center;
   }
 
-  /* DIŞARIDAN FARK EDİLMEYEN GİZLİ ADMİN ERİŞİM NOKTASI */
   .stealth-admin-trigger {
     position: fixed;
     right: 4px;
@@ -955,10 +1120,10 @@
     background: #FACC15;
     color: #000000;
     border: none;
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 7px;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
   }
   .admin-btn-stop {
@@ -968,7 +1133,7 @@
     padding: 8px 14px;
     border-radius: 7px;
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
   }
 
@@ -976,10 +1141,11 @@
     display: flex;
     flex-direction: row;
     gap: 12px;
-    height: 540px;
+    height: 560px;
   }
 
-  .stream-player-box {
+  /* YAYIN KUTUSU + ALT KONTROL ÇUBUĞU (SES ARTTIR/DÜŞÜR/SESSİZ + TAM EKRAN) */
+  .stream-player-wrapper {
     flex: 1.85;
     background: #050505;
     border: 2px solid #FACC15;
@@ -990,12 +1156,70 @@
     box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
     position: relative;
   }
+  .stream-player-box {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    background: #000000;
+  }
   .stream-player-box iframe {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
   }
+  .stream-controls-bar {
+    height: 46px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #0d0a00 0%, #1a1400 50%, #0d0a00 100%);
+    border-top: 1.5px solid #FACC15;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .audio-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .player-ctrl-btn {
+    background: #0d0d0d;
+    border: 1.5px solid #FACC15;
+    color: #FACC15;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .player-ctrl-btn:hover {
+    background: #FACC15;
+    color: #000000;
+  }
+  .player-ctrl-btn.muted-active {
+    background: #FF1E42;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+  }
+  .volume-slider {
+    width: 90px;
+    accent-color: #FACC15;
+    cursor: pointer;
+  }
+  .volume-pct {
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    min-width: 34px;
+  }
+
   .stream-offline-screen {
     width: 100%;
     height: 100%;
@@ -1023,6 +1247,7 @@
     opacity: 0.92;
   }
 
+  /* SAĞ: KAYITLI / ŞİFRELİ İZLEYİCİ SOHBETİ & EMOJİ PANELİ */
   .chat-box-container {
     flex: 1;
     background: #050505;
@@ -1033,6 +1258,7 @@
     flex-direction: column;
     box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
     min-width: 320px;
+    position: relative;
   }
   .chat-header {
     display: flex;
@@ -1090,30 +1316,127 @@
     line-height: 1.35;
   }
 
-  .chat-input-form {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  /* KULLANICI GİRİŞ / KAYIT KARTI */
+  .chat-auth-box {
+    margin-top: 8px;
+    padding: 10px;
+    background: #0d0a00;
+    border: 1.5px solid #FACC15;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     gap: 7px;
   }
-  .chat-name-input {
-    background: #0d0d0d;
-    border: 1.5px solid rgba(250, 204, 21, 0.65);
+  .auth-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .auth-tab-btn {
+    flex: 1;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #FACC15;
+    background: #080808;
     color: #FACC15;
-    font-weight: 700;
-    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .auth-tab-btn.active {
+    background: #FACC15;
+    color: #000000;
+  }
+  .auth-inputs-row {
+    display: flex;
+    gap: 6px;
+  }
+  .auth-field {
+    flex: 1;
+    min-width: 0;
+    background: #060606;
+    border: 1.5px solid rgba(250, 204, 21, 0.7);
+    color: #FFFFFF;
+    padding: 7px 9px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 12.5px;
     outline: none;
+  }
+
+  /* GİRİŞ YAPILMIŞ MESAJ YAZMA + EMOJİ ALANI */
+  .chat-input-form {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+  .logged-user-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #FFFFFF;
+  }
+  .logout-mini-btn {
+    background: transparent;
+    border: 1px solid #FF1E42;
+    color: #FF1E42;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
   }
   .chat-send-row {
     display: flex;
-    gap: 7px;
+    gap: 6px;
+    align-items: center;
   }
+  .emoji-toggle-btn {
+    background: #0d0d0d;
+    border: 1.5px solid #FACC15;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .emoji-toggle-btn:hover { background: #262000; }
+
+  .emoji-picker-box {
+    display: none;
+    position: absolute;
+    bottom: 48px;
+    left: 0;
+    width: 100%;
+    background: #0c0c0c;
+    border: 1.5px solid #FACC15;
+    border-radius: 8px;
+    padding: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+    z-index: 50;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.9);
+  }
+  .emoji-picker-box.open { display: flex; }
+  .emoji-item-btn {
+    background: #161616;
+    border: 1px solid #2b2b2b;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .emoji-item-btn:hover {
+    border-color: #FACC15;
+    transform: scale(1.12);
+  }
+
   .chat-msg-input {
     flex: 1;
+    min-width: 0;
     background: #0d0d0d;
     border: 1.5px solid #FACC15;
     color: #FFFFFF;
@@ -1127,9 +1450,9 @@
     color: #000000;
     border: none;
     border-radius: 6px;
-    padding: 0 16px;
+    padding: 8px 14px;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
     transition: background 0.2s ease;
   }
@@ -1209,32 +1532,196 @@
     font-weight: 800;
     color: #FFFFFF;
   }
+
+  /* =========================================================================
+     MOBİL / TELEFON UYUMLULUĞU (900PX VE ALTI EKRANLAR)
+     ========================================================================= */
+  @media (max-width: 900px) {
+    .master-screen {
+      height: auto;
+      min-height: 100vh;
+      padding: 8px;
+      gap: 10px;
+    }
+
+    .top-brand-bar {
+      height: auto;
+      flex-direction: column;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .brand-logo-square {
+      width: 86px;
+      height: 86px;
+    }
+
+    .brand-right-column {
+      width: 100%;
+      gap: 8px;
+    }
+
+    .brand-top-strip {
+      flex-direction: column;
+      height: auto;
+      gap: 8px;
+    }
+
+    .brand-marquee-zone {
+      width: 100%;
+      height: 40px;
+    }
+    .brand-marquee-item {
+      font-size: 22px;
+      letter-spacing: 2px;
+      padding-right: 80px;
+    }
+
+    .flip-card {
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+    }
+
+    .social-buttons-row {
+      height: auto;
+      gap: 7px;
+      padding-top: 8px;
+    }
+    .social-btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+
+    .econ-popover {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92vw;
+    }
+
+    .middle-three-row {
+      flex-direction: column;
+      flex: none;
+    }
+    .neon-box {
+      min-height: 310px;
+    }
+    .liqmap-canvas-wrap {
+      min-height: 250px;
+    }
+    .edu-video-frame {
+      min-height: 210px;
+    }
+
+    .bottom-split-row {
+      flex-direction: column;
+      flex: none;
+    }
+    .bottom-half {
+      min-height: 360px;
+    }
+    .half-header-title {
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .fibo-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, 155px);
+      overflow-y: auto;
+    }
+    .nav-btn {
+      width: 36px;
+    }
+
+    .game-title {
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+    .game-arena {
+      flex-direction: column;
+      height: auto;
+    }
+    .game-chart-panel {
+      height: 280px;
+      flex: none;
+    }
+    .game-decision-panel {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .live-section-title {
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+    .stream-and-chat-grid {
+      flex-direction: column;
+      height: auto;
+    }
+    .stream-player-wrapper {
+      height: 300px;
+      flex: none;
+    }
+    .stream-controls-bar {
+      padding: 0 8px;
+      gap: 6px;
+    }
+    .volume-slider {
+      width: 60px;
+    }
+    .chat-box-container {
+      min-width: 0;
+      width: 100%;
+      height: 430px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<!-- ÜST 100VH ANA TERMİNAL -->
+<!-- ÜST ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + BUTONLAR -->
+  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + SAĞ ÜST TAKVİM YAPRAĞI SAAT + BUTONLAR -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
     </div>
 
     <div class="brand-right-column">
-      <div class="brand-marquee-zone">
-        <div class="brand-marquee-track">
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+      <div class="brand-top-strip">
+        <div class="brand-marquee-zone">
+          <div class="brand-marquee-track">
+            <div class="brand-marquee-item">
+              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+            </div>
+            <div class="brand-marquee-item">
+              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+            </div>
+            <div class="brand-marquee-item">
+              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+            </div>
+            <div class="brand-marquee-item">
+              D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+            </div>
           </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+        </div>
+
+        <!-- SAĞ ÜST TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE -->
+        <div class="flip-clock-wrap" title="Canlı Türkiye Saati">
+          <div class="flip-unit">
+            <div id="flip-hour" class="flip-card">00</div>
+            <span class="flip-caption">SAAT</span>
           </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+          <span class="flip-sep">:</span>
+          <div class="flip-unit">
+            <div id="flip-min" class="flip-card">00</div>
+            <span class="flip-caption">DAKİKA</span>
           </div>
-          <div class="brand-marquee-item">
-            D.A CONCEPT <span class="brand-gap"></span> <span class="white-word">DNZTRADE</span>
+          <span class="flip-sep">:</span>
+          <div class="flip-unit">
+            <div id="flip-sec" class="flip-card sec-card">00</div>
+            <span class="flip-caption">SANİYE</span>
           </div>
         </div>
       </div>
@@ -1260,6 +1747,22 @@
           </svg>
           <span>YOUTUBE EĞİTİM</span>
         </a>
+
+        <!-- TRADER VERİ TAKVİMİ BUTONU (VERİ OLUNCA KIRMIZI ÇAKARLI) -->
+        <div id="econ-dropdown-wrap" class="econ-dropdown-wrap" onmouseenter="openEconPopover(true)" onmouseleave="scheduleCloseEconPopover()">
+          <button id="btn-econ-calendar" class="social-btn" onclick="toggleEconPopover(event)">
+            <span id="econ-btn-beacon" class="beacon beacon-yellow" style="margin-right:2px;"></span>
+            <span>VERİ TAKVİMİ</span>
+          </button>
+
+          <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
+            <div class="econ-pop-header">
+              <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER</span>
+              <span class="badge" id="econ-today-badge">BUGÜN</span>
+            </div>
+            <div id="econ-events-list" class="econ-list"></div>
+          </div>
+        </div>
 
         <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
           <span class="beacon beacon-yellow" style="margin-right:2px;"></span>
@@ -1425,7 +1928,7 @@
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + 7/24 İZLEYİCİ SOHBET & YORUM ALANI -->
+<!-- 5. SAYFA ALTI: OBS CANLI YAYIN (SES + TAM EKRAN TUŞLU) + KAYITLI/ŞİFRELİ SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -1434,25 +1937,44 @@
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
+  <!-- GİZLİ YAYIN & EKONOMİK VERİ YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
   <div id="admin-control-bar" class="admin-control-bar">
-    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:140px;">
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="VDO.Ninja veya YouTube Yayın Linki..." style="flex:1; min-width:260px;">
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:120px;">
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:200px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
+    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı (örn: ABD TÜFE)" style="width:190px;">
+    <input type="time" id="custom-econ-time" class="admin-input" style="width:110px;">
+    <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
   </div>
 
   <div class="stream-and-chat-grid">
-    <div id="stream-player-box" class="stream-player-box">
-      <div class="stream-offline-screen">
-        <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
-        <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
-        <div class="offline-sub">
-          Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
+    <!-- SOL: CANLI YAYIN + SES VE TAM EKRAN KONTROL ÇUBUĞU -->
+    <div id="stream-player-wrapper" class="stream-player-wrapper">
+      <div id="stream-player-box" class="stream-player-box">
+        <div class="stream-offline-screen">
+          <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
+          <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
+          <div class="offline-sub">
+            Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
+          </div>
         </div>
+      </div>
+
+      <div class="stream-controls-bar">
+        <div class="audio-controls-group">
+          <button id="btn-mute-toggle" class="player-ctrl-btn" onclick="toggleStreamMute()">🔊 SES AÇIK</button>
+          <button class="player-ctrl-btn" onclick="adjustStreamVolume(-15)" title="Sesi Düşür">🔉 -</button>
+          <input type="range" id="stream-volume-slider" class="volume-slider" min="0" max="100" value="100" oninput="setStreamVolume(this.value)">
+          <button class="player-ctrl-btn" onclick="adjustStreamVolume(15)" title="Sesi Arttır">🔊 +</button>
+          <span id="stream-volume-label" class="volume-pct">%100</span>
+        </div>
+
+        <button class="player-ctrl-btn" onclick="toggleStreamFullscreen()">⛶ TAM EKRAN</button>
       </div>
     </div>
 
+    <!-- SAĞ: KAYITLI / ŞİFRELİ İZLEYİCİ SOHBETİ & EMOJİ PANELİ -->
     <div class="chat-box-container">
       <div class="chat-header">
         <span class="box-title">İZLEYİCİ SOHBETİ &amp; YORUMLAR</span>
@@ -1461,10 +1983,31 @@
 
       <div id="chat-messages-list" class="chat-messages-list"></div>
 
-      <form class="chat-input-form" onsubmit="submitViewerComment(event)">
-        <input type="text" id="viewer-name-input" class="chat-name-input" placeholder="Adınız / Takma Adınız" maxlength="24" required>
+      <!-- GİRİŞ YAPILMAMIŞSA: KAYIT OL / GİRİŞ YAP KUTUSU -->
+      <div id="chat-auth-box" class="chat-auth-box">
+        <div class="auth-tabs">
+          <button type="button" id="tab-login-btn" class="auth-tab-btn active" onclick="switchAuthMode('login')">GİRİŞ YAP</button>
+          <button type="button" id="tab-register-btn" class="auth-tab-btn" onclick="switchAuthMode('register')">KAYIT OL</button>
+        </div>
+        <div class="auth-inputs-row">
+          <input type="text" id="auth-username-input" class="auth-field" placeholder="Kullanıcı Adı" maxlength="20">
+          <input type="password" id="auth-password-input" class="auth-field" placeholder="Şifre" maxlength="32">
+        </div>
+        <button type="button" id="auth-submit-btn" class="chat-send-btn" style="width:100%;" onclick="handleViewerAuth()">GİRİŞ YAP VE SOHBETE KATIL</button>
+      </div>
+
+      <!-- GİRİŞ YAPILMIŞSA: EMOJİ TUŞLU MESAJ GÖNDERME FORMU -->
+      <form id="chat-input-form" class="chat-input-form" style="display:none;" onsubmit="submitViewerComment(event)">
+        <div class="logged-user-strip">
+          <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b></span>
+          <button type="button" class="logout-mini-btn" onclick="logoutViewer()">Çıkış</button>
+        </div>
+
+        <div id="emoji-picker-box" class="emoji-picker-box"></div>
+
         <div class="chat-send-row">
-          <input type="text" id="viewer-msg-input" class="chat-msg-input" placeholder="Yayın açık veya kapalıyken yorum yazın..." maxlength="220" required>
+          <button type="button" class="emoji-toggle-btn" onclick="toggleEmojiPicker()" title="Emoji Ekle">😀</button>
+          <input type="text" id="viewer-msg-input" class="chat-msg-input" placeholder="Mesajınızı yazın..." maxlength="220" required>
           <button type="submit" class="chat-send-btn">GÖNDER</button>
         </div>
       </form>
@@ -1493,6 +2036,8 @@
   const ADMIN_PASS = "dnz2026";
 
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
+  const EMOJI_LIST = ["🚀", "📈", "📉", "🔥", "💰", "💎", "🎯", "✅", "❌", "👏", "🙌", "😎", "🤑", "⚡", "⚠️", "🐂", "🐻", "🫡", "❤️", "😂"];
+
   const MAX_NEWS = 4;
   const MAX_SIGNALS = 6;
   const MAX_FIBO_CARDS = 4;
@@ -1508,6 +2053,8 @@
 
   let isAdminAuthenticated = false;
   let currentActiveStreamKey = "";
+  let activeLoggedUser = null;
+  let authMode = "login";
 
   function getRandomGif() {
     return GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
@@ -1536,6 +2083,579 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  // =========================================================================
+  // 4. SAĞ ÜST TAKVİM YAPRAĞI (FLIP) SAAT:DAKİKA:SANİYE
+  // =========================================================================
+  let prevH = "", prevM = "", prevS = "";
+  function updateFlipClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+
+    const elH = document.getElementById('flip-hour');
+    const elM = document.getElementById('flip-min');
+    const elS = document.getElementById('flip-sec');
+
+    if (h !== prevH) {
+      prevH = h;
+      elH.textContent = h;
+      elH.classList.remove('page-flip');
+      void elH.offsetWidth;
+      elH.classList.add('page-flip');
+    }
+    if (m !== prevM) {
+      prevM = m;
+      elM.textContent = m;
+      elM.classList.remove('page-flip');
+      void elM.offsetWidth;
+      elM.classList.add('page-flip');
+    }
+    if (s !== prevS) {
+      prevS = s;
+      elS.textContent = s;
+      elS.classList.remove('page-flip');
+      void elS.offsetWidth;
+      elS.classList.add('page-flip');
+    }
+  }
+
+  // =========================================================================
+  // 3. EKONOMİK VERİ TAKVİMİ + 2 SAAT KALA 4. HABER KUTUSUNDA SABİT GERİ SAYIM
+  // =========================================================================
+  let todayEconEvents = [];
+  let econCloseTimer = null;
+
+  function buildTodayDateAt(hour, minute) {
+    const d = new Date();
+    d.setHours(hour, minute, 0, 0);
+    return d.getTime();
+  }
+
+  async function loadEconomicCalendar() {
+    // Yüksek etkili ABD/Global makro ekonomik takvim verileri (TradingView / ForexFactory akışı + yedek)
+    let events = [];
+    try {
+      const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        data.forEach(ev => {
+          if (ev.impact === 'High' && ev.date && ev.date.startsWith(todayStr)) {
+            const ts = new Date(ev.date).getTime();
+            const dObj = new Date(ts);
+            const hhmm = dObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            events.push({
+              title: `${ev.country} — ${ev.title}`,
+              timeStr: hhmm,
+              timestamp: ts,
+              forecast: ev.forecast || '-',
+              previous: ev.previous || '-'
+            });
+          }
+        });
+      }
+    } catch (e) {}
+
+    // Firebase üzerinden admin tarafından eklenen özel verileri de çek
+    try {
+      const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
+      const fbData = await fbRes.json();
+      if (fbData) {
+        const todayKey = new Date().toISOString().slice(0, 10);
+        Object.values(fbData).forEach(item => {
+          if (item.tarih === todayKey && item.saat) {
+            const [hh, mm] = item.saat.split(':').map(Number);
+            events.push({
+              title: item.baslik,
+              timeStr: item.saat,
+              timestamp: buildTodayDateAt(hh, mm),
+              forecast: 'Yüksek Etki',
+              previous: '-'
+            });
+          }
+        });
+      }
+    } catch (e) {}
+
+    // Eğer dış API boş dönerse standart önemli piyasa seans / veri kontrol listesini göster
+    if (events.length === 0) {
+      events = [
+        { title: "ABD — İşsizlik Haklarından Yararlanma Başvuruları", timeStr: "16:30", timestamp: buildTodayDateAt(16, 30), forecast: "215K", previous: "213K" },
+        { title: "ABD — New York Seansı & Wall Street Açılışı", timeStr: "17:30", timestamp: buildTodayDateAt(17, 30), forecast: "Yüksek Hacim", previous: "-" },
+        { title: "FOMC / Fed Üyesi Konuşması & Likidite Penceresi", timeStr: "21:00", timestamp: buildTodayDateAt(21, 0), forecast: "Volatilite", previous: "-" }
+      ];
+    }
+
+    events.sort((a, b) => a.timestamp - b.timestamp);
+    todayEconEvents = events;
+    renderEconDropdownList();
+    updateEconAlertsAndPin();
+  }
+
+  function renderEconDropdownList() {
+    const listEl = document.getElementById('econ-events-list');
+    const beacon = document.getElementById('econ-btn-beacon');
+    if (!listEl) return;
+
+    const now = Date.now();
+    const hasUpcomingToday = todayEconEvents.some(e => e.timestamp > now - 15 * 60 * 1000);
+    beacon.className = hasUpcomingToday ? "beacon beacon-red" : "beacon beacon-yellow";
+
+    listEl.innerHTML = '';
+    todayEconEvents.forEach(ev => {
+      const div = document.createElement('div');
+      div.className = 'econ-item';
+      div.innerHTML = `
+        <div class="econ-item-top">
+          <span class="econ-time-badge">${ev.timeStr}</span>
+          <span style="color:#FF1E42; font-size:11px; font-weight:800;">● YÜKSEK ETKİ</span>
+        </div>
+        <div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div>
+        <div style="color:#AAAAAA; font-size:11px; margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div>
+      `;
+      listEl.appendChild(div);
+    });
+  }
+
+  function openEconPopover(fromHover) {
+    if (econCloseTimer) clearTimeout(econCloseTimer);
+    document.getElementById('econ-popover').classList.add('open');
+  }
+
+  function scheduleCloseEconPopover() {
+    econCloseTimer = setTimeout(() => {
+      document.getElementById('econ-popover').classList.remove('open');
+    }, 260);
+  }
+
+  function toggleEconPopover(e) {
+    e.stopPropagation();
+    document.getElementById('econ-popover').classList.toggle('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('econ-dropdown-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      document.getElementById('econ-popover').classList.remove('open');
+    }
+  });
+
+  async function addCustomEconEvent() {
+    const pass = document.getElementById('admin-pass-input').value;
+    if (pass !== ADMIN_PASS) {
+      alert("Hatalı şifre!");
+      return;
+    }
+    const title = document.getElementById('custom-econ-title').value.trim();
+    const timeStr = document.getElementById('custom-econ-time').value;
+    if (!title || !timeStr) {
+      alert("Veri adı ve saatini girin.");
+      return;
+    }
+    await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        baslik: title,
+        saat: timeStr,
+        tarih: new Date().toISOString().slice(0, 10)
+      })
+    });
+    document.getElementById('custom-econ-title').value = '';
+    loadEconomicCalendar();
+  }
+
+  function getImminentEconEvent() {
+    const now = Date.now();
+    const twoHoursMs = 2 * 60 * 60 * 1000;
+    // Veriye 2 saat veya daha az kalmış (ve henüz 5 dk geçmemiş) ilk veriyi bul
+    return todayEconEvents.find(ev => (ev.timestamp - now) <= twoHoursMs && (ev.timestamp - now) >= -5 * 60 * 1000) || null;
+  }
+
+  function formatCountdown(ms) {
+    if (ms <= 0) return "ŞİMDİ AÇIKLANIYOR!";
+    const totalSec = Math.floor(ms / 1000);
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return `${hrs}:${mins}:${secs}`;
+  }
+
+  function updateEconAlertsAndPin() {
+    const container = document.getElementById('news-feed');
+    if (!container) return;
+
+    const imminent = getImminentEconEvent();
+    let pinnedEl = document.getElementById('pinned-econ-news-card');
+
+    if (imminent) {
+      const diffMs = imminent.timestamp - Date.now();
+      const cdText = formatCountdown(diffMs);
+
+      if (!pinnedEl) {
+        pinnedEl = document.createElement('div');
+        pinnedEl.id = 'pinned-econ-news-card';
+        pinnedEl.className = 'pinned-econ-card';
+        container.appendChild(pinnedEl);
+      }
+      // Her zaman en alttaki (4.) kutucuk olarak sabit tut
+      if (container.lastElementChild !== pinnedEl) {
+        container.appendChild(pinnedEl);
+      }
+      while (container.children.length > MAX_NEWS) {
+        if (container.children[container.children.length - 2]) {
+          container.removeChild(container.children[container.children.length - 2]);
+        } else {
+          break;
+        }
+      }
+
+      pinnedEl.innerHTML = `
+        <div class="row-top">
+          <span class="yellow-text"><span class="beacon beacon-red"></span>ÖNEMLİ VERİ (${imminent.timeStr})</span>
+          <span class="countdown-pill">⏳ ${cdText}</span>
+        </div>
+        <div class="white-bold" style="font-size:12px;">${escapeHtml(imminent.title)}</div>
+      `;
+    } else if (pinnedEl) {
+      pinnedEl.remove();
+    }
+  }
+
+  // =========================================================================
+  // 1. TÜRKÇE HABERLER (4. KUTU SABİTSE ÜSTTEKİ 3 KUTUDA AKAR)
+  // =========================================================================
+  async function loadAllTurkishNews() {
+    const feeds = [
+      { name: 'COINTELEGRAPH TR', url: 'https://tr.cointelegraph.com/rss' },
+      { name: 'COINKOLİK', url: 'https://www.coinkolik.com/feed/' },
+      { name: 'KOİN BÜLTENİ', url: 'https://koinbulteni.com/feed' },
+      { name: 'UZMANCOIN', url: 'https://uzmancoin.com/feed/' },
+      { name: 'BITCOINSİSTEMİ', url: 'https://www.bitcoinsistemi.com/feed/' }
+    ];
+
+    for (const src of feeds) {
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
+        const json = await res.json();
+        if (json.status === 'ok' && Array.isArray(json.items)) {
+          json.items.slice(0, 15).forEach(art => {
+            const cleanTitle = art.title.trim();
+            if (cleanTitle && !seenNewsTitles.has(cleanTitle)) {
+              seenNewsTitles.add(cleanTitle);
+              const pubDate = new Date(art.pubDate.replace(' ', 'T') + 'Z');
+              const timeStr = isNaN(pubDate) ? getTimeNow() : pubDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+              newsQueue.push({ source: src.name, title: cleanTitle, time: timeStr });
+            }
+          });
+        }
+      } catch (e) {}
+    }
+    if (newsQueue.length > 1) newsQueue.sort(() => Math.random() - 0.5);
+  }
+
+  function pushNextNewsCard() {
+    if (newsQueue.length === 0) return;
+    const item = newsQueue.shift();
+    newsQueue.push(item);
+
+    const container = document.getElementById('news-feed');
+    const pinnedEl = document.getElementById('pinned-econ-news-card');
+
+    const card = document.createElement('div');
+    card.className = 'card down-anim';
+    card.innerHTML = `
+      <div class="news-card-inner">
+        <div style="flex:1; min-width:0;">
+          <div class="row-top">
+            <span class="yellow-text">${item.source}</span>
+            <span class="time-text">${item.time}</span>
+          </div>
+          <div class="white-text">${item.title}</div>
+        </div>
+        <img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'">
+      </div>
+    `;
+    container.insertBefore(card, container.firstChild);
+
+    if (pinnedEl) {
+      container.appendChild(pinnedEl);
+      while (container.children.length > MAX_NEWS) {
+        container.removeChild(container.children[container.children.length - 2]);
+      }
+    } else {
+      while (container.children.length > MAX_NEWS) {
+        container.removeChild(container.lastChild);
+      }
+    }
+  }
+
+  // =========================================================================
+  // YAYIN SES ARTTIR/DÜŞÜR/SESSİZ & TAM EKRAN KONTROLLERİ
+  // =========================================================================
+  let isStreamMuted = false;
+  let currentStreamVolume = 100;
+
+  function applyStreamAudioState() {
+    const iframe = document.querySelector('#stream-player-box iframe');
+    const muteBtn = document.getElementById('btn-mute-toggle');
+    const volLabel = document.getElementById('stream-volume-label');
+    const slider = document.getElementById('stream-volume-slider');
+
+    const effectiveVol = isStreamMuted ? 0 : currentStreamVolume;
+    slider.value = effectiveVol;
+    volLabel.textContent = `%${effectiveVol}`;
+
+    if (effectiveVol === 0) {
+      muteBtn.textContent = "🔇 SESSİZ";
+      muteBtn.classList.add('muted-active');
+    } else {
+      muteBtn.textContent = "🔊 SES AÇIK";
+      muteBtn.classList.remove('muted-active');
+    }
+
+    if (iframe && iframe.contentWindow) {
+      try {
+        // VDO.Ninja API komutları
+        iframe.contentWindow.postMessage({ mute: effectiveVol === 0 }, '*');
+        iframe.contentWindow.postMessage({ volume: effectiveVol / 100 }, '*');
+        // YouTube Iframe API komutu (YouTube linki girilirse diye)
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: effectiveVol === 0 ? 'mute' : 'unMute',
+          args: []
+        }), '*');
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: 'setVolume',
+          args: [effectiveVol]
+        }), '*');
+      } catch (e) {}
+    }
+  }
+
+  function toggleStreamMute() {
+    isStreamMuted = !isStreamMuted;
+    if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80;
+    applyStreamAudioState();
+  }
+
+  function setStreamVolume(val) {
+    currentStreamVolume = Number(val);
+    isStreamMuted = currentStreamVolume === 0;
+    applyStreamAudioState();
+  }
+
+  function adjustStreamVolume(delta) {
+    const next = Math.min(100, Math.max(0, (isStreamMuted ? 0 : currentStreamVolume) + delta));
+    setStreamVolume(next);
+  }
+
+  function toggleStreamFullscreen() {
+    const wrapper = document.getElementById('stream-player-wrapper');
+    if (!document.fullscreenElement) {
+      if (wrapper.requestFullscreen) wrapper.requestFullscreen();
+      else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+
+  // =========================================================================
+  // KULLANICI KAYIT / GİRİŞ (VERİTABANINA KAYIT) + EMOJİ + SOHBET
+  // =========================================================================
+  function initEmojiPicker() {
+    const picker = document.getElementById('emoji-picker-box');
+    if (!picker) return;
+    picker.innerHTML = '';
+    EMOJI_LIST.forEach(em => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'emoji-item-btn';
+      btn.textContent = em;
+      btn.onclick = () => {
+        const input = document.getElementById('viewer-msg-input');
+        input.value += em;
+        input.focus();
+      };
+      picker.appendChild(btn);
+    });
+  }
+
+  function toggleEmojiPicker() {
+    document.getElementById('emoji-picker-box').classList.toggle('open');
+  }
+
+  function switchAuthMode(mode) {
+    authMode = mode;
+    document.getElementById('tab-login-btn').classList.toggle('active', mode === 'login');
+    document.getElementById('tab-register-btn').classList.toggle('active', mode === 'register');
+    document.getElementById('auth-submit-btn').textContent =
+      mode === 'login' ? 'GİRİŞ YAP VE SOHBETE KATIL' : 'KAYIT OL VE GİRİŞ YAP';
+  }
+
+  function updateChatAuthUI() {
+    const authBox = document.getElementById('chat-auth-box');
+    const chatForm = document.getElementById('chat-input-form');
+    if (activeLoggedUser) {
+      authBox.style.display = 'none';
+      chatForm.style.display = 'flex';
+      document.getElementById('logged-username-display').textContent = activeLoggedUser;
+    } else {
+      authBox.style.display = 'flex';
+      chatForm.style.display = 'none';
+    }
+  }
+
+  async function handleViewerAuth() {
+    const rawUser = document.getElementById('auth-username-input').value.trim();
+    const rawPass = document.getElementById('auth-password-input').value.trim();
+
+    if (rawUser.length < 3 || rawPass.length < 4) {
+      alert("Kullanıcı adı en az 3, şifre en az 4 karakter olmalıdır.");
+      return;
+    }
+    if (!/^[a-zA-Z0-9_çğıöşüÇĞİÖŞÜ]+$/.test(rawUser)) {
+      alert("Kullanıcı adında sadece harf, rakam ve alt çizgi (_) kullanabilirsiniz.");
+      return;
+    }
+
+    const userKey = rawUser.toLowerCase();
+    try {
+      const res = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`);
+      const existing = await res.json();
+
+      if (authMode === 'register') {
+        if (existing) {
+          alert("Bu kullanıcı adı zaten alınmış! Lütfen başka bir kullanıcı adı seçin veya Giriş Yapın.");
+          return;
+        }
+        await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kullaniciAdi: rawUser,
+            sifre: rawPass,
+            kayitTarihi: getTimeNow()
+          })
+        });
+        activeLoggedUser = rawUser;
+        localStorage.setItem('dnz_logged_user', rawUser);
+        updateChatAuthUI();
+      } else {
+        if (!existing) {
+          alert("Böyle bir kullanıcı bulunamadı. Önce Kayıt Ol sekmesinden hesap oluşturun.");
+          return;
+        }
+        if (existing.sifre !== rawPass) {
+          alert("Hatalı şifre girdiniz!");
+          return;
+        }
+        activeLoggedUser = existing.kullaniciAdi || rawUser;
+        localStorage.setItem('dnz_logged_user', activeLoggedUser);
+        updateChatAuthUI();
+      }
+    } catch (e) {
+      alert("Bağlantı hatası, tekrar deneyin.");
+    }
+  }
+
+  function logoutViewer() {
+    activeLoggedUser = null;
+    localStorage.removeItem('dnz_logged_user');
+    document.getElementById('emoji-picker-box').classList.remove('open');
+    updateChatAuthUI();
+  }
+
+  let lastSendTime = 0;
+  async function submitViewerComment(e) {
+    e.preventDefault();
+    if (!activeLoggedUser) return;
+
+    const now = Date.now();
+    if (now - lastSendTime < 3000) {
+      alert("Lütfen yeni mesaj göndermeden önce 3 saniye bekleyin.");
+      return;
+    }
+
+    const msgInput = document.getElementById('viewer-msg-input');
+    const text = msgInput.value.trim();
+    if (!text) return;
+
+    if (/https?:\/\/|www\.|t\.me\//i.test(text)) {
+      alert("Sohbet alanında harici link paylaşımı kapalıdır.");
+      return;
+    }
+
+    lastSendTime = now;
+    msgInput.value = '';
+    document.getElementById('emoji-picker-box').classList.remove('open');
+
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        isim: activeLoggedUser,
+        mesaj: text,
+        saat: getTimeNow()
+      })
+    });
+
+    fetchChatMessages();
+  }
+
+  async function deleteChatMessage(key) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${key}.json`, { method: 'DELETE' });
+    fetchChatMessages();
+  }
+
+  let lastChatSnapshot = "";
+  async function fetchChatMessages() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json?orderBy="$key"&limitToLast=40`);
+      const data = await res.json();
+      const snapshot = JSON.stringify(data) + isAdminAuthenticated;
+      if (snapshot === lastChatSnapshot) return;
+      lastChatSnapshot = snapshot;
+
+      const listEl = document.getElementById('chat-messages-list');
+      const wasAtBottom = listEl.scrollHeight - listEl.scrollTop <= listEl.clientHeight + 60;
+      listEl.innerHTML = '';
+
+      if (!data) {
+        listEl.innerHTML = `<div style="color:#888; text-align:center; margin-top:30px; font-size:13px;">Henüz yorum yok. Giriş yapıp ilk yorumu siz yazın!</div>`;
+        return;
+      }
+
+      const keys = Object.keys(data);
+      document.getElementById('chat-count-badge').textContent = `${keys.length} YORUM`;
+
+      keys.forEach(key => {
+        const m = data[key];
+        const delBtn = isAdminAuthenticated
+          ? `<button class="chat-del-btn" onclick="deleteChatMessage('${key}')">SİL</button>`
+          : '';
+        const item = document.createElement('div');
+        item.className = 'chat-msg-item';
+        item.innerHTML = `
+          <div class="chat-msg-top">
+            <span class="chat-author">${escapeHtml(m.isim || 'Üye')}</span>
+            <div>
+              <span class="chat-time">${escapeHtml(m.saat || '')}</span>
+              ${delBtn}
+            </div>
+          </div>
+          <div class="chat-text">${escapeHtml(m.mesaj || '')}</div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      if (wasAtBottom) listEl.scrollTop = listEl.scrollHeight;
+    } catch (e) {}
   }
 
   // =========================================================================
@@ -1822,11 +2942,11 @@
 
     ctx.fillStyle = '#FACC15';
     ctx.font = '800 12px Segoe UI';
-    ctx.fillText(`GERÇEK GRAFİK KESİTİ • ${gameState.symbol} (${gameState.tf.toUpperCase()}) — SARI ÇİZGİDEN SONRASI NE OLUR?`, leftPad, 17);
+    ctx.fillText(`GERÇEK GRAFİK KESİTİ • ${gameState.symbol} (${gameState.tf.toUpperCase()})`, leftPad, 17);
   }
 
   // =========================================================================
-  // OBS VDO.NINJA / YOUTUBE CANLI YAYIN YÖNETİMİ & SOHBET
+  // GİZLİ YAYIN YÖNETİMİ
   // =========================================================================
   function toggleAdminBar() {
     document.getElementById('admin-control-bar').classList.toggle('open');
@@ -1842,15 +2962,13 @@
 
   function resolveEmbedUrl(rawInput) {
     const clean = (rawInput || "").trim() || DEFAULT_VDO_VIEW_URL;
-    if (clean.includes("vdo.ninja")) {
-      return clean;
-    }
+    if (clean.includes("vdo.ninja")) return clean;
     if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) {
-      return `https://www.youtube.com/embed/${clean}?autoplay=1&rel=0`;
+      return `https://www.youtube.com/embed/${clean}?autoplay=1&enablejsapi=1&rel=0`;
     }
     const ytMatch = clean.match(/(?:v=|youtu\.be\/|live\/|embed\/)([a-zA-Z0-9_-]{11})/);
     if (ytMatch) {
-      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+      return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&enablejsapi=1&rel=0`;
     }
     return clean;
   }
@@ -1888,7 +3006,6 @@
       const beacon = document.getElementById('live-status-beacon');
       const heading = document.getElementById('live-status-heading');
 
-      // İlk kez açılıyorsa veya aktif yayın varsa VDO.Ninja sabit yayınını göster
       const isLive = !data || data.aktif !== false;
       const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
 
@@ -1926,95 +3043,6 @@
     } catch (e) {}
   }
 
-  let lastSendTime = 0;
-  async function submitViewerComment(e) {
-    e.preventDefault();
-    const now = Date.now();
-    if (now - lastSendTime < 3000) {
-      alert("Lütfen yeni mesaj göndermeden önce 3 saniye bekleyin.");
-      return;
-    }
-
-    const nameInput = document.getElementById('viewer-name-input');
-    const msgInput = document.getElementById('viewer-msg-input');
-    const author = nameInput.value.trim();
-    const text = msgInput.value.trim();
-
-    if (!author || !text) return;
-
-    if (/https?:\/\/|www\.|t\.me\//i.test(text)) {
-      alert("Sohbet alanında harici link paylaşımı kapalıdır.");
-      return;
-    }
-
-    lastSendTime = now;
-    localStorage.setItem('dnz_viewer_name', author);
-    msgInput.value = '';
-
-    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        isim: author,
-        mesaj: text,
-        saat: getTimeNow()
-      })
-    });
-
-    fetchChatMessages();
-  }
-
-  async function deleteChatMessage(key) {
-    if (!isAdminAuthenticated) return;
-    await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${key}.json`, { method: 'DELETE' });
-    fetchChatMessages();
-  }
-
-  let lastChatSnapshot = "";
-  async function fetchChatMessages() {
-    try {
-      const res = await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json?orderBy="$key"&limitToLast=40`);
-      const data = await res.json();
-      const snapshot = JSON.stringify(data) + isAdminAuthenticated;
-      if (snapshot === lastChatSnapshot) return;
-      lastChatSnapshot = snapshot;
-
-      const listEl = document.getElementById('chat-messages-list');
-      const wasAtBottom = listEl.scrollHeight - listEl.scrollTop <= listEl.clientHeight + 60;
-      listEl.innerHTML = '';
-
-      if (!data) {
-        listEl.innerHTML = `<div style="color:#888; text-align:center; margin-top:30px; font-size:13px;">Henüz yorum yok. İlk yorumu siz yazın!</div>`;
-        return;
-      }
-
-      const keys = Object.keys(data);
-      document.getElementById('chat-count-badge').textContent = `${keys.length} YORUM`;
-
-      keys.forEach(key => {
-        const m = data[key];
-        const delBtn = isAdminAuthenticated
-          ? `<button class="chat-del-btn" onclick="deleteChatMessage('${key}')">SİL</button>`
-          : '';
-        const item = document.createElement('div');
-        item.className = 'chat-msg-item';
-        item.innerHTML = `
-          <div class="chat-msg-top">
-            <span class="chat-author">${escapeHtml(m.isim || 'İzleyici')}</span>
-            <div>
-              <span class="chat-time">${escapeHtml(m.saat || '')}</span>
-              ${delBtn}
-            </div>
-          </div>
-          <div class="chat-text">${escapeHtml(m.mesaj || '')}</div>
-        `;
-        listEl.appendChild(item);
-      });
-
-      if (wasAtBottom) listEl.scrollTop = listEl.scrollHeight;
-    } catch (e) {}
-  }
-
   // --- TAM EKRAN FİBO GRAFİK MODAL ---
   function openChartModal(indexInHistory) {
     const item = fiboHistory[indexInHistory];
@@ -2038,60 +3066,6 @@
 
   function closeChartModal(e) {
     if (e.target.id === 'chart-fullscreen-modal') forceCloseChartModal();
-  }
-
-  // 1. TÜRKÇE HABERLER
-  async function loadAllTurkishNews() {
-    const feeds = [
-      { name: 'COINTELEGRAPH TR', url: 'https://tr.cointelegraph.com/rss' },
-      { name: 'COINKOLİK', url: 'https://www.coinkolik.com/feed/' },
-      { name: 'KOİN BÜLTENİ', url: 'https://koinbulteni.com/feed' },
-      { name: 'UZMANCOIN', url: 'https://uzmancoin.com/feed/' },
-      { name: 'BITCOINSİSTEMİ', url: 'https://www.bitcoinsistemi.com/feed/' }
-    ];
-
-    for (const src of feeds) {
-      try {
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
-        const json = await res.json();
-        if (json.status === 'ok' && Array.isArray(json.items)) {
-          json.items.slice(0, 15).forEach(art => {
-            const cleanTitle = art.title.trim();
-            if (cleanTitle && !seenNewsTitles.has(cleanTitle)) {
-              seenNewsTitles.add(cleanTitle);
-              const pubDate = new Date(art.pubDate.replace(' ', 'T') + 'Z');
-              const timeStr = isNaN(pubDate) ? getTimeNow() : pubDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-              newsQueue.push({ source: src.name, title: cleanTitle, time: timeStr });
-            }
-          });
-        }
-      } catch (e) {}
-    }
-    if (newsQueue.length > 1) newsQueue.sort(() => Math.random() - 0.5);
-  }
-
-  function pushNextNewsCard() {
-    if (newsQueue.length === 0) return;
-    const item = newsQueue.shift();
-    newsQueue.push(item);
-
-    const container = document.getElementById('news-feed');
-    const card = document.createElement('div');
-    card.className = 'card down-anim';
-    card.innerHTML = `
-      <div class="news-card-inner">
-        <div style="flex:1; min-width:0;">
-          <div class="row-top">
-            <span class="yellow-text">${item.source}</span>
-            <span class="time-text">${item.time}</span>
-          </div>
-          <div class="white-text">${item.title}</div>
-        </div>
-        <img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'">
-      </div>
-    `;
-    container.insertBefore(card, container.firstChild);
-    while (container.children.length > MAX_NEWS) container.removeChild(container.lastChild);
   }
 
   // 2. KESİŞİM SİNYAL BOTU
@@ -2413,8 +3387,16 @@
 
   // BAŞLATMA
   (async () => {
-    const savedName = localStorage.getItem('dnz_viewer_name');
-    if (savedName) document.getElementById('viewer-name-input').value = savedName;
+    updateFlipClock();
+    setInterval(updateFlipClock, 1000);
+
+    initEmojiPicker();
+    activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
+    updateChatAuthUI();
+
+    await loadEconomicCalendar();
+    setInterval(updateEconAlertsAndPin, 1000);
+    setInterval(loadEconomicCalendar, 10 * 60 * 1000);
 
     await updateTop50Pairs();
     await loadAndDrawLiquidityChart();
