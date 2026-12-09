@@ -71,7 +71,7 @@
     background-color: #000000;
   }
 
-  /* 1. GENİŞLETİLMİŞ ÜST BAŞLIK ÇERÇEVESİ + BÜYÜK KARE GÖRSEL + ALTINDA AKTİF TG / TT / YT BUTONLARI */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + PARANTEZSİZ TG / TT / YT BUTONLARI */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -194,9 +194,9 @@
     fill: currentColor;
   }
 
-  /* 2. ORTA SIRA: 3 DİKEY KUTU (HABERLER | KESİŞİM BOTU | EĞİTİM VİDEOLARI) */
+  /* 2. ORTA SIRA: SOL HABERLER | ORTA LİKİDİTE HARİTASI | SAĞ EĞİTİM VİDEOLARI */
   .middle-three-row {
-    flex: 0.92;
+    flex: 0.96;
     display: flex;
     flex-direction: row;
     gap: 12px;
@@ -242,14 +242,16 @@
     margin-bottom: 5px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     flex-shrink: 0;
+    gap: 6px;
   }
   .box-title {
     color: #FACC15;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     text-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
+    white-space: nowrap;
   }
   .badge {
     color: #FFFFFF;
@@ -260,6 +262,7 @@
     padding: 2px 8px;
     border-radius: 4px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .feed-list {
@@ -366,7 +369,45 @@
     flex-shrink: 0;
   }
 
-  /* SAĞ ÜST KUTU: YOUTUBE VİDEO OYNATICI + YENİ VİDEOLAR YAKINDA BANNERI */
+  /* LİKİDİTE HARİTASI SEÇİCİLER & GRAFİK ALANI */
+  .liq-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pair-select {
+    background-color: #0d0d0d;
+    color: #FACC15;
+    border: 1.5px solid #FACC15;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
+  }
+  .pair-select:focus {
+    border-color: #FFFFFF;
+  }
+
+  .liqmap-canvas-wrap {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    background: #080808;
+    border: 1px solid #2a2a2a;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  #liqmap-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOSU */
   .edu-box-body {
     flex: 1;
     min-height: 0;
@@ -418,9 +459,9 @@
     color: #FACC15;
   }
 
-  /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ + %50 LİKİDİTE HARİTASI GRAFİĞİ */
+  /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ + %50 KESİŞİM SİNYAL BOTU */
   .bottom-split-row {
-    flex: 1.16;
+    flex: 1.12;
     display: flex;
     flex-direction: row;
     gap: 12px;
@@ -456,7 +497,7 @@
 
   .half-header-title {
     color: #FACC15;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -518,6 +559,7 @@
     font-weight: 700;
   }
 
+  /* 4'E BÖLÜNMÜŞ (2x2 GRID) FİBO KART ALANI */
   .fibo-grid {
     flex: 1;
     display: grid;
@@ -708,45 +750,12 @@
     font-weight: 800;
     color: #FFFFFF;
   }
-
-  /* SAĞ YARIM: LİKİDİTE HARİTASI GRAFİĞİ + PARİTE SEÇİMİ */
-  .pair-select {
-    background-color: #0d0d0d;
-    color: #FACC15;
-    border: 1.5px solid #FACC15;
-    border-radius: 6px;
-    padding: 3px 10px;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    outline: none;
-    box-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
-  }
-  .pair-select:focus {
-    border-color: #FFFFFF;
-  }
-
-  .liqmap-canvas-wrap {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    position: relative;
-    background: #080808;
-    border: 1px solid #2a2a2a;
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  #liqmap-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
 </style>
 </head>
 <body>
 
 <div class="master-screen">
-  <!-- 1. GENİŞLETİLMİŞ ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + ALTINDA TG, TT VE AKTİF YOUTUBE BUTONLARI -->
+  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + PARANTEZSİZ TG, TT VE YT BUTONLARI -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -775,14 +784,14 @@
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
-          <span>TELEGRAM (@DNZTRADE)</span>
+          <span>TELEGRAM @DNZTRADE</span>
         </a>
 
         <a href="https://www.tiktok.com/@daytrade76" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok Sayfasına Git">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
           </svg>
-          <span>TIKTOK (@daytrade76)</span>
+          <span>TIKTOK @daytrade76</span>
         </a>
 
         <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube Eğitim Videosunu İzle">
@@ -795,8 +804,9 @@
     </div>
   </div>
 
-  <!-- 2. ORTA 3 KUTU: SOL HABERLER | ORTA KESİŞİM BOTU | SAĞ YOUTUBE EĞİTİM VİDEOLARI -->
+  <!-- 2. ORTA 3 KUTU: SOL HABERLER | ORTA LİKİDİTE HARİTASI (ZAMAN DİLİMLİ) | SAĞ EĞİTİM VİDEOLARI -->
   <div class="middle-three-row">
+    <!-- SOL KUTU: KRİPTO SON DAKİKA -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -807,17 +817,33 @@
       </div>
     </div>
 
+    <!-- ORTA KUTU: LİKİDİTE HARİTASI (PARİTE + ZAMAN DİLİMİ SEÇİCİLİ) -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
-          <span class="box-title">KESİŞİM SİNYAL BOTU</span>
-          <span class="badge">CANLI SİNYAL</span>
+          <span class="box-title">LİKİDİTE HARİTASI</span>
+          <div class="liq-controls">
+            <select id="liqmap-pair-select" class="pair-select" onchange="loadAndDrawLiquidityChart()" title="Parite Seç">
+              <option value="BTCUSDT">BTCUSDT</option>
+              <option value="ETHUSDT">ETHUSDT</option>
+              <option value="SOLUSDT">SOLUSDT</option>
+            </select>
+            <select id="liqmap-tf-select" class="pair-select" onchange="loadAndDrawLiquidityChart()" title="Zaman Dilimi Seç">
+              <option value="5m">5M</option>
+              <option value="15m" selected>15M</option>
+              <option value="1h">1S</option>
+              <option value="4h">4S</option>
+              <option value="1d">1G</option>
+            </select>
+          </div>
         </div>
-        <div id="signal-feed" class="feed-list"></div>
+        <div class="liqmap-canvas-wrap">
+          <canvas id="liqmap-canvas"></canvas>
+        </div>
       </div>
     </div>
 
-    <!-- SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOSU + YENİ VİDEOLAR YAKINDA BANNERI -->
+    <!-- SAĞ ÜST KUTU: YOUTUBE EĞİTİM VİDEOLARI -->
     <div class="neon-box">
       <div class="box-inner">
         <div class="box-header">
@@ -844,13 +870,13 @@
     </div>
   </div>
 
-  <!-- 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ (4'LÜ 2x2 IZGARA) + %50 LİKİDİTE HARİTASI GRAFİĞİ -->
+  <!-- 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ (4'LÜ) + %50 KESİŞİM SİNYAL BOTU -->
   <div class="bottom-split-row">
-    <!-- SOL YARIM (%50): 4'E BÖLÜNMÜŞ FİBONACCİ TEMAS TERMİNALİ -->
+    <!-- SOL YARIM (%50): FİBONACCİ TEMAS TERMİNALİ -->
     <div class="bottom-half">
       <div class="half-header-bar">
         <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
-        <span class="badge">SON 4 SİNYAL • TIKLA BÜYÜT</span>
+        <span class="badge">TOP 50 + BTC/ETH • TIKLA BÜYÜT</span>
       </div>
 
       <div class="fibo-wrapper">
@@ -866,7 +892,7 @@
               <span class="beacon beacon-yellow" style="width:12px; height:12px; margin-right:8px;"></span>
               FİBONACCİ TEMASI BEKLENİYOR
             </div>
-            <div class="fibo-waiting-sub">TOP 100 USDT-SWAP • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
+            <div class="fibo-waiting-sub">TOP 50 + BTC &amp; ETH • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
           </div>
         </div>
 
@@ -877,23 +903,13 @@
       </div>
     </div>
 
-    <!-- SAĞ YARIM (%50): LİKİDİTE HARİTASI & CANLI MUM + ISI GRAFİĞİ -->
+    <!-- SAĞ YARIM (%50): KESİŞİM SİNYAL BOTU -->
     <div class="bottom-half">
       <div class="half-header-bar">
-        <div class="half-header-title">LİKİDİTE HARİTASI</div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:11.5px; font-weight:700; color:#FFFFFF;">PARİTE:</span>
-          <select id="liqmap-pair-select" class="pair-select" onchange="loadAndDrawLiquidityChart()">
-            <option value="BTCUSDT">BTCUSDT</option>
-            <option value="ETHUSDT">ETHUSDT</option>
-            <option value="SOLUSDT">SOLUSDT</option>
-          </select>
-        </div>
+        <div class="half-header-title">KESİŞİM SİNYAL BOTU</div>
+        <span class="badge">CANLI SİNYAL</span>
       </div>
-
-      <div class="liqmap-canvas-wrap">
-        <canvas id="liqmap-canvas"></canvas>
-      </div>
+      <div id="signal-feed" class="feed-list"></div>
     </div>
   </div>
 </div>
@@ -915,7 +931,7 @@
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
 
   const MAX_NEWS = 4;
-  const MAX_SIGNALS = 5;
+  const MAX_SIGNALS = 6;
   const MAX_FIBO_CARDS = 4;
 
   let top50Map = new Map();
@@ -1065,7 +1081,7 @@
     } catch (e) {}
   }
 
-  // 3. TOP 50 PARİTE LİSTESİ & LİKİDİTE HARİTASI GRAFİĞİ
+  // 3. TOP 50 + BTC & ETH PARİTE LİSTESİ & ZAMAN DİLİMLİ LİKİDİTE HARİTASI GRAFİĞİ
   let pairSelectInitialized = false;
   async function updateTop50Pairs() {
     try {
@@ -1104,8 +1120,9 @@
 
   async function loadAndDrawLiquidityChart() {
     const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
+    const tf = document.getElementById('liqmap-tf-select').value || '15m';
     try {
-      const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=15m&limit=55`);
+      const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=50`);
       const klines = await res.json();
       if (Array.isArray(klines) && klines.length > 0) {
         currentLiqCandles = klines.map(k => ({
@@ -1114,12 +1131,12 @@
           low: parseFloat(k[3]),
           close: parseFloat(k[4])
         }));
-        drawLiquidityHeatmapCanvas(sym, currentLiqCandles);
+        drawLiquidityHeatmapCanvas(sym, tf, currentLiqCandles);
       }
     } catch (e) {}
   }
 
-  function drawLiquidityHeatmapCanvas(symbol, candles) {
+  function drawLiquidityHeatmapCanvas(symbol, timeframe, candles) {
     const canvas = document.getElementById('liqmap-canvas');
     if (!canvas || candles.length === 0) return;
 
@@ -1145,10 +1162,10 @@
     minP -= pad;
     maxP += pad;
 
-    const rightPanelW = 145;
-    const chartW = W - rightPanelW - 12;
-    const topPad = 24;
-    const botPad = 14;
+    const rightPanelW = 132;
+    const chartW = W - rightPanelW - 10;
+    const topPad = 22;
+    const botPad = 12;
     const plotH = H - topPad - botPad;
 
     const priceToY = (p) => topPad + ((maxP - p) / (maxP - minP)) * plotH;
@@ -1158,8 +1175,8 @@
     for (let i = 0; i <= 5; i++) {
       const y = topPad + (plotH / 5) * i;
       ctx.beginPath();
-      ctx.moveTo(8, y);
-      ctx.lineTo(W - 8, y);
+      ctx.moveTo(6, y);
+      ctx.lineTo(W - 6, y);
       ctx.stroke();
     }
 
@@ -1176,39 +1193,39 @@
       const y = priceToY(cl.price);
       if (y < topPad || y > H - botPad) return;
 
-      const grad = ctx.createLinearGradient(8, y, chartW, y);
+      const grad = ctx.createLinearGradient(6, y, chartW, y);
       grad.addColorStop(0, cl.color + '0.06)');
       grad.addColorStop(0.65, cl.color + (cl.intensity * 0.28) + ')');
       grad.addColorStop(1, cl.color + (cl.intensity * 0.55) + ')');
       ctx.fillStyle = grad;
-      ctx.fillRect(8, y - 6, chartW - 8, 12);
+      ctx.fillRect(6, y - 5, chartW - 6, 10);
 
       ctx.strokeStyle = cl.isShort ? '#FACC15' : '#FFFFFF';
       ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(8, y);
+      ctx.moveTo(6, y);
       ctx.lineTo(chartW, y);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const barW = Math.max(24, (rightPanelW - 14) * cl.intensity);
+      const barW = Math.max(22, (rightPanelW - 12) * cl.intensity);
       ctx.fillStyle = cl.isShort ? 'rgba(250, 204, 21, 0.25)' : 'rgba(255, 255, 255, 0.2)';
-      ctx.fillRect(chartW + 8, y - 8, rightPanelW - 14, 16);
+      ctx.fillRect(chartW + 6, y - 7, rightPanelW - 12, 14);
 
       ctx.fillStyle = cl.isShort ? '#FACC15' : '#FFFFFF';
-      ctx.fillRect(chartW + 8, y - 8, barW, 16);
+      ctx.fillRect(chartW + 6, y - 7, barW, 14);
 
       ctx.fillStyle = '#000000';
-      ctx.font = 'bold 10px Segoe UI';
-      ctx.fillText(`${formatCompactUsd(cl.usd)} (${formatPrice(cl.price)})`, chartW + 11, y + 3.5);
+      ctx.font = 'bold 9.5px Segoe UI';
+      ctx.fillText(`${formatCompactUsd(cl.usd)} (${formatPrice(cl.price)})`, chartW + 9, y + 3);
     });
 
-    const step = (chartW - 20) / candles.length;
-    const candleW = Math.max(3, step * 0.65);
+    const step = (chartW - 16) / candles.length;
+    const candleW = Math.max(2.5, step * 0.65);
 
     candles.forEach((c, idx) => {
-      const x = 14 + idx * step;
+      const x = 10 + idx * step;
       const yOpen = priceToY(c.open);
       const yClose = priceToY(c.close);
       const yHigh = priceToY(c.high);
@@ -1217,7 +1234,7 @@
 
       ctx.strokeStyle = isUp ? '#00E676' : '#FF1E42';
       ctx.fillStyle = isUp ? '#00E676' : '#FF1E42';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.1;
 
       ctx.beginPath();
       ctx.moveTo(x + candleW / 2, yHigh);
@@ -1231,21 +1248,21 @@
 
     const curY = priceToY(lastClose);
     ctx.strokeStyle = '#FACC15';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(8, curY);
-    ctx.lineTo(chartW + 6, curY);
+    ctx.moveTo(6, curY);
+    ctx.lineTo(chartW + 4, curY);
     ctx.stroke();
 
     ctx.fillStyle = '#FACC15';
-    ctx.fillRect(chartW + 8, curY - 9, rightPanelW - 14, 18);
+    ctx.fillRect(chartW + 6, curY - 8, rightPanelW - 12, 16);
     ctx.fillStyle = '#000000';
-    ctx.font = '900 11px Segoe UI';
-    ctx.fillText(`FİYAT: ${formatPrice(lastClose)}`, chartW + 12, curY + 4);
+    ctx.font = '900 10px Segoe UI';
+    ctx.fillText(`FİYAT: ${formatPrice(lastClose)}`, chartW + 10, curY + 3.5);
 
     ctx.fillStyle = '#FACC15';
-    ctx.font = '800 12px Segoe UI';
-    ctx.fillText(`${symbol} • CANLI LİKİDİTE HARİTASI (SARI: SHORT LIQ | BEYAZ: LONG LIQ)`, 12, 16);
+    ctx.font = '800 11px Segoe UI';
+    ctx.fillText(`${symbol} • ${timeframe.toUpperCase()} | SARI: SHORT LIQ • BEYAZ: LONG LIQ`, 10, 14);
   }
 
   // 4. ALT SOL YARIM: 4'E BÖLÜNMÜŞ (2x2) FİBO KARTLARI + GERİYE / GÜNCEL BUTONLARI
@@ -1344,7 +1361,8 @@
 
   window.addEventListener('resize', () => {
     const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
-    if (currentLiqCandles.length > 0) drawLiquidityHeatmapCanvas(sym, currentLiqCandles);
+    const tf = document.getElementById('liqmap-tf-select').value || '15m';
+    if (currentLiqCandles.length > 0) drawLiquidityHeatmapCanvas(sym, tf, currentLiqCandles);
   });
 
   // BAŞLATMA
