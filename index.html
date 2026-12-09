@@ -164,11 +164,36 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     height: 48px;
     border-top: 1px solid rgba(250, 204, 21, 0.25);
     padding-top: 6px;
     flex-wrap: wrap;
+  }
+
+  /* TELEGRAM BUTONUNUN SOLUNDA ANLIK VE TOPLAM ZİYARET KUTUSU */
+  .visitor-stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #161100 0%, #0a0a0a 100%);
+    border: 2px solid #FACC15;
+    color: #FFFFFF;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+    white-space: nowrap;
+  }
+  .visitor-stats-pill .v-num {
+    color: #FACC15;
+    font-weight: 900;
+    font-size: 13px;
+  }
+  .visitor-stats-pill .v-divider {
+    color: rgba(255, 255, 255, 0.35);
   }
 
   .social-btn {
@@ -180,11 +205,11 @@
     border: 2px solid #FACC15;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 9px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
     cursor: pointer;
@@ -198,8 +223,8 @@
     transform: translateY(-1px);
   }
   .social-icon {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     fill: currentColor;
   }
 
@@ -523,7 +548,6 @@
     100% { opacity: 0.2; transform: scale(0.8); }
   }
 
-  /* CANLI YAYIN İÇİN SABİT YEŞİL / SABİT KIRMIZI GÖSTERGE */
   .steady-dot {
     display: inline-block;
     width: 10px;
@@ -1075,7 +1099,7 @@
   }
   .btn-next-round:hover { background: #FFFFFF; }
 
-  /* 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET & EMOJİ */
+  /* 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET & ADMİN İZLEYİCİ SÜRE PANELİ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -1165,6 +1189,53 @@
     font-weight: 800;
     font-size: 12.5px;
     cursor: pointer;
+  }
+
+  /* SADECE ADMİN GİRİŞİ YAPILINCA AÇILAN CANLI İZLEYİCİ & İZLEME SÜRESİ PANELİ */
+  .admin-stream-telemetry {
+    display: none;
+    background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%);
+    border: 1.5px solid #FACC15;
+    border-radius: 10px;
+    padding: 10px 14px;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+  }
+  .admin-stream-telemetry.visible {
+    display: flex;
+  }
+  .telemetry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.3);
+    padding-bottom: 5px;
+  }
+  .telemetry-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .watcher-chip {
+    background: #111111;
+    border: 1px solid #FACC15;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .watcher-chip b { color: #FACC15; }
+  .watcher-dur {
+    background: #FACC15;
+    color: #000000;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
   }
 
   .stream-and-chat-grid {
@@ -1602,9 +1673,9 @@
       gap: 7px;
       padding-top: 8px;
     }
-    .social-btn {
-      padding: 6px 10px;
-      font-size: 11.5px;
+    .social-btn, .visitor-stats-pill {
+      padding: 6px 9px;
+      font-size: 11px;
     }
 
     .top-right-widget-col {
@@ -1708,7 +1779,7 @@
 
 <!-- ÜST ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + ORTA KAYAN YAZI & BUTONLAR + SAĞ BÜYÜK SAAT (UTC+3 İSTANBUL) & VERİ TAKVİMİ -->
+  <!-- 1. ÜST BAŞLIK + KARE deniz.jpg + ORTA KAYAN YAZI & BUTONLAR + SAĞ SAAT & VERİ TAKVİMİ -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -1733,6 +1804,13 @@
       </div>
 
       <div class="social-buttons-row">
+        <!-- TELEGRAM BUTONU SOLUNDA ANLIK VE TOPLAM ZİYARET -->
+        <div class="visitor-stats-pill" title="Site Anlık ve Toplam Ziyaret Sayısı">
+          <span>ANLIK: <span id="stat-online-visitors" class="v-num">1</span></span>
+          <span class="v-divider">|</span>
+          <span>TOPLAM: <span id="stat-total-visitors" class="v-num">-</span></span>
+        </div>
+
         <a href="https://t.me/DNZTRADE" target="_blank" rel="noopener noreferrer" class="social-btn">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -1754,12 +1832,10 @@
           <span>YOUTUBE EĞİTİM</span>
         </a>
 
-        <!-- TRADER OYUNU (SARI ÇAKARSIZ SADE) -->
         <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
           <span>TRADER OYUNU</span>
         </button>
 
-        <!-- CANLI YAYIN & SOHBET (YAYIN VARSA SABİT YEŞİL, YOKSA SABİT KIRMIZI) -->
         <button class="social-btn" onclick="document.getElementById('live-stream-anchor').scrollIntoView({behavior:'smooth'})">
           <span id="nav-live-dot" class="steady-dot steady-green"></span>
           <span>CANLI YAYIN &amp; SOHBET</span>
@@ -1780,8 +1856,7 @@
         <div class="tz-single-label">UTC+3 • İSTANBUL</div>
       </div>
 
-      <!-- TAM SAATİN ALTINDA VERİ TAKVİMİ BUTONU -->
-      <div id="econ-dropdown-wrap" class="econ-dropdown-wrap" onmouseenter="openEconPopover(true)" onmouseleave="scheduleCloseEconPopover()">
+      <div id="econ-dropdown-wrap" class="econ-dropdown-wrap" onmouseenter="openEconPopover()" onmouseleave="scheduleCloseEconPopover()">
         <button id="btn-econ-calendar" class="social-btn econ-full-btn" onclick="toggleEconPopover(event)">
           <span id="econ-btn-beacon" class="beacon beacon-yellow" style="margin-right:2px;"></span>
           <span>VERİ TAKVİMİ</span>
@@ -1948,7 +2023,7 @@
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET -->
+<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET + SADECE ADMİNE GÖRÜNEN İZLEYİCİ SÜRE PANELİ -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -1957,15 +2032,25 @@
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN & EKONOMİK VERİ YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
+  <!-- GİZLİ YAYIN & ADMİN GİRİŞ ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
   <div id="admin-control-bar" class="admin-control-bar">
     <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:120px;">
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:200px;">
+    <button class="admin-btn-start" onclick="loginAdminOnly()">ADMİN GİRİŞ</button>
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:190px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
-    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı (örn: ABD TÜFE)" style="width:190px;">
-    <input type="time" id="custom-econ-time" class="admin-input" style="width:110px;">
+    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:160px;">
+    <input type="time" id="custom-econ-time" class="admin-input" style="width:105px;">
     <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
+  </div>
+
+  <!-- SADECE ADMİN GİRİŞ YAPINCA GÖRÜNEN CANLI İZLEYİCİ SAYISI VE İZLEME SÜRESİ PANELİ -->
+  <div id="admin-stream-telemetry" class="admin-stream-telemetry">
+    <div class="telemetry-header">
+      <span class="box-title" style="font-size:12.5px;">🔒 ADMİN ÖZEL — CANLI YAYINI İZLEYENLER &amp; İZLEME SÜRELERİ</span>
+      <span class="badge" id="admin-watcher-count-badge">0 İZLEYİCİ</span>
+    </div>
+    <div id="admin-watcher-list" class="telemetry-chips"></div>
   </div>
 
   <div class="stream-and-chat-grid">
@@ -2003,7 +2088,6 @@
 
       <div id="chat-messages-list" class="chat-messages-list"></div>
 
-      <!-- GİRİŞ YAPILMAMIŞSA: KAYIT OL / GİRİŞ YAP KUTUSU -->
       <div id="chat-auth-box" class="chat-auth-box">
         <div class="auth-tabs">
           <button type="button" id="tab-login-btn" class="auth-tab-btn active" onclick="switchAuthMode('login')">GİRİŞ YAP</button>
@@ -2016,7 +2100,6 @@
         <button type="button" id="auth-submit-btn" class="chat-send-btn" style="width:100%;" onclick="handleViewerAuth()">GİRİŞ YAP VE SOHBETE KATIL</button>
       </div>
 
-      <!-- GİRİŞ YAPILMIŞSA: EMOJİ TUŞLU MESAJ GÖNDERME FORMU -->
       <form id="chat-input-form" class="chat-input-form" style="display:none;" onsubmit="submitViewerComment(event)">
         <div class="logged-user-strip">
           <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b></span>
@@ -2104,6 +2187,112 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+
+  function formatDurationMMSS(totalSec) {
+    const s = Math.max(0, Math.floor(totalSec));
+    const hrs = Math.floor(s / 3600);
+    const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const secs = String(s % 60).padStart(2, '0');
+    return hrs > 0 ? `${hrs}:${mins}:${secs}` : `${mins}:${secs}`;
+  }
+
+  // =========================================================================
+  // ANLIK ZİYARET, TOPLAM ZİYARET & ADMİN İZLEYİCİ SÜRE TAKİBİ
+  // =========================================================================
+  const visitorSessionId = sessionStorage.getItem('dnz_sid') || ('v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+  sessionStorage.setItem('dnz_sid', visitorSessionId);
+  const visitorJoinedAt = Number(sessionStorage.getItem('dnz_joined_at')) || Date.now();
+  sessionStorage.setItem('dnz_joined_at', String(visitorJoinedAt));
+
+  async function registerTotalVisitOnce() {
+    try {
+      if (!sessionStorage.getItem('dnz_counted_total')) {
+        sessionStorage.setItem('dnz_counted_total', '1');
+        const res = await fetch(`${FIREBASE_URL}/ziyaret_toplam.json`);
+        const cur = await res.json();
+        const nextTotal = (typeof cur === 'number' ? cur : 0) + 1;
+        await fetch(`${FIREBASE_URL}/ziyaret_toplam.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextTotal)
+        });
+      }
+    } catch (e) {}
+  }
+
+  async function syncVisitorPresenceAndStats() {
+    const now = Date.now();
+    const displayName = activeLoggedUser || ('Misafir #' + visitorSessionId.slice(-4).toUpperCase());
+
+    try {
+      // Kendi anlık oturum kalp atışını ve başlangıç zamanını güncelle
+      await fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          isim: displayName,
+          baslangic: visitorJoinedAt,
+          sonGorulme: now
+        })
+      });
+
+      // Tüm aktif ziyaretçileri ve toplam sayıyı oku
+      const [activeRes, totalRes] = await Promise.all([
+        fetch(`${FIREBASE_URL}/ziyaret_aktif.json`),
+        fetch(`${FIREBASE_URL}/ziyaret_toplam.json`)
+      ]);
+      const activeData = await activeRes.json();
+      const totalVal = await totalRes.json();
+
+      const liveWatchers = [];
+      if (activeData) {
+        Object.keys(activeData).forEach(sid => {
+          const item = activeData[sid];
+          if (item && (now - (item.sonGorulme || 0)) <= 45000) {
+            liveWatchers.push(item);
+          } else if (sid !== visitorSessionId) {
+            // Süresi dolmuş eski oturumları temizle
+            fetch(`${FIREBASE_URL}/ziyaret_aktif/${sid}.json`, { method: 'DELETE' }).catch(() => {});
+          }
+        });
+      }
+
+      const onlineCount = Math.max(1, liveWatchers.length);
+      document.getElementById('stat-online-visitors').textContent = onlineCount;
+      document.getElementById('stat-total-visitors').textContent = typeof totalVal === 'number' ? totalVal : onlineCount;
+
+      // Sadece Admin giriş yapmışsa canlı izleyici sayısını ve izleme sürelerini göster
+      const telemetryBox = document.getElementById('admin-stream-telemetry');
+      if (isAdminAuthenticated) {
+        telemetryBox.classList.add('visible');
+        document.getElementById('admin-watcher-count-badge').textContent = `${liveWatchers.length} CANLI İZLEYİCİ`;
+
+        const listEl = document.getElementById('admin-watcher-list');
+        listEl.innerHTML = '';
+        liveWatchers.sort((a, b) => (a.baslangic || now) - (b.baslangic || now));
+
+        liveWatchers.forEach(w => {
+          const elapsedSec = (now - (w.baslangic || now)) / 1000;
+          const chip = document.createElement('div');
+          chip.className = 'watcher-chip';
+          chip.innerHTML = `
+            <span class="steady-dot steady-green" style="width:7px; height:7px; margin-right:0;"></span>
+            <b>${escapeHtml(w.isim || 'Misafir')}</b>
+            <span class="watcher-dur">⏱ ${formatDurationMMSS(elapsedSec)}</span>
+          `;
+          listEl.appendChild(chip);
+        });
+      } else {
+        telemetryBox.classList.remove('visible');
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener('beforeunload', () => {
+    try {
+      fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true });
+    } catch (e) {}
+  });
 
   // =========================================================================
   // 4. SAĞ ÜST TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL)
@@ -2565,6 +2754,7 @@
         activeLoggedUser = rawUser;
         localStorage.setItem('dnz_logged_user', rawUser);
         updateChatAuthUI();
+        syncVisitorPresenceAndStats();
       } else {
         if (!existing) {
           alert("Böyle bir kullanıcı bulunamadı. Önce Kayıt Ol sekmesinden hesap oluşturun.");
@@ -2577,6 +2767,7 @@
         activeLoggedUser = existing.kullaniciAdi || rawUser;
         localStorage.setItem('dnz_logged_user', activeLoggedUser);
         updateChatAuthUI();
+        syncVisitorPresenceAndStats();
       }
     } catch (e) {
       alert("Bağlantı hatası, tekrar deneyin.");
@@ -2588,6 +2779,7 @@
     localStorage.removeItem('dnz_logged_user');
     document.getElementById('emoji-picker-box').classList.remove('open');
     updateChatAuthUI();
+    syncVisitorPresenceAndStats();
   }
 
   let lastSendTime = 0;
@@ -2966,7 +3158,7 @@
   }
 
   // =========================================================================
-  // GİZLİ YAYIN YÖNETİMİ (YAYIN VARSA SABİT YEŞİL, YOKSA SABİT KIRMIZI)
+  // GİZLİ YAYIN & ADMİN GİRİŞ YÖNETİMİ
   // =========================================================================
   function toggleAdminBar() {
     document.getElementById('admin-control-bar').classList.toggle('open');
@@ -2979,6 +3171,17 @@
     }
     if (e.key === 'Escape') forceCloseChartModal();
   });
+
+  function loginAdminOnly() {
+    const pass = document.getElementById('admin-pass-input').value;
+    if (pass !== ADMIN_PASS) {
+      alert("Hatalı şifre!");
+      return;
+    }
+    isAdminAuthenticated = true;
+    fetchChatMessages();
+    syncVisitorPresenceAndStats();
+  }
 
   function resolveEmbedUrl(rawInput) {
     const clean = (rawInput || "").trim() || DEFAULT_VDO_VIEW_URL;
@@ -3016,6 +3219,7 @@
 
     fetchLiveStreamStatus();
     fetchChatMessages();
+    syncVisitorPresenceAndStats();
   }
 
   async function fetchLiveStreamStatus() {
@@ -3416,6 +3620,10 @@
     initEmojiPicker();
     activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
     updateChatAuthUI();
+
+    await registerTotalVisitOnce();
+    await syncVisitorPresenceAndStats();
+    setInterval(syncVisitorPresenceAndStats, 5000);
 
     await loadEconomicCalendar();
     setInterval(updateEconAlertsAndPin, 1000);
