@@ -162,7 +162,7 @@
   .result-reason { color: #FFF; font-size: 13px; line-height: 1.4; }
   .btn-next-round { margin-top: 10px; width: 100%; height: 44px; background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
-  /* 5. CANLI YAYIN + SES ODASI + SOHBET */
+  /* 5. CANLI YAYIN + SAF WEBRTC SES ODASI + SOHBET */
   .live-stream-section { width: 100%; padding: 14px 10px 26px; background: #000; display: flex; flex-direction: column; gap: 12px; position: relative; }
   .live-section-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; animation: neonBorderPulse 2.3s infinite ease-in-out; }
   .live-section-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-align: center; }
@@ -190,18 +190,14 @@
   .btn-mute-sp { background: #FACC15; color: #000; }
   .btn-kick-sp { background: #FF1E42; color: #FFF; }
 
-  /* DOĞRUDAN MİKROFON BAĞLANTI ÇUBUĞU (&mic&novideo&autostart) */
-  .user-voice-live-bar { display: none; background: linear-gradient(90deg, #002b14 0%, #0a1400 100%); border-top: 1.5px solid #00FF66; padding: 6px 12px; flex-direction: column; gap: 5px; font-size: 12px; }
+  /* SAF WEBRTC SES DURUM ŞERİDİ (HİÇBİR HARİCİ KUTU YOK, TEK SATIR CANLI SES GÖSTERGESİ) */
+  .user-voice-live-bar { display: none; background: linear-gradient(90deg, #002b14 0%, #0a1400 100%); border-top: 1.5px solid #00FF66; padding: 7px 14px; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
   .user-voice-live-bar.active { display: flex; }
-  .user-voice-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .user-voice-mic-frame { width: 100%; height: 64px; border-radius: 7px; border: 1.5px solid #00FF66; overflow: hidden; background: #050505; }
-  .user-voice-mic-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+  .mic-level-bar { width: 90px; height: 8px; background: #080808; border: 1px solid #00FF66; border-radius: 4px; overflow: hidden; }
+  .mic-level-fill { height: 100%; width: 0%; background: #00FF66; transition: width 0.08s linear; }
 
-  /* ONAYLI KONUŞMACILARIN SESİNİ DİNLEYEN ALICI KATMAN */
-  .voice-receiver-strip { display: none; background: #0b190f; border-top: 1px solid #00FF66; padding: 4px 12px; align-items: center; justify-content: space-between; font-size: 11.5px; color: #00FF66; }
+  .voice-receiver-strip { display: none; background: #0b190f; border-top: 1px solid #00FF66; padding: 5px 14px; align-items: center; justify-content: space-between; font-size: 12px; color: #00FF66; font-weight: 800; }
   .voice-receiver-strip.active { display: flex; }
-  .voice-receiver-mini-box { width: 160px; height: 32px; overflow: hidden; border-radius: 4px; border: 1px solid #00FF66; background: #000; }
-  .voice-receiver-mini-box iframe { width: 100%; height: 100%; border: none; display: block; }
 
   .stream-and-chat-grid { display: flex; flex-direction: row; gap: 12px; height: 590px; }
   .stream-player-wrapper { flex: 1.85; background: #050505; border: 2px solid #FACC15; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
@@ -279,10 +275,10 @@
     .bottom-half { min-height: 340px; }
     .fibo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 155px); overflow-y: auto; }
     .game-chart-panel { height: 260px; flex: none; }
-    .game-decision-panel { min-width: 0; width: 100%; }
-    .stream-player-wrapper { height: 340px; flex: none; }
-    .chat-box-container { min-width: 0; width: 100%; height: 380px !important; max-height: 380px !important; flex: none; overflow: hidden; }
-    .chat-messages-list { max-height: 240px; overflow-y: auto; }
+    .game-decision-panel, .chat-box-container { min-width: 0; width: 100%; }
+    .stream-player-wrapper { height: 320px; flex: none; }
+    .chat-box-container { height: 370px !important; max-height: 370px !important; flex: none; overflow: hidden; }
+    .chat-messages-list { max-height: 230px; overflow-y: auto; }
   }
 </style>
 </head>
@@ -465,7 +461,7 @@
   </div>
 </div>
 
-<!-- 5. CANLI YAYIN + SES ODASI + SOHBET -->
+<!-- 5. CANLI YAYIN + SAF WEBRTC SES ODASI + SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -511,20 +507,21 @@
         </div>
       </div>
 
-      <!-- KULLANICI SESE ALINDIĞINDA DOĞRUDAN MİKROFON BAĞLANTISI (&mic&novideo&autostart) -->
+      <!-- SAF TARAYICI MİKROFONU BAĞLANTI ÇUBUĞU (HARİCİ KUTU / EKRAN PAYLAŞIMI YOK) -->
       <div id="user-voice-live-bar" class="user-voice-live-bar">
-        <div class="user-voice-top-row">
-          <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ MİKROFONUNUZ YAYINA BAĞLANIYOR...</span>
-          <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ MİKROFONUNUZ CANLI YAYINDA AKTİF</span>
+          <div class="mic-level-bar"><div id="mic-level-fill" class="mic-level-fill"></div></div>
         </div>
-        <div id="hidden-voice-iframe-host" class="user-voice-mic-frame"></div>
+        <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
       </div>
 
-      <!-- ONAYLI KONUŞMACILARIN SESİNİ YAYINCIYA VE İZLEYİCİLERE AKTARAN ALICI ÇUBUK -->
+      <!-- ONAYLI KONUŞMACILARI DİNLEYEN SAF WEBRTC SES ŞERİDİ -->
       <div id="voice-receiver-strip" class="voice-receiver-strip">
         <span id="active-speakers-label">🔊 CANLI KONUŞMACI SESİ AKTİF</span>
-        <div id="voice-room-receiver-host" class="voice-receiver-mini-box"></div>
+        <span style="font-size:11px;opacity:.85;">WEBRTC CANLI SES</span>
       </div>
+      <div id="webrtc-audio-elements-host" style="display:none;"></div>
 
       <div class="stream-controls-bar">
         <div class="audio-controls-group">
@@ -698,38 +695,218 @@
     } catch (e) {}
   }
 
-  window.addEventListener('beforeunload', () => { try { fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true }); } catch (e) {} });
+  window.addEventListener('beforeunload', () => {
+    try { fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true }); } catch (e) {}
+    cleanupAllWebRtcConnections();
+  });
 
-  // SESE KATILMA İSTEĞİ & DOĞRUDAN MİKROFON BAĞLANTISI (&mic&novideo&autostart)
-  let activeVoicePushUrl = "", activeVoiceReceiverSignature = "";
+  // =========================================================================
+  // SAF TARAYICI WEBRTC CANLI SES ODASI (VDO.NINJA KUTUSU YOK — DOĞRUDAN MİKROFON)
+  // =========================================================================
+  const RTC_ICE_SERVERS = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
+  let localMicStream = null;
+  let micLevelTimer = null;
+  let outgoingPeers = new Map(); // listenerSessionId -> RTCPeerConnection
+  let incomingPeers = new Map(); // speakerKey -> RTCPeerConnection
+  let handledOfferIds = new Set();
+  let handledAnswerIds = new Set();
 
-  function updateVoiceRoomReceivers(approvedItems) {
+  async function startLocalMicrophoneCapture() {
+    if (localMicStream) return localMicStream;
+    try {
+      localMicStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+      // Canlı ses seviyesi göstergesi
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaStreamSource(localMicStream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      src.connect(analyser);
+      const dataArr = new Uint8Array(analyser.frequencyBinCount);
+      micLevelTimer = setInterval(() => {
+        if (!localMicStream) return;
+        analyser.getByteFrequencyData(dataArr);
+        const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+        const fill = document.getElementById('mic-level-fill');
+        if (fill) fill.style.width = Math.min(100, Math.round(avg * 2.2)) + "%";
+      }, 100);
+      return localMicStream;
+    } catch (err) {
+      alert("Mikrofon izni verilmedi! Tarayıcı adres çubuğundaki kilit simgesinden Mikrofon iznini açın.");
+      return null;
+    }
+  }
+
+  function cleanupAllWebRtcConnections() {
+    if (micLevelTimer) { clearInterval(micLevelTimer); micLevelTimer = null; }
+    if (localMicStream) {
+      localMicStream.getTracks().forEach(t => t.stop());
+      localMicStream = null;
+    }
+    outgoingPeers.forEach(pc => { try { pc.close(); } catch (e) {} });
+    outgoingPeers.clear();
+    incomingPeers.forEach(pc => { try { pc.close(); } catch (e) {} });
+    incomingPeers.clear();
+    handledOfferIds.clear();
+    handledAnswerIds.clear();
+    const audioHost = document.getElementById('webrtc-audio-elements-host');
+    if (audioHost) audioHost.innerHTML = "";
+    document.getElementById('user-voice-live-bar').classList.remove('active');
+    const btn = document.getElementById('btn-request-voice');
+    if (btn) {
+      btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
+      btn.classList.remove('voice-active-btn');
+      btn.disabled = false;
+    }
+  }
+
+  // Konuşmacı olarak onaylanan kullanıcı: her aktif izleyiciye doğrudan WebRTC ses teklifi (Offer) gönderir
+  async function broadcastMicToActiveListeners(speakerKey, liveSessionIds) {
+    const stream = await startLocalMicrophoneCapture();
+    if (!stream) return;
+
+    for (const listenerSid of liveSessionIds) {
+      if (listenerSid === visitorSessionId) continue;
+      if (outgoingPeers.has(listenerSid)) continue;
+
+      const pc = new RTCPeerConnection(RTC_ICE_SERVERS);
+      outgoingPeers.set(listenerSid, pc);
+      stream.getAudioTracks().forEach(track => pc.addTrack(track, stream));
+
+      const iceCandidates = [];
+      pc.onicecandidate = (e) => {
+        if (e.candidate) iceCandidates.push(e.candidate.toJSON());
+      };
+
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+
+      // Kısa ICE toplama beklemesi
+      await new Promise(r => setTimeout(r, 700));
+
+      const callId = `${speakerKey}__${listenerSid}`;
+      await fetch(`${FIREBASE_URL}/webrtc_sinyal/${encodeURIComponent(callId)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          speaker: speakerKey,
+          listener: listenerSid,
+          offer: { type: pc.localDescription.type, sdp: pc.localDescription.sdp },
+          offerIce: iceCandidates,
+          ts: Date.now()
+        })
+      });
+    }
+  }
+
+  // İzleyici / Yayıncı olarak: onaylı konuşmacıdan gelen Offer'ı kabul et ve sesini hoparlörden çal
+  async function listenToApprovedSpeakers(approvedKeys) {
     const strip = document.getElementById('voice-receiver-strip');
-    const host = document.getElementById('voice-room-receiver-host');
     const label = document.getElementById('active-speakers-label');
-    if (!host || !strip) return;
-
     const myKey = activeLoggedUser ? activeLoggedUser.toLowerCase() : "";
-    const otherSpeakers = approvedItems.filter(it => it.key !== myKey);
-    const sig = otherSpeakers.map(it => it.key).sort().join(",");
-
-    if (sig === activeVoiceReceiverSignature) return;
-    activeVoiceReceiverSignature = sig;
+    const otherSpeakers = approvedKeys.filter(k => k !== myKey);
 
     if (otherSpeakers.length === 0) {
       strip.classList.remove('active');
-      host.innerHTML = "";
+      incomingPeers.forEach((pc, k) => {
+        try { pc.close(); } catch (e) {}
+        const el = document.getElementById('rtc-audio-' + k);
+        if (el) el.remove();
+      });
+      incomingPeers.clear();
       return;
     }
 
     strip.classList.add('active');
-    label.textContent = "🔊 KONUŞANLAR: " + otherSpeakers.map(it => it.name).join(", ");
-    const viewList = otherSpeakers.map(it => `sp_${encodeURIComponent(it.key)}`).join(",");
-    host.innerHTML = `<iframe id="voice-room-receiver-iframe" src="https://vdo.ninja/?view=${viewList}&cleanoutput&autostart&autoplay&transparent" allow="autoplay *; encrypted-media *"></iframe>`;
+    label.textContent = "🔊 CANLI KONUŞANLAR: " + otherSpeakers.map(k => k.toUpperCase()).join(", ");
+
+    for (const spKey of otherSpeakers) {
+      const callId = `${spKey}__${visitorSessionId}`;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/webrtc_sinyal/${encodeURIComponent(callId)}.json`);
+        const sigData = await res.json();
+        if (!sigData || !sigData.offer) continue;
+
+        const offerStamp = String(sigData.ts || "");
+        if (handledOfferIds.has(callId + "_" + offerStamp) && incomingPeers.has(spKey)) continue;
+        handledOfferIds.add(callId + "_" + offerStamp);
+
+        if (incomingPeers.has(spKey)) {
+          try { incomingPeers.get(spKey).close(); } catch (e) {}
+        }
+
+        const pc = new RTCPeerConnection(RTC_ICE_SERVERS);
+        incomingPeers.set(spKey, pc);
+
+        pc.ontrack = (ev) => {
+          let audioEl = document.getElementById('rtc-audio-' + spKey);
+          if (!audioEl) {
+            audioEl = document.createElement('audio');
+            audioEl.id = 'rtc-audio-' + spKey;
+            audioEl.autoplay = true;
+            audioEl.playsInline = true;
+            document.getElementById('webrtc-audio-elements-host').appendChild(audioEl);
+          }
+          audioEl.srcObject = ev.streams[0];
+          audioEl.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
+          audioEl.play().catch(() => {});
+        };
+
+        const answerIce = [];
+        pc.onicecandidate = (e) => {
+          if (e.candidate) answerIce.push(e.candidate.toJSON());
+        };
+
+        await pc.setRemoteDescription(new RTCSessionDescription(sigData.offer));
+        if (Array.isArray(sigData.offerIce)) {
+          for (const c of sigData.offerIce) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch (e) {}
+          }
+        }
+
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await new Promise(r => setTimeout(r, 700));
+
+        await fetch(`${FIREBASE_URL}/webrtc_sinyal/${encodeURIComponent(callId)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            answer: { type: pc.localDescription.type, sdp: pc.localDescription.sdp },
+            answerIce: answerIce,
+            ansTs: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+  }
+
+  // Konuşmacı: izleyicilerden dönen Answer'ları kendi RTCPeerConnection'ına bağlar
+  async function collectAnswersForMyMic(myKey) {
+    for (const [listenerSid, pc] of outgoingPeers.entries()) {
+      if (pc.remoteDescription) continue;
+      const callId = `${myKey}__${listenerSid}`;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/webrtc_sinyal/${encodeURIComponent(callId)}.json`);
+        const sigData = await res.json();
+        if (sigData && sigData.answer && !handledAnswerIds.has(callId)) {
+          handledAnswerIds.add(callId);
+          await pc.setRemoteDescription(new RTCSessionDescription(sigData.answer));
+          if (Array.isArray(sigData.answerIce)) {
+            for (const c of sigData.answerIce) {
+              try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch (e) {}
+            }
+          }
+        }
+      } catch (e) {}
+    }
   }
 
   async function requestToJoinVoice() {
     if (!activeLoggedUser) return alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından giriş yapmalısınız!");
+    // Kullanıcı tıklaması anında mikrofon iznini önceden al
+    const mic = await startLocalMicrophoneCapture();
+    if (!mic) return;
+
     const userKey = activeLoggedUser.toLowerCase();
     await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -742,20 +919,12 @@
   }
 
   async function leaveVoiceRoom() {
-    if (!activeLoggedUser) return;
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(activeLoggedUser.toLowerCase())}.json`, { method: 'DELETE' });
-    disconnectLocalVoiceIframe();
+    if (activeLoggedUser) {
+      const k = activeLoggedUser.toLowerCase();
+      await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
+    }
+    cleanupAllWebRtcConnections();
     syncVoiceRoomState();
-  }
-
-  function disconnectLocalVoiceIframe() {
-    activeVoicePushUrl = "";
-    document.getElementById('hidden-voice-iframe-host').innerHTML = "";
-    document.getElementById('user-voice-live-bar').classList.remove('active');
-    const btn = document.getElementById('btn-request-voice');
-    btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
-    btn.classList.remove('voice-active-btn');
-    btn.disabled = false;
   }
 
   async function adminApproveVoice(k) {
@@ -778,18 +947,29 @@
 
   async function syncVoiceRoomState() {
     try {
-      const res = await fetch(`${FIREBASE_URL}/ses_istekleri.json`);
-      const data = await res.json();
+      const [voiceRes, activeRes] = await Promise.all([
+        fetch(`${FIREBASE_URL}/ses_istekleri.json`),
+        fetch(`${FIREBASE_URL}/ziyaret_aktif.json`)
+      ]);
+      const data = await voiceRes.json();
+      const activeVisitors = await activeRes.json();
 
-      const approvedItems = [];
+      const now = Date.now();
+      const liveSessionIds = activeVisitors
+        ? Object.keys(activeVisitors).filter(sid => activeVisitors[sid] && (now - (activeVisitors[sid].sonGorulme || 0)) <= 45000)
+        : [];
+
+      const approvedKeys = [];
       if (data) {
         Object.keys(data).forEach(k => {
           if (data[k] && data[k].durum === 'onayli' && !data[k].susturuldu) {
-            approvedItems.push({ key: k, name: data[k].kullanici || k });
+            approvedKeys.push(k);
           }
         });
       }
-      updateVoiceRoomReceivers(approvedItems);
+
+      // Odadaki diğer onaylı konuşmacıların sesini dinle
+      await listenToApprovedSpeakers(approvedKeys);
 
       if (activeLoggedUser) {
         const myKey = activeLoggedUser.toLowerCase();
@@ -799,7 +979,7 @@
         const statusText = document.getElementById('user-voice-status-text');
 
         if (!myRecord) {
-          if (activeVoicePushUrl) disconnectLocalVoiceIframe();
+          if (localMicStream) cleanupAllWebRtcConnections();
           btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
           btn.classList.remove('voice-active-btn');
           btn.disabled = false;
@@ -812,20 +992,20 @@
           btn.disabled = true;
           liveBar.classList.add('active');
 
-          // VDO.Ninja doğrudan mikrofon yayını (&mic&novideo&autostart — "Share your Camera" menüsü çıkmadan bağlanır)
-          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&mic&novideo&autostart&cleanoutput&label=${encodeURIComponent(activeLoggedUser)}`;
-          if (activeVoicePushUrl !== pushUrl) {
-            activeVoicePushUrl = pushUrl;
-            document.getElementById('hidden-voice-iframe-host').innerHTML = `<iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone *; autoplay *"></iframe>`;
+          const mutedByAdmin = Boolean(myRecord.susturuldu);
+          if (localMicStream) {
+            localMicStream.getAudioTracks().forEach(t => { t.enabled = !mutedByAdmin; });
           }
 
-          const mutedByAdmin = Boolean(myRecord.susturuldu);
-          const vIframe = document.getElementById('user-voice-push-iframe');
-          if (vIframe && vIframe.contentWindow) {
-            try { vIframe.contentWindow.postMessage({ mute: mutedByAdmin }, '*'); } catch (e) {}
+          if (mutedByAdmin) {
+            statusText.style.color = "#FF1E42";
+            statusText.textContent = "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ";
+          } else {
+            statusText.style.color = "#00FF66";
+            statusText.textContent = "🎙️ MİKROFONUNUZ CANLI YAYINDA AKTİF";
+            await broadcastMicToActiveListeners(myKey, liveSessionIds);
+            await collectAnswersForMyMic(myKey);
           }
-          statusText.style.color = mutedByAdmin ? "#FF1E42" : "#00FF66";
-          statusText.textContent = mutedByAdmin ? "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ" : "🎙️ MİKROFONUNUZ CANLI YAYINA BAĞLANDI";
         }
       }
 
@@ -997,16 +1177,22 @@
     const muteBtn = document.getElementById('btn-mute-toggle');
     muteBtn.textContent = eff === 0 ? "🔇 SESSİZ" : "🔊 SES AÇIK";
     muteBtn.classList.toggle('muted-active', eff === 0);
-    [document.querySelector('#stream-player-box iframe'), document.getElementById('voice-room-receiver-iframe')].forEach(fr => {
-      if (fr && fr.contentWindow) {
-        try {
-          fr.contentWindow.postMessage({ mute: eff === 0 }, '*');
-          fr.contentWindow.postMessage({ volume: eff / 100 }, '*');
-          fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: eff === 0 ? 'mute' : 'unMute', args: [] }), '*');
-          fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [eff] }), '*');
-        } catch (e) {}
-      }
+
+    // WebRTC ses elemanlarının sesini ayarla
+    document.querySelectorAll('#webrtc-audio-elements-host audio').forEach(a => {
+      a.volume = eff / 100;
+      a.muted = (eff === 0);
     });
+
+    const fr = document.querySelector('#stream-player-box iframe');
+    if (fr && fr.contentWindow) {
+      try {
+        fr.contentWindow.postMessage({ mute: eff === 0 }, '*');
+        fr.contentWindow.postMessage({ volume: eff / 100 }, '*');
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: eff === 0 ? 'mute' : 'unMute', args: [] }), '*');
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [eff] }), '*');
+      } catch (e) {}
+    }
   }
   function toggleStreamMute() { isStreamMuted = !isStreamMuted; if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80; applyStreamAudioState(); }
   function setStreamVolume(v) { currentStreamVolume = Number(v); isStreamMuted = currentStreamVolume === 0; applyStreamAudioState(); }
@@ -1297,7 +1483,7 @@
     activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
     await syncAdminUsersList(); updateChatAuthUI();
     await registerTotalVisitOnce(); await syncVisitorPresenceAndStats(); setInterval(syncVisitorPresenceAndStats, 5000);
-    await syncVoiceRoomState(); setInterval(syncVoiceRoomState, 2500);
+    await syncVoiceRoomState(); setInterval(syncVoiceRoomState, 2000);
     await loadEconomicCalendar(); setInterval(updateEconAlertsAndPin, 1000); setInterval(loadEconomicCalendar, 600000);
     await updateTop50Pairs(); await loadAndDrawLiquidityChart(); startNewGameRound();
     await loadAllTurkishNews(); pushNextNewsCard(); setTimeout(pushNextNewsCard, 600); setTimeout(pushNextNewsCard, 1200); setTimeout(pushNextNewsCard, 1800);
