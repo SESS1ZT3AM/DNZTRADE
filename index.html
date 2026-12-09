@@ -171,7 +171,6 @@
     flex-wrap: wrap;
   }
 
-  /* TELEGRAM BUTONUNUN SOLUNDA ANLIK VE TOPLAM ZİYARET KUTUSU */
   .visitor-stats-pill {
     display: inline-flex;
     align-items: center;
@@ -376,7 +375,7 @@
     border-radius: 4px;
   }
 
-  /* 2. ORTA SIRA: SOL HABERLER | ORTA LİKİDİTE HARİTASI | SAĞ EĞİTİM VİDEOLARI */
+  /* 2. ORTA SIRA */
   .middle-three-row {
     flex: 0.96;
     display: flex;
@@ -470,7 +469,6 @@
     justify-content: center;
   }
 
-  /* 4. HABER KUTUSUNDA SABİTLENEN EKONOMİK VERİ GERİ SAYIM KARTI */
   .pinned-econ-card {
     flex: 1;
     min-height: 0;
@@ -519,7 +517,6 @@
     flex-shrink: 0;
   }
 
-  /* GÖSTERGE IŞIKLARI (ÇAKARLI & SABİT) */
   .beacon {
     display: inline-block;
     width: 9px;
@@ -674,7 +671,7 @@
   }
   .edu-upcoming-text span { color: #FACC15; }
 
-  /* 3. ALT YARI: %50 FİBONACCİ TEMAS TERMİNALİ + %50 KESİŞİM SİNYAL BOTU */
+  /* 3. ALT YARI */
   .bottom-split-row {
     flex: 1.12;
     display: flex;
@@ -1099,7 +1096,7 @@
   }
   .btn-next-round:hover { background: #FFFFFF; }
 
-  /* 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET & ADMİN İZLEYİCİ SÜRE PANELİ */
+  /* 5. SAYFA ALTI: OBS CANLI YAYIN + SES ODASI + KAYITLI/ŞİFRELİ SOHBET & ADMİN PANELİ */
   .live-stream-section {
     width: 100%;
     padding: 14px 10px 26px 10px;
@@ -1155,7 +1152,7 @@
     border: 2px solid #FFFFFF;
     border-radius: 10px;
     padding: 12px 16px;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
     flex-wrap: wrap;
     box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
@@ -1165,33 +1162,33 @@
     background: #050505;
     border: 1.5px solid #FACC15;
     color: #FFFFFF;
-    padding: 8px 12px;
+    padding: 7px 10px;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 12.5px;
     outline: none;
   }
   .admin-btn-start {
     background: #FACC15;
     color: #000000;
     border: none;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border-radius: 7px;
     font-weight: 900;
-    font-size: 12.5px;
+    font-size: 12px;
     cursor: pointer;
   }
   .admin-btn-stop {
     background: #FF1E42;
     color: #FFFFFF;
     border: none;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border-radius: 7px;
     font-weight: 800;
-    font-size: 12.5px;
+    font-size: 12px;
     cursor: pointer;
   }
 
-  /* SADECE ADMİN GİRİŞİ YAPILINCA AÇILAN CANLI İZLEYİCİ & İZLEME SÜRESİ PANELİ */
+  /* SADECE ADMİN GİRİŞ YAPINCA AÇILAN CANLI İZLEYİCİ & SES ODASI YÖNETİM PANELİ */
   .admin-stream-telemetry {
     display: none;
     background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%);
@@ -1199,7 +1196,7 @@
     border-radius: 10px;
     padding: 10px 14px;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
   }
   .admin-stream-telemetry.visible {
@@ -1211,6 +1208,8 @@
     align-items: center;
     border-bottom: 1px solid rgba(250, 204, 21, 0.3);
     padding-bottom: 5px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .telemetry-chips {
     display: flex;
@@ -1236,6 +1235,54 @@
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 4px;
+  }
+
+  /* ADMİN SES İSTEKLERİ & AKTİF KONUŞMACILAR KUTUSU */
+  .voice-requests-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .voice-req-card {
+    background: #121212;
+    border: 1.5px solid #FACC15;
+    border-radius: 7px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .voice-req-card.approved-speaker {
+    border-color: #00FF66;
+    background: #041d0f;
+  }
+  .mini-act-btn {
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-approve { background: #00E676; color: #000000; }
+  .btn-mute-sp { background: #FACC15; color: #000000; }
+  .btn-kick-sp { background: #FF1E42; color: #FFFFFF; }
+
+  /* KULLANICI SESE KATILDIĞINDA GÖRÜNEN SES BAĞLANTI ÇUBUĞU */
+  .user-voice-live-bar {
+    display: none;
+    background: linear-gradient(90deg, #002b14 0%, #0a1400 100%);
+    border-top: 1.5px solid #00FF66;
+    padding: 6px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .user-voice-live-bar.active {
+    display: flex;
   }
 
   .stream-and-chat-grid {
@@ -1270,20 +1317,22 @@
     display: block;
   }
   .stream-controls-bar {
-    height: 46px;
+    min-height: 46px;
     flex-shrink: 0;
     background: linear-gradient(90deg, #0d0a00 0%, #1a1400 50%, #0d0a00 100%);
     border-top: 1.5px solid #FACC15;
-    padding: 0 14px;
+    padding: 5px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .audio-controls-group {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    flex-wrap: wrap;
   }
   .player-ctrl-btn {
     background: #0d0d0d;
@@ -1291,25 +1340,35 @@
     color: #FACC15;
     padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.18s ease;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    white-space: nowrap;
   }
-  .player-ctrl-btn:hover {
+  .player-ctrl-btn:hover:not(:disabled) {
     background: #FACC15;
     color: #000000;
+  }
+  .player-ctrl-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
   .player-ctrl-btn.muted-active {
     background: #FF1E42;
     border-color: #FFFFFF;
     color: #FFFFFF;
   }
+  .player-ctrl-btn.voice-active-btn {
+    background: #00E676;
+    border-color: #FFFFFF;
+    color: #000000;
+  }
   .volume-slider {
-    width: 90px;
+    width: 85px;
     accent-color: #FACC15;
     cursor: pointer;
   }
@@ -1393,6 +1452,15 @@
     color: #FACC15;
     font-weight: 800;
     font-size: 13px;
+  }
+  .admin-role-tag {
+    background: #FF1E42;
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 5px;
   }
   .chat-time {
     color: #AAAAAA;
@@ -1757,15 +1825,11 @@
       height: auto;
     }
     .stream-player-wrapper {
-      height: 300px;
+      height: 330px;
       flex: none;
     }
-    .stream-controls-bar {
-      padding: 0 8px;
-      gap: 6px;
-    }
     .volume-slider {
-      width: 60px;
+      width: 55px;
     }
     .chat-box-container {
       min-width: 0;
@@ -1864,8 +1928,8 @@
 
         <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
           <div class="econ-pop-header">
-            <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER</span>
-            <span class="badge" id="econ-today-badge">BUGÜN</span>
+            <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER (TR SAATİ)</span>
+            <span class="badge" id="econ-today-badge">UTC+3</span>
           </div>
           <div id="econ-events-list" class="econ-list"></div>
         </div>
@@ -2023,7 +2087,7 @@
   </div>
 </div>
 
-<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + KAYITLI/ŞİFRELİ SOHBET + SADECE ADMİNE GÖRÜNEN İZLEYİCİ SÜRE PANELİ -->
+<!-- 5. SAYFA ALTI: OBS CANLI YAYIN + SES ODASI + KAYITLI/ŞİFRELİ SOHBET & ADMİN PANELİ -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -2032,29 +2096,40 @@
     </div>
   </div>
 
-  <!-- GİZLİ YAYIN & ADMİN GİRİŞ ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
+  <!-- GİZLİ YAYIN & ADMİN YETKİLENDİRME ÇUBUĞU (SAĞ ALT KÖŞEYE ÇİFT TIKLA VEYA CTRL+ALT+A) -->
   <div id="admin-control-bar" class="admin-control-bar">
-    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:120px;">
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:105px;">
     <button class="admin-btn-start" onclick="loginAdminOnly()">ADMİN GİRİŞ</button>
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:190px;">
+
+    <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye Adı" style="width:170px;">
+    <button class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
+
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart" placeholder="Yayın Linki..." style="flex:1; min-width:170px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
-    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:160px;">
-    <input type="time" id="custom-econ-time" class="admin-input" style="width:105px;">
+
+    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:140px;">
+    <input type="time" id="custom-econ-time" class="admin-input" style="width:100px;">
     <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
   </div>
 
-  <!-- SADECE ADMİN GİRİŞ YAPINCA GÖRÜNEN CANLI İZLEYİCİ SAYISI VE İZLEME SÜRESİ PANELİ -->
+  <!-- SADECE ADMİN GİRİŞ YAPINCA GÖRÜNEN CANLI İZLEYİCİ SÜRE & SES ODASI ONAY PANELİ -->
   <div id="admin-stream-telemetry" class="admin-stream-telemetry">
     <div class="telemetry-header">
-      <span class="box-title" style="font-size:12.5px;">🔒 ADMİN ÖZEL — CANLI YAYINI İZLEYENLER &amp; İZLEME SÜRELERİ</span>
+      <span class="box-title" style="font-size:12.5px;">🔒 ADMİN ÖZEL — CANLI YAYIN İZLEYİCİLERİ &amp; İZLEME SÜRELERİ</span>
       <span class="badge" id="admin-watcher-count-badge">0 İZLEYİCİ</span>
     </div>
     <div id="admin-watcher-list" class="telemetry-chips"></div>
+
+    <div class="telemetry-header" style="margin-top:4px;">
+      <span class="box-title" style="font-size:12px;">🎙️ CANLI YAYIN SESE KATILMA İSTEKLERİ &amp; KONUŞMACI KONTROLÜ</span>
+      <span class="badge" id="admin-voice-req-badge">0 İSTEK</span>
+    </div>
+    <div id="admin-voice-requests-list" class="voice-requests-box"></div>
   </div>
 
   <div class="stream-and-chat-grid">
-    <!-- SOL: CANLI YAYIN + SES VE TAM EKRAN KONTROL ÇUBUĞU -->
+    <!-- SOL: CANLI YAYIN + SES KONTROLLERİ + SESE KATILMA İSTEĞİ BUTONU + TAM EKRAN -->
     <div id="stream-player-wrapper" class="stream-player-wrapper">
       <div id="stream-player-box" class="stream-player-box">
         <div class="stream-offline-screen">
@@ -2066,6 +2141,13 @@
         </div>
       </div>
 
+      <!-- KULLANICI SESE ALINDIĞINDA AÇILAN CANLI SES BAĞLANTI ÇUBUĞU -->
+      <div id="user-voice-live-bar" class="user-voice-live-bar">
+        <span id="user-voice-status-text" style="color:#00FF66; font-weight:800;">🎙️ CANLI SES ODASINA BAĞLISINIZ</span>
+        <button class="mini-act-btn btn-kick-sp" onclick="leaveVoiceRoom()">SESTEN AYRIL</button>
+      </div>
+      <div id="hidden-voice-iframe-host" style="width:0; height:0; overflow:hidden; position:absolute;"></div>
+
       <div class="stream-controls-bar">
         <div class="audio-controls-group">
           <button id="btn-mute-toggle" class="player-ctrl-btn" onclick="toggleStreamMute()">🔊 SES AÇIK</button>
@@ -2075,7 +2157,10 @@
           <span id="stream-volume-label" class="volume-pct">%100</span>
         </div>
 
-        <button class="player-ctrl-btn" onclick="toggleStreamFullscreen()">⛶ TAM EKRAN</button>
+        <div class="audio-controls-group">
+          <button id="btn-request-voice" class="player-ctrl-btn" onclick="requestToJoinVoice()">🎙️ SESE KATILMA İSTEĞİ</button>
+          <button class="player-ctrl-btn" onclick="toggleStreamFullscreen()">⛶ TAM EKRAN</button>
+        </div>
       </div>
     </div>
 
@@ -2102,7 +2187,7 @@
 
       <form id="chat-input-form" class="chat-input-form" style="display:none;" onsubmit="submitViewerComment(event)">
         <div class="logged-user-strip">
-          <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b></span>
+          <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b><span id="logged-admin-pill" class="admin-role-tag" style="display:none;">ADMİN</span></span>
           <button type="button" class="logout-mini-btn" onclick="logoutViewer()">Çıkış</button>
         </div>
 
@@ -2136,6 +2221,7 @@
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autostart";
+  const VOICE_ROOM_ID = "dnztrade_voice_r7geUW3H";
   const ADMIN_PASS = "dnz2026";
 
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
@@ -2155,6 +2241,7 @@
   let currentLiqCandles = [];
 
   let isAdminAuthenticated = false;
+  let adminUsersSet = new Set();
   let currentActiveStreamKey = "";
   let activeLoggedUser = null;
   let authMode = "login";
@@ -2164,7 +2251,21 @@
   }
 
   function getTimeNow() {
-    return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    return new Date().toLocaleTimeString('tr-TR', {
+      timeZone: 'Europe/Istanbul',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+  }
+
+  function getTodayKeyIstanbul() {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Istanbul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
   }
 
   function formatPrice(p) {
@@ -2197,6 +2298,66 @@
   }
 
   // =========================================================================
+  // ADMİN LİSTESİ YÖNETİMİ (KULLANICI GİRİŞ YAPINCA DİREKT ADMİN OLUR)
+  // =========================================================================
+  async function syncAdminUsersList() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/admin_kullanicilar.json`);
+      const data = await res.json();
+      adminUsersSet.clear();
+      if (data) {
+        Object.keys(data).forEach(k => {
+          if (data[k] === true || (data[k] && data[k].aktif)) {
+            adminUsersSet.add(k.toLowerCase());
+          }
+        });
+      }
+      if (activeLoggedUser && adminUsersSet.has(activeLoggedUser.toLowerCase())) {
+        if (!isAdminAuthenticated) {
+          isAdminAuthenticated = true;
+          document.getElementById('admin-pass-input').value = ADMIN_PASS;
+        }
+      }
+      updateChatAuthUI();
+    } catch (e) {}
+  }
+
+  async function grantAdminToUser() {
+    const pass = document.getElementById('admin-pass-input').value;
+    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
+      alert("Hatalı şifre!");
+      return;
+    }
+    const targetInput = document.getElementById('grant-admin-username');
+    const targetUser = targetInput.value.trim();
+    if (!targetUser) {
+      alert("Adminlik verilecek kullanıcı adını yazın.");
+      return;
+    }
+    const key = targetUser.toLowerCase();
+    const userRes = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(key)}.json`);
+    const userObj = await userRes.json();
+    if (!userObj) {
+      alert("Bu kullanıcı adı henüz kayıtlı değil! Önce kullanıcının Kayıt Olması gerekir.");
+      return;
+    }
+
+    await fetch(`${FIREBASE_URL}/admin_kullanicilar/${encodeURIComponent(key)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kullaniciAdi: userObj.kullaniciAdi || targetUser,
+        aktif: true,
+        tarih: getTimeNow()
+      })
+    });
+
+    targetInput.value = '';
+    await syncAdminUsersList();
+    alert(`"${userObj.kullaniciAdi || targetUser}" kullanıcısına Admin yetkisi verildi! Giriş yaptığında otomatik Admin olacak.`);
+  }
+
+  // =========================================================================
   // ANLIK ZİYARET, TOPLAM ZİYARET & ADMİN İZLEYİCİ SÜRE TAKİBİ
   // =========================================================================
   const visitorSessionId = sessionStorage.getItem('dnz_sid') || ('v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
@@ -2225,7 +2386,6 @@
     const displayName = activeLoggedUser || ('Misafir #' + visitorSessionId.slice(-4).toUpperCase());
 
     try {
-      // Kendi anlık oturum kalp atışını ve başlangıç zamanını güncelle
       await fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -2236,7 +2396,6 @@
         })
       });
 
-      // Tüm aktif ziyaretçileri ve toplam sayıyı oku
       const [activeRes, totalRes] = await Promise.all([
         fetch(`${FIREBASE_URL}/ziyaret_aktif.json`),
         fetch(`${FIREBASE_URL}/ziyaret_toplam.json`)
@@ -2251,7 +2410,6 @@
           if (item && (now - (item.sonGorulme || 0)) <= 45000) {
             liveWatchers.push(item);
           } else if (sid !== visitorSessionId) {
-            // Süresi dolmuş eski oturumları temizle
             fetch(`${FIREBASE_URL}/ziyaret_aktif/${sid}.json`, { method: 'DELETE' }).catch(() => {});
           }
         });
@@ -2261,7 +2419,6 @@
       document.getElementById('stat-online-visitors').textContent = onlineCount;
       document.getElementById('stat-total-visitors').textContent = typeof totalVal === 'number' ? totalVal : onlineCount;
 
-      // Sadece Admin giriş yapmışsa canlı izleyici sayısını ve izleme sürelerini göster
       const telemetryBox = document.getElementById('admin-stream-telemetry');
       if (isAdminAuthenticated) {
         telemetryBox.classList.add('visible');
@@ -2293,6 +2450,172 @@
       fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true });
     } catch (e) {}
   });
+
+  // =========================================================================
+  // CANLI YAYIN SESE KATILMA İSTEĞİ & ADMİN ONAY / SUSTUR / AT SİSTEMİ
+  // =========================================================================
+  let activeVoicePushUrl = "";
+  let isUserServerMuted = false;
+
+  async function requestToJoinVoice() {
+    if (!activeLoggedUser) {
+      alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından kullanıcı adınızla giriş yapmalısınız!");
+      return;
+    }
+    const userKey = activeLoggedUser.toLowerCase();
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kullanici: activeLoggedUser,
+        durum: 'bekliyor',
+        susturuldu: false,
+        saat: getTimeNow()
+      })
+    });
+    const btn = document.getElementById('btn-request-voice');
+    btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
+    btn.disabled = true;
+    syncVoiceRoomState();
+  }
+
+  async function leaveVoiceRoom() {
+    if (!activeLoggedUser) return;
+    const userKey = activeLoggedUser.toLowerCase();
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, { method: 'DELETE' });
+    disconnectLocalVoiceIframe();
+    syncVoiceRoomState();
+  }
+
+  function disconnectLocalVoiceIframe() {
+    activeVoicePushUrl = "";
+    document.getElementById('hidden-voice-iframe-host').innerHTML = "";
+    document.getElementById('user-voice-live-bar').classList.remove('active');
+    const btn = document.getElementById('btn-request-voice');
+    btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
+    btn.classList.remove('voice-active-btn');
+    btn.disabled = false;
+  }
+
+  async function adminApproveVoice(userKey) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ durum: 'onayli', susturuldu: false })
+    });
+    syncVoiceRoomState();
+  }
+
+  async function adminToggleMuteVoice(userKey, nextMuteState) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ susturuldu: nextMuteState })
+    });
+    syncVoiceRoomState();
+  }
+
+  async function adminKickVoice(userKey) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, { method: 'DELETE' });
+    syncVoiceRoomState();
+  }
+
+  async function syncVoiceRoomState() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/ses_istekleri.json`);
+      const data = await res.json();
+
+      // 1) Mevcut giriş yapmış kullanıcının ses odası durumunu kontrol et
+      if (activeLoggedUser) {
+        const myKey = activeLoggedUser.toLowerCase();
+        const myRecord = data ? data[myKey] : null;
+        const btn = document.getElementById('btn-request-voice');
+        const liveBar = document.getElementById('user-voice-live-bar');
+        const statusText = document.getElementById('user-voice-status-text');
+
+        if (!myRecord) {
+          if (activeVoicePushUrl) disconnectLocalVoiceIframe();
+          btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
+          btn.classList.remove('voice-active-btn');
+          btn.disabled = false;
+        } else if (myRecord.durum === 'bekliyor') {
+          btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
+          btn.disabled = true;
+        } else if (myRecord.durum === 'onayli') {
+          btn.textContent = "🎙️ SESTE AKTİF";
+          btn.classList.add('voice-active-btn');
+          btn.disabled = true;
+          liveBar.classList.add('active');
+
+          const pushUrl = `https://vdo.ninja/?push=sp_${encodeURIComponent(myKey)}&room=${VOICE_ROOM_ID}&audiopush&novideo&autostart&cleanoutput`;
+          if (activeVoicePushUrl !== pushUrl) {
+            activeVoicePushUrl = pushUrl;
+            document.getElementById('hidden-voice-iframe-host').innerHTML = `
+              <iframe id="user-voice-push-iframe" src="${pushUrl}" allow="microphone; autoplay"></iframe>
+            `;
+          }
+
+          const mutedByAdmin = Boolean(myRecord.susturuldu);
+          isUserServerMuted = mutedByAdmin;
+          const vIframe = document.getElementById('user-voice-push-iframe');
+          if (vIframe && vIframe.contentWindow) {
+            try {
+              vIframe.contentWindow.postMessage({ mute: mutedByAdmin }, '*');
+            } catch (e) {}
+          }
+
+          if (mutedByAdmin) {
+            statusText.style.color = "#FF1E42";
+            statusText.textContent = "🔇 ADMİN TARAFINDAN SUSTURULDUNUZ";
+          } else {
+            statusText.style.color = "#00FF66";
+            statusText.textContent = "🎙️ CANLI SES ODASINA BAĞLISINIZ (MİKROFON AÇIK)";
+          }
+        }
+      }
+
+      // 2) Admin panelindeki istek ve konuşmacı listesini güncelle
+      if (isAdminAuthenticated) {
+        const reqListEl = document.getElementById('admin-voice-requests-list');
+        const badgeEl = document.getElementById('admin-voice-req-badge');
+        reqListEl.innerHTML = '';
+
+        const keys = data ? Object.keys(data) : [];
+        badgeEl.textContent = `${keys.length} KİŞİ`;
+
+        if (keys.length === 0) {
+          reqListEl.innerHTML = `<span style="color:#888888; font-size:12px;">Şu an bekleyen veya seste olan kullanıcı yok.</span>`;
+          return;
+        }
+
+        keys.forEach(k => {
+          const item = data[k];
+          const isApproved = item.durum === 'onayli';
+          const isMuted = Boolean(item.susturuldu);
+          const card = document.createElement('div');
+          card.className = 'voice-req-card' + (isApproved ? ' approved-speaker' : '');
+
+          if (!isApproved) {
+            card.innerHTML = `
+              <span>🙋 <b style="color:#FACC15;">${escapeHtml(item.kullanici)}</b> (${escapeHtml(item.saat || '')})</span>
+              <button class="mini-act-btn btn-approve" onclick="adminApproveVoice('${k}')">ONAYLA (SESE AL)</button>
+              <button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">REDDET</button>
+            `;
+          } else {
+            card.innerHTML = `
+              <span>${isMuted ? '🔇' : '🎙️'} <b style="color:#00FF66;">${escapeHtml(item.kullanici)}</b></span>
+              <button class="mini-act-btn btn-mute-sp" onclick="adminToggleMuteVoice('${k}', ${!isMuted})">${isMuted ? 'SESİNİ AÇ' : 'SUSTUR'}</button>
+              <button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">AT</button>
+            `;
+          }
+          reqListEl.appendChild(card);
+        });
+      }
+    } catch (e) {}
+  }
 
   // =========================================================================
   // 4. SAĞ ÜST TAKVİM YAPRAĞI SAAT (UTC+3 İSTANBUL)
@@ -2339,53 +2662,75 @@
   }
 
   // =========================================================================
-  // 3. EKONOMİK VERİ TAKVİMİ + 2 SAAT KALA 4. HABER KUTUSUNDA SABİT GERİ SAYIM
+  // 3. EKONOMİK VERİ TAKVİMİ (YAZ/KIŞ SAATİ & UTC+3 İSTANBUL DÜZELTMELİ)
   // =========================================================================
   let todayEconEvents = [];
   let econCloseTimer = null;
 
-  function buildTodayDateAt(hour, minute) {
-    const d = new Date();
-    d.setHours(hour, minute, 0, 0);
-    return d.getTime();
+  // İstanbul saatine (UTC+3) göre bugünün belirli saat:dakikasının gerçek timestamp değerini üretir
+  function buildIstanbulTimestamp(hour, minute) {
+    const todayIso = getTodayKeyIstanbul(); // YYYY-MM-DD (Europe/Istanbul)
+    const hh = String(hour).padStart(2, '0');
+    const mm = String(minute).padStart(2, '0');
+    return new Date(`${todayIso}T${hh}:${mm}:00+03:00`).getTime();
+  }
+
+  function formatIstanbulHHMM(ts) {
+    return new Intl.DateTimeFormat('tr-TR', {
+      timeZone: 'Europe/Istanbul',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(new Date(ts));
   }
 
   async function loadEconomicCalendar() {
     let events = [];
+    const todayIstanbulStr = getTodayKeyIstanbul();
+
     try {
       const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
       const data = await res.json();
       if (Array.isArray(data)) {
-        const todayStr = new Date().toISOString().slice(0, 10);
         data.forEach(ev => {
-          if (ev.impact === 'High' && ev.date && ev.date.startsWith(todayStr)) {
-            const ts = new Date(ev.date).getTime();
-            const dObj = new Date(ts);
-            const hhmm = dObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
-            events.push({
-              title: `${ev.country} — ${ev.title}`,
-              timeStr: hhmm,
-              timestamp: ts,
-              forecast: ev.forecast || '-',
-              previous: ev.previous || '-'
-            });
+          if (ev.impact === 'High' && ev.date) {
+            // Dış feed kış saati/UTC offset farkı nedeniyle 1 saat geri gelebildiği için +1 saat (3600000 ms) kalibrasyonu uygulanır
+            const rawTs = new Date(ev.date).getTime();
+            const correctedTs = rawTs + 60 * 60 * 1000;
+            const evDayIstanbul = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Europe/Istanbul',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).format(new Date(correctedTs));
+
+            if (evDayIstanbul === todayIstanbulStr) {
+              events.push({
+                title: `${ev.country} — ${ev.title}`,
+                timeStr: formatIstanbulHHMM(correctedTs),
+                timestamp: correctedTs,
+                forecast: ev.forecast || '-',
+                previous: ev.previous || '-'
+              });
+            }
           }
         });
       }
     } catch (e) {}
 
+    // Admin tarafından eklenen özel veriler (doğrudan İstanbul saatiyle)
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
       if (fbData) {
-        const todayKey = new Date().toISOString().slice(0, 10);
         Object.values(fbData).forEach(item => {
-          if (item.tarih === todayKey && item.saat) {
+          if (item.tarih === todayIstanbulStr && item.saat) {
             const [hh, mm] = item.saat.split(':').map(Number);
+            const ts = buildIstanbulTimestamp(hh, mm);
             events.push({
               title: item.baslik,
-              timeStr: item.saat,
-              timestamp: buildTodayDateAt(hh, mm),
+              timeStr: formatIstanbulHHMM(ts),
+              timestamp: ts,
               forecast: 'Yüksek Etki',
               previous: '-'
             });
@@ -2396,9 +2741,9 @@
 
     if (events.length === 0) {
       events = [
-        { title: "ABD — İşsizlik Haklarından Yararlanma Başvuruları", timeStr: "16:30", timestamp: buildTodayDateAt(16, 30), forecast: "215K", previous: "213K" },
-        { title: "ABD — New York Seansı & Wall Street Açılışı", timeStr: "17:30", timestamp: buildTodayDateAt(17, 30), forecast: "Yüksek Hacim", previous: "-" },
-        { title: "FOMC / Fed Üyesi Konuşması & Likidite Penceresi", timeStr: "21:00", timestamp: buildTodayDateAt(21, 0), forecast: "Volatilite", previous: "-" }
+        { title: "ABD — İşsizlik Haklarından Yararlanma Başvuruları", timeStr: "16:30", timestamp: buildIstanbulTimestamp(16, 30), forecast: "215K", previous: "213K" },
+        { title: "ABD — New York Seansı & Wall Street Açılışı", timeStr: "17:30", timestamp: buildIstanbulTimestamp(17, 30), forecast: "Yüksek Hacim", previous: "-" },
+        { title: "FOMC / Fed Üyesi Konuşması & Likidite Penceresi", timeStr: "21:00", timestamp: buildIstanbulTimestamp(21, 0), forecast: "Volatilite", previous: "-" }
       ];
     }
 
@@ -2423,7 +2768,7 @@
       div.className = 'econ-item';
       div.innerHTML = `
         <div class="econ-item-top">
-          <span class="econ-time-badge">${ev.timeStr}</span>
+          <span class="econ-time-badge">${ev.timeStr} (TR)</span>
           <span style="color:#FF1E42; font-size:11px; font-weight:800;">● YÜKSEK ETKİ</span>
         </div>
         <div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div>
@@ -2458,7 +2803,7 @@
 
   async function addCustomEconEvent() {
     const pass = document.getElementById('admin-pass-input').value;
-    if (pass !== ADMIN_PASS) {
+    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
       alert("Hatalı şifre!");
       return;
     }
@@ -2474,7 +2819,7 @@
       body: JSON.stringify({
         baslik: title,
         saat: timeStr,
-        tarih: new Date().toISOString().slice(0, 10)
+        tarih: getTodayKeyIstanbul()
       })
     });
     document.getElementById('custom-econ-title').value = '';
@@ -2558,7 +2903,12 @@
             if (cleanTitle && !seenNewsTitles.has(cleanTitle)) {
               seenNewsTitles.add(cleanTitle);
               const pubDate = new Date(art.pubDate.replace(' ', 'T') + 'Z');
-              const timeStr = isNaN(pubDate) ? getTimeNow() : pubDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+              const timeStr = isNaN(pubDate) ? getTimeNow() : pubDate.toLocaleTimeString('tr-TR', {
+                timeZone: 'Europe/Istanbul',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+              });
               newsQueue.push({ source: src.name, title: cleanTitle, time: timeStr });
             }
           });
@@ -2674,7 +3024,7 @@
   }
 
   // =========================================================================
-  // KULLANICI KAYIT / GİRİŞ + EMOJİ + SOHBET
+  // KULLANICI KAYIT / GİRİŞ (VERİTABANINA KAYIT) + EMOJİ + SOHBET
   // =========================================================================
   function initEmojiPicker() {
     const picker = document.getElementById('emoji-picker-box');
@@ -2709,10 +3059,21 @@
   function updateChatAuthUI() {
     const authBox = document.getElementById('chat-auth-box');
     const chatForm = document.getElementById('chat-input-form');
+    const adminPill = document.getElementById('logged-admin-pill');
+
     if (activeLoggedUser) {
       authBox.style.display = 'none';
       chatForm.style.display = 'flex';
       document.getElementById('logged-username-display').textContent = activeLoggedUser;
+
+      const userIsAdmin = adminUsersSet.has(activeLoggedUser.toLowerCase());
+      if (userIsAdmin) {
+        isAdminAuthenticated = true;
+        adminPill.style.display = 'inline-block';
+        document.getElementById('admin-control-bar').classList.add('open');
+      } else {
+        adminPill.style.display = 'none';
+      }
     } else {
       authBox.style.display = 'flex';
       chatForm.style.display = 'none';
@@ -2753,8 +3114,9 @@
         });
         activeLoggedUser = rawUser;
         localStorage.setItem('dnz_logged_user', rawUser);
-        updateChatAuthUI();
+        await syncAdminUsersList();
         syncVisitorPresenceAndStats();
+        syncVoiceRoomState();
       } else {
         if (!existing) {
           alert("Böyle bir kullanıcı bulunamadı. Önce Kayıt Ol sekmesinden hesap oluşturun.");
@@ -2766,8 +3128,10 @@
         }
         activeLoggedUser = existing.kullaniciAdi || rawUser;
         localStorage.setItem('dnz_logged_user', activeLoggedUser);
-        updateChatAuthUI();
+        await syncAdminUsersList();
+        fetchChatMessages();
         syncVisitorPresenceAndStats();
+        syncVoiceRoomState();
       }
     } catch (e) {
       alert("Bağlantı hatası, tekrar deneyin.");
@@ -2775,9 +3139,14 @@
   }
 
   function logoutViewer() {
+    if (activeLoggedUser) {
+      leaveVoiceRoom();
+    }
     activeLoggedUser = null;
+    isAdminAuthenticated = false;
     localStorage.removeItem('dnz_logged_user');
     document.getElementById('emoji-picker-box').classList.remove('open');
+    document.getElementById('admin-control-bar').classList.remove('open');
     updateChatAuthUI();
     syncVisitorPresenceAndStats();
   }
@@ -2806,11 +3175,14 @@
     msgInput.value = '';
     document.getElementById('emoji-picker-box').classList.remove('open');
 
+    const isAdminSender = adminUsersSet.has(activeLoggedUser.toLowerCase()) || isAdminAuthenticated;
+
     await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         isim: activeLoggedUser,
+        adminMi: isAdminSender,
         mesaj: text,
         saat: getTimeNow()
       })
@@ -2851,11 +3223,14 @@
         const delBtn = isAdminAuthenticated
           ? `<button class="chat-del-btn" onclick="deleteChatMessage('${key}')">SİL</button>`
           : '';
+        const roleTag = (m.adminMi || (m.isim && adminUsersSet.has(m.isim.toLowerCase())))
+          ? `<span class="admin-role-tag">ADMİN</span>`
+          : '';
         const item = document.createElement('div');
         item.className = 'chat-msg-item';
         item.innerHTML = `
           <div class="chat-msg-top">
-            <span class="chat-author">${escapeHtml(m.isim || 'Üye')}</span>
+            <span class="chat-author">${escapeHtml(m.isim || 'Üye')}${roleTag}</span>
             <div>
               <span class="chat-time">${escapeHtml(m.saat || '')}</span>
               ${delBtn}
@@ -3181,6 +3556,7 @@
     isAdminAuthenticated = true;
     fetchChatMessages();
     syncVisitorPresenceAndStats();
+    syncVoiceRoomState();
   }
 
   function resolveEmbedUrl(rawInput) {
@@ -3198,7 +3574,7 @@
 
   async function saveLiveStreamSettings(active) {
     const pass = document.getElementById('admin-pass-input').value;
-    if (pass !== ADMIN_PASS) {
+    if (!isAdminAuthenticated && pass !== ADMIN_PASS) {
       alert("Hatalı şifre!");
       return;
     }
@@ -3220,6 +3596,7 @@
     fetchLiveStreamStatus();
     fetchChatMessages();
     syncVisitorPresenceAndStats();
+    syncVoiceRoomState();
   }
 
   async function fetchLiveStreamStatus() {
@@ -3619,11 +3996,15 @@
 
     initEmojiPicker();
     activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
+    await syncAdminUsersList();
     updateChatAuthUI();
 
     await registerTotalVisitOnce();
     await syncVisitorPresenceAndStats();
     setInterval(syncVisitorPresenceAndStats, 5000);
+
+    await syncVoiceRoomState();
+    setInterval(syncVoiceRoomState, 2500);
 
     await loadEconomicCalendar();
     setInterval(updateEconAlertsAndPin, 1000);
