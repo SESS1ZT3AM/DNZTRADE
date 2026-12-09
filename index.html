@@ -77,7 +77,7 @@
     background-color: #000000;
   }
 
-  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + TG / TT / YT BUTONLARI */
+  /* 1. ÜST BAŞLIK ÇERÇEVESİ + KARE GÖRSEL + SADE TG / TT / YT BUTONLARI */
   .top-brand-bar {
     height: 146px;
     flex-shrink: 0;
@@ -165,7 +165,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 18px;
     height: 50px;
     border-top: 1px solid rgba(250, 204, 21, 0.25);
     padding-top: 6px;
@@ -174,16 +174,16 @@
   .social-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     background: #0d0d0d;
     border: 2px solid #FACC15;
     color: #FFFFFF;
     text-decoration: none;
-    padding: 7px 16px;
+    padding: 7px 20px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.8px;
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
     transition: all 0.2s ease;
     cursor: pointer;
@@ -672,6 +672,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    position: relative;
   }
 
   .live-section-banner {
@@ -682,7 +683,7 @@
     padding: 0 18px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     animation: neonBorderPulse 2.3s infinite ease-in-out;
   }
   .live-section-title {
@@ -696,23 +697,23 @@
     align-items: center;
     gap: 10px;
   }
-  .admin-toggle-btn {
-    background: #141000;
-    border: 1.5px solid #FACC15;
-    color: #FACC15;
-    padding: 6px 14px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .admin-toggle-btn:hover {
-    background: #FACC15;
-    color: #000000;
+
+  /* DIŞARIDAN FARK EDİLMEYEN GİZLİ ADMİN ERİŞİM NOKTASI (EN SAĞ ALT KÖŞEDE) */
+  .stealth-admin-trigger {
+    position: fixed;
+    right: 4px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    background: transparent;
+    border: none;
+    color: #080808;
+    font-size: 9px;
+    cursor: default;
+    z-index: 999;
+    user-select: none;
   }
 
-  /* GİZLİ YAYIN YÖNETİM ÇUBUĞU */
   .admin-control-bar {
     display: none;
     background: #0d0a00;
@@ -764,7 +765,6 @@
     height: 540px;
   }
 
-  /* SOL: YOUTUBE CANLI YAYIN EKRANI (%64) */
   .stream-player-box {
     flex: 1.85;
     background: #050505;
@@ -803,13 +803,12 @@
   }
   .offline-sub {
     color: #FFFFFF;
-    font-size: 14.5px;
-    max-width: 520px;
+    font-size: 15px;
+    max-width: 540px;
     line-height: 1.5;
-    opacity: 0.9;
+    opacity: 0.92;
   }
 
-  /* SAĞ: 7/24 İZLEYİCİ SOHBET & YORUM KUTUSU (%36) */
   .chat-box-container {
     flex: 1;
     background: #050505;
@@ -1004,7 +1003,7 @@
 
 <!-- ÜST 100VH ANA TERMİNAL -->
 <div class="master-screen">
-  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + TG, TT, YT BUTONLARI -->
+  <!-- 1. ÜST BAŞLIK + BÜYÜK KARE deniz.jpg + SADE TG, TT, YT BUTONLARI -->
   <div class="top-brand-bar">
     <div class="brand-logo-square">
       <img src="deniz.jpg" alt="DNZTRADE Logo" class="brand-logo-img" onerror="this.style.display='none'">
@@ -1033,14 +1032,14 @@
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
-          <span>TELEGRAM @DNZTRADE</span>
+          <span>TELEGRAM</span>
         </a>
 
         <a href="https://www.tiktok.com/@daytrade76" target="_blank" rel="noopener noreferrer" class="social-btn">
           <svg class="social-icon" viewBox="0 0 24 24">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
           </svg>
-          <span>TIKTOK @daytrade76</span>
+          <span>TIKTOK</span>
         </a>
 
         <a href="https://www.youtube.com/watch?v=-0Cb6P09ZiU&t=60s" target="_blank" rel="noopener noreferrer" class="social-btn">
@@ -1170,13 +1169,12 @@
       <span id="live-status-beacon" class="beacon beacon-yellow" style="width:13px; height:13px;"></span>
       <span id="live-status-heading">D.A CONCEPT CANLI YAYIN &amp; İZLEYİCİ SOHBETİ</span>
     </div>
-    <button class="admin-toggle-btn" onclick="toggleAdminBar()">YAYIN YÖNETİMİ (ADMİN)</button>
   </div>
 
-  <!-- ADMİN YAYIN LİNKİ EKLEME / KAPATMA PANELİ -->
+  <!-- GİZLİ YAYIN YÖNETİM ÇUBUĞU (SAĞ ALT KÖŞEDEKİ GİZLİ NOKTAYA ÇİFT TIKLAYINCA VEYA CTRL+ALT+A İLE AÇILIR) -->
   <div id="admin-control-bar" class="admin-control-bar">
-    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Admin Şifresi" style="width:150px;">
-    <input type="text" id="yt-live-url-input" class="admin-input" placeholder="YouTube Liste Dışı Yayın Linki veya Video ID yapıştır..." style="flex:1; min-width:260px;">
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:140px;">
+    <input type="text" id="yt-live-url-input" class="admin-input" placeholder="YouTube Liste Dışı Yayın Linki veya Video ID..." style="flex:1; min-width:260px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
   </div>
@@ -1188,7 +1186,7 @@
         <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
         <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
         <div class="offline-sub">
-          Yayın başladığında YouTube canlı yayını otomatik olarak burada açılacaktır. Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz.
+          Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
         </div>
       </div>
     </div>
@@ -1213,6 +1211,9 @@
   </div>
 </div>
 
+<!-- EN SAĞ ALT KÖŞEDE GÖRÜNMEZ GİZLİ TETİKLEYİCİ (ÇİFT TIKLA) -->
+<button class="stealth-admin-trigger" ondblclick="toggleAdminBar()" tabindex="-1" aria-hidden="true">.</button>
+
 <!-- TAM EKRAN FİBO GRAFİK PENCERESİ -->
 <div id="chart-fullscreen-modal" class="fullscreen-modal" onclick="closeChartModal(event)">
   <div class="modal-top-bar" onclick="event.stopPropagation()">
@@ -1227,7 +1228,7 @@
 
 <script>
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
-  const ADMIN_PASS = "dnz2026"; // Kendi admin şifren (yayın açıp kapatmak ve yorum silmek için)
+  const ADMIN_PASS = "dnz2026";
 
   const GIF_POOL = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif", "gif6.gif", "gif7.gif", "gif8.gif"];
   const MAX_NEWS = 4;
@@ -1275,11 +1276,19 @@
       .replace(/"/g, "&quot;");
   }
 
-  // --- CANLI YAYIN YÖNETİMİ (YOUTUBE LİSTE DIŞI EMBED) ---
+  // --- GİZLİ YAYIN YÖNETİMİ (SAĞ ALT KÖŞE ÇİFT TIKLAMA VEYA CTRL+ALT+A) ---
   function toggleAdminBar() {
     const bar = document.getElementById('admin-control-bar');
     bar.classList.toggle('open');
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
+      e.preventDefault();
+      toggleAdminBar();
+    }
+    if (e.key === 'Escape') forceCloseChartModal();
+  });
 
   function extractYouTubeId(input) {
     const clean = input.trim();
@@ -1291,7 +1300,7 @@
   async function saveLiveStreamSettings(active) {
     const pass = document.getElementById('admin-pass-input').value;
     if (pass !== ADMIN_PASS) {
-      alert("Hatalı admin şifresi!");
+      alert("Hatalı şifre!");
       return;
     }
     isAdminAuthenticated = true;
@@ -1353,7 +1362,7 @@
               <span class="beacon beacon-yellow" style="width:16px; height:16px;"></span>
               <div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div>
               <div class="offline-sub">
-                Yayın başladığında YouTube canlı yayını otomatik olarak burada açılacaktır. Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz.
+                Yayın kapalıyken sağ taraftaki sohbet alanından soru ve yorumlarınızı bırakabilirsiniz
               </div>
             </div>
           `;
@@ -1379,7 +1388,6 @@
 
     if (!author || !text) return;
 
-    // Dış link spam koruması
     if (/https?:\/\/|www\.|t\.me\//i.test(text)) {
       alert("Sohbet alanında harici link paylaşımı kapalıdır.");
       return;
@@ -1479,10 +1487,6 @@
   function closeChartModal(e) {
     if (e.target.id === 'chart-fullscreen-modal') forceCloseChartModal();
   }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') forceCloseChartModal();
-  });
 
   // 1. TÜRKÇE HABERLER
   async function loadAllTurkishNews() {
