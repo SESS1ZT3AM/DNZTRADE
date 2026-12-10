@@ -742,11 +742,10 @@
 
     const tokenHash = await computeSha256Hex(rawPass);
 
-    // Gerçek yazma yetkisini Firebase üzerinde test et
     const testRes = await fetch(`${FIREBASE_URL}/admin_kullanicilar/_auth_check.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ _tokenHash: tokenHash, t: Date.now() })
+      body: JSON.stringify({ _tokenHash: tokenHash, aktif: false })
     });
 
     if (!testRes.ok) {
@@ -754,9 +753,6 @@
       sessionStorage.removeItem('dnz_admin_token_hash');
       return alert("Hatalı Admin Yetki Anahtarı! Firebase'deki admin_token_hash ile uyuşmadı.");
     }
-
-    // Test kaydını temizle
-    fetch(`${FIREBASE_URL}/admin_kullanicilar/_auth_check.json`, { method: 'DELETE' }).catch(() => {});
 
     verifiedAdminTokenHash = tokenHash;
     sessionStorage.setItem('dnz_admin_token_hash', tokenHash);
@@ -769,7 +765,6 @@
     syncVisitorPresenceAndStats();
     syncVoiceRoomState();
   }
-
   async function grantAdminToUser() {
     const tokenHash = await ensureAdminWriteToken();
     if (!tokenHash) return;
