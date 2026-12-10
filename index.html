@@ -748,10 +748,10 @@
       body: JSON.stringify({ _tokenHash: tokenHash, aktif: false })
     });
 
-    if (!testRes.ok) {
+   if (!testRes.ok) {
       verifiedAdminTokenHash = "";
       sessionStorage.removeItem('dnz_admin_token_hash');
-      return alert("Hatalı Admin Yetki Anahtarı! Firebase'deki admin_token_hash ile uyuşmadı.");
+      return alert("Firebase'deki admin_token_hash alanına şu kodu yapıştır:\n\n" + tokenHash);
     }
 
     verifiedAdminTokenHash = tokenHash;
