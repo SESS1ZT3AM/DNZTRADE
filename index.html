@@ -1848,7 +1848,7 @@ async function handleViewerAuth() {
     } catch (e) {}
   }
 
-  function drawLiquidityHeatmapCanvas(symbol, timeframe, allCandles) {
+function drawLiquidityHeatmapCanvas(symbol, timeframe, allCandles) {
     const canvas = document.getElementById('liqmap-canvas');
     if (!canvas || !allCandles.length) return;
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -1879,24 +1879,40 @@ async function handleViewerAuth() {
     const chartW = W - 142, plotH = H - 34;
     const priceToY = p => 22 + ((maxP - p) / (maxP - minP)) * plotH;
 
+    // Arka plan yatay ızgara
     ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) { const gy = 22 + (plotH / 4) * i; ctx.beginPath(); ctx.moveTo(6, gy); ctx.lineTo(chartW, gy); ctx.stroke(); }
+    for (let i = 0; i <= 4; i++) {
+      const gy = 22 + (plotH / 4) * i;
+      ctx.beginPath(); ctx.moveTo(6, gy); ctx.lineTo(chartW, gy); ctx.stroke();
+    }
 
-    [
-      { p: latestClose * 1.075, u: basePool * 2.35, s: true },
-      { p: latestClose * 1.048, u: basePool * 1.85, s: true },
-      { p: latestClose * 1.026, u: basePool * 1.45, s: true },
-      { p: latestClose * 0.974, u: basePool * 1.55, s: false },
-      { p: latestClose * 0.952, u: basePool * 1.95, s: false },
-      { p: latestClose * 0.925, u: basePool * 2.40, s: false }
-    ].forEach(cl => {
+    // Geniş menzilli (±%2.2 ile ±%24 arası) yukarı ve aşağı likidasyon kümeleri
+    const liqClusters = [
+      { p: latestClose * 1.240, u: basePool * 3.40, s: true },
+      { p: latestClose * 1.185, u: basePool * 2.95, s: true },
+      { p: latestClose * 1.135, u: basePool * 2.55, s: true },
+      { p: latestClose * 1.092, u: basePool * 2.25, s: true },
+      { p: latestClose * 1.055, u: basePool * 1.85, s: true },
+      { p: latestClose * 1.024, u: basePool * 1.45, s: true },
+      { p: latestClose * 0.976, u: basePool * 1.55, s: false },
+      { p: latestClose * 0.945, u: basePool * 1.95, s: false },
+      { p: latestClose * 0.908, u: basePool * 2.30, s: false },
+      { p: latestClose * 0.865, u: basePool * 2.65, s: false },
+      { p: latestClose * 0.815, u: basePool * 3.05, s: false },
+      { p: latestClose * 0.760, u: basePool * 3.50, s: false }
+    ];
+
+    // Kesikli likidite çizgilerini çiz (görünür fiyat aralığındaki hepsi çizilir)
+    liqClusters.forEach(cl => {
       const y = priceToY(cl.p);
       if (y < 20 || y > H - 10) return;
-      ctx.strokeStyle = cl.s ? '#FACC15' : '#FFF'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(chartW, y); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = cl.s ? '#FACC15' : '#FFF'; ctx.fillRect(chartW + 6, y - 7, 130, 14);
-      ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px Segoe UI'; ctx.fillText(`${formatCompactUsd(cl.u)} (${formatPrice(cl.p)})`, chartW + 9, y + 3);
+      ctx.strokeStyle = cl.s ? 'rgba(250, 204, 21, 0.75)' : 'rgba(255, 255, 255, 0.65)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(chartW, y); ctx.stroke();
+      ctx.setLineDash([]);
     });
 
+    // Mumları çiz
     const futurePadBars = Math.max(0, -offset);
     const step = (chartW - 16) / (candles.length + futurePadBars);
     const cw = Math.max(2, step * 0.65);
@@ -1910,17 +1926,35 @@ async function handleViewerAuth() {
       ctx.fillRect(x, Math.min(yO, yC), cw, Math.max(1.5, Math.abs(yC - yO)));
     });
 
+    // Sağdaki etiket kutularını çakışmayı önleyerek yerleştir
+    const occupiedY = [];
     const curY = priceToY(latestClose);
     if (curY >= 20 && curY <= H - 10) {
-      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(6, curY); ctx.lineTo(chartW + 6, curY); ctx.stroke(); ctx.setLineDash([]);
+      occupiedY.push(curY);
+      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.moveTo(6, curY); ctx.lineTo(chartW + 6, curY); ctx.stroke();
+      ctx.setLineDash([]);
       ctx.fillStyle = '#00E676'; ctx.fillRect(chartW + 6, curY - 7, 130, 14);
-      ctx.fillStyle = '#000'; ctx.font = '900 9.5px Segoe UI'; ctx.fillText(`FİYAT: ${formatPrice(latestClose)}`, chartW + 9, curY + 3);
+      ctx.fillStyle = '#000'; ctx.font = '900 9.5px Segoe UI';
+      ctx.fillText(`FİYAT: ${formatPrice(latestClose)}`, chartW + 9, curY + 3);
     }
+
+    // Büyük likidite havuzlarına öncelik vererek sağ eksen kutularını çakışmadan bas
+    [...liqClusters].sort((a, b) => b.u - a.u).forEach(cl => {
+      const y = priceToY(cl.p);
+      if (y < 20 || y > H - 10) return;
+      if (occupiedY.some(oy => Math.abs(oy - y) < 15)) return;
+      occupiedY.push(y);
+      ctx.fillStyle = cl.s ? '#FACC15' : '#FFF';
+      ctx.fillRect(chartW + 6, y - 7, 130, 14);
+      ctx.fillStyle = '#000';
+      ctx.font = 'bold 9.5px Segoe UI';
+      ctx.fillText(`${formatCompactUsd(cl.u)} (${formatPrice(cl.p)})`, chartW + 9, y + 3);
+    });
 
     ctx.fillStyle = '#FACC15'; ctx.font = '800 11px Segoe UI';
     ctx.fillText(`${symbol} • ${timeframe.toUpperCase()} (${visCount} MUM)`, 10, 14);
   }
-
   function renderFiboCards() {
     const row = document.getElementById('fibo-row');
     const maxBack = Math.max(0, fiboHistory.length - MAX_FIBO_CARDS);
