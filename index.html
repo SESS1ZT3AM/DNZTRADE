@@ -24,6 +24,14 @@
     0%, 100% { box-shadow: 0 0 14px rgba(250,204,21,.8), inset 0 0 10px rgba(250,204,21,.3); border-color: #FACC15; }
     50% { box-shadow: 0 0 4px rgba(250,204,21,.25); border-color: rgba(250,204,21,.45); }
   }
+  @keyframes slidingRedNeon {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  @keyframes slidingYellowNeon {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
 
   .master-screen { width: 100%; height: 100vh; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; background: #000; }
 
@@ -63,9 +71,36 @@
   .econ-popover.open { display: block; }
   .econ-pop-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(250,204,21,.35); }
   .econ-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
-  .econ-item { background: #101010; border: 1px solid rgba(250,204,21,.45); border-left: 3.5px solid #FF1E42; border-radius: 7px; padding: 7px 10px; }
-  .econ-item.med-impact { border-left-color: #FACC15; }
-  .econ-item.low-impact { border-left-color: #888888; }
+  .econ-item {
+    background: #101010;
+    border: 1px solid rgba(250,204,21,.45);
+    border-left: 3.5px solid #888888;
+    border-radius: 7px;
+    padding: 7px 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .econ-item.high-impact {
+    border: 1.5px solid #FF1E42;
+    border-left: 4px solid #FF1E42;
+    background: linear-gradient(110deg, #140206 0%, #450511 25%, #ff1e4255 50%, #450511 75%, #140206 100%);
+    background-size: 200% 100%;
+    animation: slidingRedNeon 2.4s linear infinite;
+    box-shadow: 0 0 13px rgba(255, 30, 66, 0.5), inset 0 0 8px rgba(255, 30, 66, 0.28);
+  }
+  .econ-item.med-impact {
+    border: 1.5px solid #FACC15;
+    border-left: 4px solid #FACC15;
+    background: linear-gradient(110deg, #141000 0%, #423400 25%, #facc154d 50%, #423400 75%, #141000 100%);
+    background-size: 200% 100%;
+    animation: slidingYellowNeon 3s linear infinite;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45), inset 0 0 8px rgba(250, 204, 21, 0.24);
+  }
+  .econ-item.low-impact {
+    background: #101010;
+    border: 1px solid rgba(255,255,255,.18);
+    border-left: 3.5px solid #888888;
+  }
   .econ-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .econ-time-badge { background: #FACC15; color: #000; font-weight: 900; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
 
@@ -1465,22 +1500,26 @@
     });
   }
 
-  // EKONOMİK VERİ TAKVİMİ (0 MS ÖNBELLEK + DOĞRUDAN FIREBASE + SABİT +03:00 SAAT)
+  // EKONOMİK VERİ TAKVİMİ (0 MS ÖNBELLEK + DOĞRUDAN FIREBASE + KAYAN NEON ETKİ STİLLERİ)
   let todayEconEvents = [], econCloseTimer = null;
 
   function renderEconomicCalendarItems(events) {
     todayEconEvents = events;
     const listEl = document.getElementById('econ-events-list');
     document.getElementById('econ-btn-beacon').className =
-      todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
+      todayEconEvents.some(e => {
+        const imp = String(e.impact || '').toLowerCase();
+        return (imp === 'high' || imp === 'medium') && e.timestamp > Date.now() - 900000;
+      }) ? "beacon beacon-red" : "beacon beacon-yellow";
 
     if (todayEconEvents.length === 0) {
       listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Önümüzdeki 10 gün için veri bulunamadı.</div></div>`;
     } else {
       listEl.innerHTML = todayEconEvents.map(ev => {
-        const isHigh = ev.impact === 'High';
-        const isMed = ev.impact === 'Medium';
-        const cls = isHigh ? '' : (isMed ? 'med-impact' : 'low-impact');
+        const normImp = String(ev.impact || '').toLowerCase();
+        const isHigh = normImp === 'high';
+        const isMed = normImp === 'medium';
+        const cls = isHigh ? 'high-impact' : (isMed ? 'med-impact' : 'low-impact');
         const col = isHigh ? '#FF1E42' : (isMed ? '#FACC15' : '#AAAAAA');
         const lbl = isHigh ? 'YÜKSEK ETKİ' : (isMed ? 'ORTA ETKİ' : 'DÜŞÜK ETKİ');
         return `<div class="econ-item ${cls}"><div class="econ-item-top"><span class="econ-time-badge">${ev.dateStr} • ${ev.timeStr} (TR)</span><span style="color:${col};font-size:11px;font-weight:800;">● ${lbl}</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`;
@@ -1573,17 +1612,28 @@
     const container = document.getElementById('news-feed');
     if (!container) return;
     const now = Date.now();
-    const imminent = todayEconEvents.find(ev => (ev.impact === 'High' || ev.impact === 'Medium') && (ev.timestamp - now) <= 7200000 && (ev.timestamp - now) >= -300000) || null;
+    const imminent = todayEconEvents.find(ev => {
+      const imp = String(ev.impact || '').toLowerCase();
+      return (imp === 'high' || imp === 'medium') && (ev.timestamp - now) <= 7200000 && (ev.timestamp - now) >= -300000;
+    }) || null;
+
     let pinnedEl = document.getElementById('pinned-econ-news-card');
     if (imminent) {
       const diff = imminent.timestamp - now;
       const tot = Math.max(0, Math.floor(diff / 1000));
       const cdText = diff <= 0 ? "ŞİMDİ AÇIKLANIYOR!" : `${String(Math.floor(tot/3600)).padStart(2,'0')}:${String(Math.floor((tot%3600)/60)).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`;
-      if (!pinnedEl) { pinnedEl = document.createElement('div'); pinnedEl.id = 'pinned-econ-news-card'; pinnedEl.className = 'pinned-econ-card'; container.appendChild(pinnedEl); }
+      if (!pinnedEl) {
+        pinnedEl = document.createElement('div');
+        pinnedEl.id = 'pinned-econ-news-card';
+        pinnedEl.className = 'pinned-econ-card';
+        container.appendChild(pinnedEl);
+      }
       if (container.lastElementChild !== pinnedEl) container.appendChild(pinnedEl);
       while (container.children.length > MAX_NEWS) container.removeChild(container.children[container.children.length - 2]);
       pinnedEl.innerHTML = `<div class="row-top"><span class="yellow-text"><span class="beacon beacon-red"></span>ÖNEMLİ VERİ (${imminent.dateStr} ${imminent.timeStr})</span><span class="countdown-pill">⏳ ${cdText}</span></div><div class="white-bold" style="font-size:12px;">${escapeHtml(imminent.title)}</div>`;
-    } else if (pinnedEl) pinnedEl.remove();
+    } else if (pinnedEl) {
+      pinnedEl.remove();
+    }
   }
 
   // HABERLER
