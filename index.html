@@ -1643,17 +1643,32 @@
       events = await fetchFallbackCalendarEvents();
     }
 
-    try {
+try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
       const fbData = await fbRes.json();
-      if (fbData) Object.values(fbData).forEach(it => {
-        if (it && it.tarih === todayStr && it.saat && it.baslik) {
-          const [hh, mm] = String(it.saat).split(':').map(Number);
-          if (Number.isNaN(hh) || Number.isNaN(mm)) return;
-          const ts = buildIstanbulTimestamp(hh, mm);
-          events.push({ title: it.baslik, timeStr: formatIstanbulHHMM(ts), timestamp: ts, impact: 'High', forecast: 'Özel Veri', previous: '-' });
-        }
-      });
+      if (fbData) {
+        Object.values(fbData).forEach(it => {
+          if (it && it.tarih && it.saat && it.baslik) {
+            let ts = Number(it.ts_ms);
+            if (!ts || Number.isNaN(ts)) {
+              const [hh, mm] = String(it.saat).split(':').map(Number);
+              if (Number.isNaN(hh) || Number.isNaN(mm)) return;
+              ts = buildIstanbulTimestamp(hh, mm, it.tarih);
+            }
+            if (ts < startMs || ts > endMs) return;
+            addUniqueEvents([{
+              title: it.baslik,
+              timeStr: it.saat || formatIstanbulHHMM(ts),
+              dateStr: formatIstanbulShortDate(ts),
+              dayKey: getIstanbulDayKey(ts),
+              timestamp: ts,
+              impact: it.etki || 'Low',
+              forecast: it.beklenti || '-',
+              previous: it.onceki || '-'
+            }]);
+          }
+        });
+      }
     } catch (e) {}
 
     events.sort((a, b) => a.timestamp - b.timestamp);
