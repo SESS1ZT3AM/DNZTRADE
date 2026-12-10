@@ -1644,7 +1644,7 @@
     }
 
 try {
-      const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
+      const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json?t=${Date.now()}`);
       const fbData = await fbRes.json();
       if (fbData) {
         Object.values(fbData).forEach(it => {
@@ -1659,12 +1659,12 @@ try {
             addUniqueEvents([{
               title: it.baslik,
               timeStr: it.saat || formatIstanbulHHMM(ts),
-              dateStr: formatIstanbulShortDate(ts),
+              dateStr: it.tarihKisa || formatIstanbulShortDate(ts),
               dayKey: getIstanbulDayKey(ts),
               timestamp: ts,
               impact: it.etki || 'Low',
-              forecast: it.beklenti || '-',
-              previous: it.onceki || '-'
+              forecast: it.beklenti != null && String(it.beklenti).trim() !== '' ? String(it.beklenti) : '-',
+              previous: it.onceki != null && String(it.onceki).trim() !== '' ? String(it.onceki) : '-'
             }]);
           }
         });
