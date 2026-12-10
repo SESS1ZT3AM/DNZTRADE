@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com; media-src 'self' blob: mediastream:;">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <style>
   @property --neon-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -200,7 +203,7 @@
   .result-reason { color: #FFF; font-size: 13px; line-height: 1.4; }
   .btn-next-round { margin-top: 10px; width: 100%; height: 44px; background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
-  /* 5. CANLI YAYIN + SIFIR KUTULU PEERJS SES ODASI + SOHBET */
+  /* 5. CANLI YAYIN + PEERJS EKRAN/SES YAYINI + SOHBET */
   .live-stream-section { width: 100%; padding: 14px 10px 26px; background: #000; display: flex; flex-direction: column; gap: 12px; position: relative; }
   .live-section-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; animation: neonBorderPulse 2.3s infinite ease-in-out; }
   .live-section-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-align: center; }
@@ -229,7 +232,6 @@
   .btn-mute-sp { background: #FACC15; color: #000; }
   .btn-kick-sp { background: #FF1E42; color: #FFF; }
 
-  /* SIFIR KUTULU KOMPAKT SES ROZETİ */
   .inline-mic-controls { display: none; align-items: center; gap: 6px; background: #042111; border: 1px solid #00FF66; padding: 3px 8px; border-radius: 6px; }
   .inline-mic-controls.active { display: inline-flex; }
   .mic-level-bar { width: 42px; height: 6px; background: #080808; border: 1px solid #00FF66; border-radius: 3px; overflow: hidden; }
@@ -239,8 +241,9 @@
 
   .stream-and-chat-grid { display: flex; flex-direction: row; gap: 12px; height: 590px; }
   .stream-player-wrapper { flex: 1.85; background: #050505; border: 2px solid #FACC15; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
-  .stream-player-box { flex: 1; width: 100%; min-height: 0; position: relative; background: #000; }
-  .stream-player-box iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+  .stream-player-box { flex: 1; width: 100%; min-height: 0; position: relative; background: #000; display: flex; align-items: center; justify-content: center; }
+  .stream-player-box iframe, .stream-player-box video { width: 100%; height: 100%; border: none; display: block; background: #000; object-fit: contain; }
+  .unmute-overlay-btn { position: absolute; z-index: 30; background: rgba(10, 8, 0, 0.92); border: 2px solid #FACC15; color: #FACC15; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 0 24px rgba(250, 204, 21, 0.85); animation: neonBorderPulse 1.4s infinite; }
   .stream-controls-bar { min-height: 46px; flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1a1400 50%, #0d0a00 100%); border-top: 1.5px solid #FACC15; padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .audio-controls-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .player-ctrl-btn { background: #0d0d0d; border: 1.5px solid #FACC15; color: #FACC15; padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -506,7 +509,7 @@
   </div>
 </div>
 
-<!-- 5. CANLI YAYIN + SIFIR KUTULU PEERJS SES ODASI + SOHBET -->
+<!-- 5. CANLI YAYIN + GÜVENLİ ADMİN PANELİ + SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -516,14 +519,14 @@
   </div>
 
   <div id="admin-control-bar" class="admin-control-bar">
-    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:95px;" autocomplete="off">
-    <button class="admin-btn-start" onclick="loginAdminOnly()">ADMİN GİRİŞ</button>
-    <button class="admin-btn-direct" onclick="startDirectOnePlaceBroadcast()" title="Tek yerden ekran+mikrofon yayını başlat">🖥️ TEK YERDEN YAYIN AÇ</button>
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Admin Yetki Anahtarı" style="width:155px;" autocomplete="off">
+    <button class="admin-btn-start" onclick="loginAdminWithToken()">ADMİN DOĞRULA</button>
+    <button id="btn-direct-broadcast" class="admin-btn-direct" onclick="startDirectPeerBroadcast()">🖥️ EKRAN + SES YAYINI BAŞLAT</button>
     <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye" style="width:155px;" autocomplete="off">
     <button class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" style="flex:1; min-width:150px;" autocomplete="off">
-    <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
-    <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
+    <input type="text" id="stream-url-input" class="admin-input" value="PEERJS_CANLI" style="flex:1; min-width:130px;" autocomplete="off">
+    <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">HARİCİ LİNK AÇ</button>
+    <button class="admin-btn-stop" onclick="stopAllBroadcasts()">YAYINI KAPAT</button>
     <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:130px;" autocomplete="off">
     <input type="time" id="custom-econ-time" class="admin-input" style="width:95px;">
     <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
@@ -570,7 +573,6 @@
             <span id="active-speakers-label">🔊 KONUŞAN YOK</span>
           </span>
 
-          <!-- HARİCİ KUTUSUZ, DOĞRUDAN TARAYICI MİKROFONU KONTROL ROZETİ -->
           <div id="user-voice-live-bar" class="inline-mic-controls">
             <div class="mic-level-bar"><div id="mic-level-fill" class="mic-level-fill"></div></div>
             <button id="btn-self-mic-mute" class="mini-act-btn btn-mute-sp" onclick="toggleSelfMicrophoneMute()">🎙️ AÇIK</button>
@@ -633,11 +635,29 @@
   const TERMINAL_MAINTENANCE_MODE = true; // Bakım bitince false yap
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent";
-  const DIRECT_VDO_PUSH_URL = "https://vdo.ninja/?push=r7geUW3H&screenshare&audiodevice=1&aec=1&ns=1&agc=1&autostart&cleanoutput&label=DNZTRADE";
-  const ADMIN_PASS = "dnz2026";
+  const PASS_SALT = "DNZ_SEC_2026_SALT_#91";
   const GIF_POOL = ["gif1.gif","gif2.gif","gif3.gif","gif4.gif","gif5.gif","gif6.gif","gif7.gif","gif8.gif"];
   const EMOJI_LIST = ["🚀","📈","📉","🔥","💰","💎","🎯","✅","❌","👏","🙌","😎","🤑","⚡","⚠️","🐂","🐻","🫡","❤️","😂"];
   const MAX_NEWS = 4, MAX_SIGNALS = 6, MAX_FIBO_CARDS = 4;
+
+  // SHA-256 KRİPTOGRAFİK ÖZET FONKSİYONU (KAYNAK KODDA HİÇBİR ŞİFRE TUTULMAZ)
+  async function computeSha256Hex(rawText) {
+    const data = new TextEncoder().encode(rawText);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // GÜVENLİ URL DOĞRULAYICI (XSS & ZARARLI YÖNLENDİRME ENGELİ)
+  function isSafeStreamUrl(url) {
+    if (!url) return false;
+    if (url === "PEERJS_CANLI") return true;
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:";
+    } catch (e) {
+      return false;
+    }
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.terminal-maintenance-overlay').forEach(el => {
@@ -647,15 +667,14 @@
 
   let top50Map = new Map(), newsQueue = [], seenNewsTitles = new Set();
   let fiboHistory = [], seenFiboKeys = new Set(), fiboBackOffset = 0, currentLiqCandles = [];
-  let isAdminAuthenticated = false, adminUsersSet = new Set(), currentActiveStreamKey = "", activeLoggedUser = null, authMode = "login";
-  let isDirectBroadcasterMode = false;
+  let isAdminAuthenticated = false, verifiedAdminTokenHash = "", adminUsersSet = new Set(), currentActiveStreamKey = "", activeLoggedUser = null, authMode = "login";
 
   const getRandomGif = () => GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
   const getTimeNow = () => new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false });
   const getTodayKeyIstanbul = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const formatPrice = (p) => { const n = parseFloat(p); return n >= 1000 ? n.toFixed(1) : (n >= 1 ? n.toFixed(4) : n.toFixed(6)); };
   const formatCompactUsd = (a) => a >= 1e6 ? `$${(a/1e6).toFixed(2)}M` : (a >= 1e3 ? `$${(a/1e3).toFixed(0)}K` : `$${a.toFixed(0)}`);
-  const escapeHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const escapeHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const formatDurationMMSS = (sec) => { const s = Math.max(0, Math.floor(sec)); const h = Math.floor(s/3600); const m = String(Math.floor((s%3600)/60)).padStart(2,'0'); const r = String(s%60).padStart(2,'0'); return h > 0 ? `${h}:${m}:${r}` : `${m}:${r}`; };
 
   // TARAYICI AUTOPLAY SES KİLİDİ AÇICI
@@ -674,40 +693,79 @@
         a.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
         if (a.paused) a.play().catch(() => {});
       });
+      const vid = document.getElementById('live-broadcast-video');
+      if (vid && !isLocalScreenBroadcasting) {
+        vid.muted = isStreamMuted;
+        vid.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
+        if (vid.paused) vid.play().catch(() => {});
+        const btn = document.getElementById('btn-unmute-overlay');
+        if (btn && !vid.muted) btn.remove();
+      }
     } catch (e) {}
   }
   document.addEventListener('pointerdown', unlockBrowserAudioPlayback, { passive: true });
   document.addEventListener('keydown', unlockBrowserAudioPlayback, { passive: true });
 
-  // ADMİN LİSTESİ
+  // ADMİN LİSTESİ & GÜVENLİ TOKEN DOĞRULAMA
   async function syncAdminUsersList() {
     try {
       const res = await fetch(`${FIREBASE_URL}/admin_kullanicilar.json`);
       const data = await res.json();
       adminUsersSet.clear();
       if (data) Object.keys(data).forEach(k => { if (data[k] === true || (data[k] && data[k].aktif)) adminUsersSet.add(k.toLowerCase()); });
+      const savedToken = sessionStorage.getItem('dnz_admin_token_hash') || "";
+      if (savedToken) verifiedAdminTokenHash = savedToken;
       if (activeLoggedUser && adminUsersSet.has(activeLoggedUser.toLowerCase())) {
         isAdminAuthenticated = true;
-        document.getElementById('admin-pass-input').value = ADMIN_PASS;
       }
       updateChatAuthUI();
     } catch (e) {}
   }
 
+  async function ensureAdminWriteToken() {
+    if (verifiedAdminTokenHash) return verifiedAdminTokenHash;
+    const rawPass = document.getElementById('admin-pass-input').value.trim();
+    if (!rawPass) {
+      alert("İşlem için Admin Yetki Anahtarını girin.");
+      return null;
+    }
+    const tokenHash = await computeSha256Hex(rawPass);
+    verifiedAdminTokenHash = tokenHash;
+    sessionStorage.setItem('dnz_admin_token_hash', tokenHash);
+    return tokenHash;
+  }
+
+  async function loginAdminWithToken() {
+    unlockBrowserAudioPlayback();
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
+    isAdminAuthenticated = true;
+    currentActiveStreamKey = "";
+    fetchLiveStreamStatus();
+    fetchChatMessages();
+    syncVisitorPresenceAndStats();
+    syncVoiceRoomState();
+  }
+
   async function grantAdminToUser() {
-    const pass = document.getElementById('admin-pass-input').value;
-    if (!isAdminAuthenticated && pass !== ADMIN_PASS) return alert("Hatalı şifre!");
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
     const targetInput = document.getElementById('grant-admin-username');
     const targetUser = targetInput.value.trim();
-    if (!targetUser) return alert("Kullanıcı adı yazın.");
+    if (!targetUser || !/^[a-zA-Z0-9_.-]{3,20}$/.test(targetUser)) return alert("Geçerli bir kullanıcı adı yazın.");
     const key = targetUser.toLowerCase();
     const userRes = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(key)}.json`);
     const userObj = await userRes.json();
     if (!userObj) return alert("Bu kullanıcı adı henüz kayıtlı değil!");
-    await fetch(`${FIREBASE_URL}/admin_kullanicilar/${encodeURIComponent(key)}.json`, {
+    const putRes = await fetch(`${FIREBASE_URL}/admin_kullanicilar/${encodeURIComponent(key)}.json`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kullaniciAdi: userObj.kullaniciAdi || targetUser, aktif: true, tarih: getTimeNow() })
+      body: JSON.stringify({ _tokenHash: tokenHash, kullaniciAdi: userObj.kullaniciAdi || targetUser, aktif: true, tarih: getTimeNow() })
     });
+    if (!putRes.ok) {
+      verifiedAdminTokenHash = "";
+      sessionStorage.removeItem('dnz_admin_token_hash');
+      return alert("Yetkisiz işlem! Admin Yetki Anahtarı hatalı.");
+    }
     targetInput.value = '';
     await syncAdminUsersList();
     alert(`"${userObj.kullaniciAdi || targetUser}" kullanıcısına Admin yetkisi verildi!`);
@@ -732,7 +790,7 @@
 
   async function syncVisitorPresenceAndStats() {
     const now = Date.now();
-    const displayName = activeLoggedUser || ('Misafir #' + visitorSessionId.slice(-4).toUpperCase());
+    const displayName = (activeLoggedUser || ('Misafir #' + visitorSessionId.slice(-4).toUpperCase())).slice(0, 24);
     try {
       await fetch(`${FIREBASE_URL}/ziyaret_aktif/${visitorSessionId}.json`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -776,17 +834,11 @@
     cleanupAllPeerVoice();
   });
 
-  // =========================================================================
-  // SIFIR KUTULU PEERJS BULUT WEBRTC SES ODASI (YANKISIZ & TEK TIKLA BAĞLANTI)
-  // =========================================================================
-  let peerClient = null;
-  let myPeerId = "";
-  let localMicStream = null;
-  let micPromise = null;
-  let isSelfMicMuted = false;
-  let micLevelTimer = null;
-  let activeOutgoingCalls = new Map(); // targetPeerId -> MediaConnection
-  let activeIncomingCalls = new Map(); // callerPeerId -> MediaConnection
+  // TEK MOTOR PEERJS: HEM ANA YAYIN HEM SES ODASI
+  let peerClient = null, myPeerId = "", localMicStream = null, micPromise = null, isSelfMicMuted = false, micLevelTimer = null;
+  let activeOutgoingVoiceCalls = new Map(), activeIncomingVoiceCalls = new Map();
+  let isLocalScreenBroadcasting = false, localBroadcastCombinedStream = null, localScreenTrack = null, localBroadcasterMicTrack = null;
+  let activeViewerVideoCalls = new Map(), currentBroadcasterPeerId = "", activeIncomingVideoCall = null;
 
   function initPeerVoiceNode() {
     if (peerClient || typeof Peer === 'undefined') return;
@@ -802,35 +854,145 @@
     });
 
     peerClient.on('call', (incomingCall) => {
-      // Yayıncı ve odadaki diğer dinleyiciler gelen ses çağrısını otomatik cevaplar
       incomingCall.answer();
-      activeIncomingCalls.set(incomingCall.peer, incomingCall);
+      const metaType = (incomingCall.metadata && incomingCall.metadata.type) ? incomingCall.metadata.type : "voice";
 
       incomingCall.on('stream', (remoteStream) => {
-        let audioEl = document.getElementById('peer-audio-' + incomingCall.peer);
-        if (!audioEl) {
-          audioEl = document.createElement('audio');
-          audioEl.id = 'peer-audio-' + incomingCall.peer;
-          audioEl.autoplay = true;
-          audioEl.playsInline = true;
-          document.getElementById('peer-audio-elements-host').appendChild(audioEl);
+        if (metaType === "screen_broadcast" || remoteStream.getVideoTracks().length > 0) {
+          if (isLocalScreenBroadcasting) return;
+          activeIncomingVideoCall = incomingCall;
+          const box = document.getElementById('stream-player-box');
+          box.innerHTML = `<video id="live-broadcast-video" autoplay playsinline></video><button id="btn-unmute-overlay" class="unmute-overlay-btn" onclick="unlockBrowserAudioPlayback()">🔊 YAYIN SESİNİ AÇMAK İÇİN TIKLAYIN</button>`;
+          const vid = document.getElementById('live-broadcast-video');
+          vid.srcObject = remoteStream;
+          vid.muted = isStreamMuted;
+          vid.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
+          vid.play().then(() => {
+            const ov = document.getElementById('btn-unmute-overlay');
+            if (ov && !vid.muted) ov.remove();
+          }).catch(() => {
+            vid.muted = true;
+            vid.play().catch(() => {});
+          });
+        } else {
+          activeIncomingVoiceCalls.set(incomingCall.peer, incomingCall);
+          let audioEl = document.getElementById('peer-audio-' + incomingCall.peer);
+          if (!audioEl) {
+            audioEl = document.createElement('audio');
+            audioEl.id = 'peer-audio-' + incomingCall.peer;
+            audioEl.autoplay = true;
+            audioEl.playsInline = true;
+            document.getElementById('peer-audio-elements-host').appendChild(audioEl);
+          }
+          audioEl.srcObject = remoteStream;
+          audioEl.muted = isStreamMuted;
+          audioEl.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
+          audioEl.play().catch(() => {});
         }
-        audioEl.srcObject = remoteStream;
-        audioEl.muted = isStreamMuted;
-        audioEl.volume = isStreamMuted ? 0 : (currentStreamVolume / 100);
-        audioEl.play().catch(() => {});
       });
 
       incomingCall.on('close', () => {
-        activeIncomingCalls.delete(incomingCall.peer);
-        const el = document.getElementById('peer-audio-' + incomingCall.peer);
-        if (el) el.remove();
+        if (metaType === "screen_broadcast") activeIncomingVideoCall = null;
+        else {
+          activeIncomingVoiceCalls.delete(incomingCall.peer);
+          const el = document.getElementById('peer-audio-' + incomingCall.peer);
+          if (el) el.remove();
+        }
       });
     });
 
-    peerClient.on('disconnected', () => {
-      try { peerClient.reconnect(); } catch (e) {}
+    peerClient.on('disconnected', () => { try { peerClient.reconnect(); } catch (e) {} });
+  }
+
+  async function startDirectPeerBroadcast() {
+    unlockBrowserAudioPlayback();
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      return alert("Bu tarayıcı ekran paylaşımını desteklemiyor. Chrome kullanın.");
+    }
+
+    try {
+      const micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+      localBroadcasterMicTrack = micStream.getAudioTracks()[0];
+
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
+      localScreenTrack = displayStream.getVideoTracks()[0];
+      localScreenTrack.onended = () => stopAllBroadcasts();
+
+      localBroadcastCombinedStream = new MediaStream([localScreenTrack, localBroadcasterMicTrack]);
+      isLocalScreenBroadcasting = true;
+      isAdminAuthenticated = true;
+
+      const box = document.getElementById('stream-player-box');
+      currentActiveStreamKey = "PEERJS_LOCAL_HOST";
+      box.innerHTML = `<video id="local-host-preview-video" autoplay muted playsinline></video>`;
+      const prevVid = document.getElementById('local-host-preview-video');
+      prevVid.srcObject = localBroadcastCombinedStream;
+      prevVid.play().catch(() => {});
+
+      const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _tokenHash: tokenHash, aktif: true, mod: "PEERJS", broadcasterPeerId: myPeerId, embedUrl: "PEERJS_CANLI", guncelleme: getTimeNow() })
+      });
+      if (!res.ok) {
+        stopAllBroadcasts();
+        return alert("Yetkisiz işlem! Admin Yetki Anahtarı doğrulanamadı.");
+      }
+
+      const btn = document.getElementById('btn-direct-broadcast');
+      if (btn) btn.textContent = "🟢 YAYIN AKTİF (EKRAN+SES)";
+      document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
+      pushBroadcastToAllActiveViewers();
+    } catch (err) {
+      alert("Yayın başlatılamadı: Ekran ve mikrofon izni vermelisiniz.");
+    }
+  }
+
+  async function pushBroadcastToAllActiveViewers() {
+    if (!isLocalScreenBroadcasting || !localBroadcastCombinedStream || !peerClient || !peerClient.open) return;
+    try {
+      const res = await fetch(`${FIREBASE_URL}/ziyaret_aktif.json`);
+      const activeVisitors = await res.json();
+      if (!activeVisitors) return;
+      const now = Date.now();
+      const targetPeers = Object.values(activeVisitors)
+        .filter(v => v && v.peerId && v.peerId !== myPeerId && (now - (v.sonGorulme || 0)) <= 45000)
+        .map(v => v.peerId);
+
+      targetPeers.forEach(vPeer => {
+        if (!activeViewerVideoCalls.has(vPeer)) {
+          const call = peerClient.call(vPeer, localBroadcastCombinedStream, { metadata: { type: "screen_broadcast" } });
+          if (call) {
+            activeViewerVideoCalls.set(vPeer, call);
+            call.on('close', () => activeViewerVideoCalls.delete(vPeer));
+            call.on('error', () => activeViewerVideoCalls.delete(vPeer));
+          }
+        }
+      });
+    } catch (e) {}
+  }
+
+  async function stopAllBroadcasts() {
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
+    isLocalScreenBroadcasting = false;
+    if (localScreenTrack) { try { localScreenTrack.stop(); } catch (e) {} localScreenTrack = null; }
+    if (localBroadcasterMicTrack) { try { localBroadcasterMicTrack.stop(); } catch (e) {} localBroadcasterMicTrack = null; }
+    localBroadcastCombinedStream = null;
+    activeViewerVideoCalls.forEach(c => { try { c.close(); } catch (e) {} });
+    activeViewerVideoCalls.clear();
+
+    const btn = document.getElementById('btn-direct-broadcast');
+    if (btn) btn.textContent = "🖥️ EKRAN + SES YAYINI BAŞLAT";
+
+    await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _tokenHash: tokenHash, aktif: false, mod: "OFFLINE", broadcasterPeerId: "", embedUrl: "", guncelleme: getTimeNow() })
     });
+    currentActiveStreamKey = "";
+    fetchLiveStreamStatus();
   }
 
   function requestMicImmediatelyFromGesture() {
@@ -840,38 +1002,36 @@
       alert("Tarayıcınız mikrofonu desteklemiyor. Chrome veya Safari kullanın.");
       return Promise.resolve(null);
     }
-    micPromise = navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      video: false
-    }).then(stream => {
-      localMicStream = stream;
-      micPromise = null;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const audioCtx = new AC();
-        const src = audioCtx.createMediaStreamSource(localMicStream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        const dataArr = new Uint8Array(analyser.frequencyBinCount);
-        micLevelTimer = setInterval(() => {
-          if (!localMicStream) return;
-          const fill = document.getElementById('mic-level-fill');
-          if (!fill) return;
-          if (isSelfMicMuted) { fill.style.width = "0%"; return; }
-          analyser.getByteFrequencyData(dataArr);
-          const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
-          fill.style.width = Math.min(100, Math.round(avg * 2.2)) + "%";
-        }, 100);
-      } catch (e) {}
-      return stream;
-    }).catch(err => {
-      micPromise = null;
-      alert(err && err.name === 'NotAllowedError'
-        ? "Mikrofon izni kapalı! Adres çubuğunun solundaki kilit simgesinden Mikrofonu 'İzin Ver' yapın."
-        : "Mikrofon başlatılamadı (" + (err && err.name ? err.name : "Hata") + ").");
-      return null;
-    });
+    micPromise = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false })
+      .then(stream => {
+        localMicStream = stream;
+        micPromise = null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AC();
+          const src = audioCtx.createMediaStreamSource(localMicStream);
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          micLevelTimer = setInterval(() => {
+            if (!localMicStream) return;
+            const fill = document.getElementById('mic-level-fill');
+            if (!fill) return;
+            if (isSelfMicMuted) { fill.style.width = "0%"; return; }
+            analyser.getByteFrequencyData(dataArr);
+            const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+            fill.style.width = Math.min(100, Math.round(avg * 2.2)) + "%";
+          }, 100);
+        } catch (e) {}
+        return stream;
+      }).catch(err => {
+        micPromise = null;
+        alert(err && err.name === 'NotAllowedError'
+          ? "Mikrofon izni kapalı! Adres çubuğunun solundaki kilit simgesinden Mikrofonu 'İzin Ver' yapın."
+          : "Mikrofon başlatılamadı.");
+        return null;
+      });
     return micPromise;
   }
 
@@ -879,48 +1039,29 @@
     isSelfMicMuted = !isSelfMicMuted;
     const btn = document.getElementById('btn-self-mic-mute');
     if (btn) {
-      if (isSelfMicMuted) {
-        btn.textContent = "🔇 SESSİZ";
-        btn.style.background = "#FF1E42";
-        btn.style.color = "#FFFFFF";
-      } else {
-        btn.textContent = "🎙️ AÇIK";
-        btn.style.background = "#FACC15";
-        btn.style.color = "#000000";
-      }
+      btn.textContent = isSelfMicMuted ? "🔇 SESSİZ" : "🎙️ AÇIK";
+      btn.style.background = isSelfMicMuted ? "#FF1E42" : "#FACC15";
+      btn.style.color = isSelfMicMuted ? "#FFFFFF" : "#000000";
     }
   }
 
   function cleanupAllPeerVoice() {
     if (micLevelTimer) { clearInterval(micLevelTimer); micLevelTimer = null; }
-    if (localMicStream) {
-      localMicStream.getTracks().forEach(t => t.stop());
-      localMicStream = null;
-    }
+    if (localMicStream) { localMicStream.getTracks().forEach(t => t.stop()); localMicStream = null; }
     micPromise = null;
     isSelfMicMuted = false;
-    activeOutgoingCalls.forEach(c => { try { c.close(); } catch (e) {} });
-    activeOutgoingCalls.clear();
+    activeOutgoingVoiceCalls.forEach(c => { try { c.close(); } catch (e) {} });
+    activeOutgoingVoiceCalls.clear();
     document.getElementById('user-voice-live-bar').classList.remove('active');
     const btn = document.getElementById('btn-request-voice');
-    if (btn) {
-      btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
-      btn.classList.remove('voice-active-btn');
-      btn.disabled = false;
-    }
+    if (btn) { btn.textContent = "🎙️ SESE KATILMA İSTEĞİ"; btn.classList.remove('voice-active-btn'); btn.disabled = false; }
     const qBtn = document.getElementById('chat-quick-voice-btn');
-    if (qBtn) {
-      qBtn.textContent = "🎙️ SESE GEL";
-      qBtn.disabled = false;
-    }
+    if (qBtn) { qBtn.textContent = "🎙️ SESE GEL"; qBtn.disabled = false; }
   }
 
   function requestToJoinVoice() {
     unlockBrowserAudioPlayback();
-    if (!activeLoggedUser) {
-      alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından giriş yapmalısınız!");
-      return;
-    }
+    if (!activeLoggedUser) return alert("Sese katılma isteği göndermek için önce sohbetten giriş yapmalısınız!");
     requestMicImmediatelyFromGesture().then(async (mic) => {
       if (!mic) return;
       const userKey = activeLoggedUser.toLowerCase();
@@ -939,8 +1080,7 @@
 
   async function leaveVoiceRoom() {
     if (activeLoggedUser) {
-      const k = activeLoggedUser.toLowerCase();
-      await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
+      await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(activeLoggedUser.toLowerCase())}.json`, { method: 'DELETE' });
     }
     cleanupAllPeerVoice();
     syncVoiceRoomState();
@@ -948,20 +1088,22 @@
 
   async function adminApproveVoice(k) {
     unlockBrowserAudioPlayback();
-    if (!isAdminAuthenticated) return;
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
     await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ durum: 'onayli', susturuldu: false })
+      body: JSON.stringify({ _tokenHash: tokenHash, durum: 'onayli', susturuldu: false })
     });
     syncVoiceRoomState();
   }
 
   async function adminToggleMuteVoice(k, state) {
     unlockBrowserAudioPlayback();
-    if (!isAdminAuthenticated) return;
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
     await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(k)}.json`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ susturuldu: state })
+      body: JSON.stringify({ _tokenHash: tokenHash, susturuldu: state })
     });
     syncVoiceRoomState();
   }
@@ -974,6 +1116,8 @@
 
   async function syncVoiceRoomState() {
     try {
+      if (isLocalScreenBroadcasting) await pushBroadcastToAllActiveViewers();
+
       const [voiceRes, activeRes] = await Promise.all([
         fetch(`${FIREBASE_URL}/ses_istekleri.json`),
         fetch(`${FIREBASE_URL}/ziyaret_aktif.json`)
@@ -992,11 +1136,10 @@
         });
       }
 
-      // Odadan ayrılan veya susturulan konuşmacının ses elementini temizle
-      activeIncomingCalls.forEach((call, callerPeer) => {
+      activeIncomingVoiceCalls.forEach((call, callerPeer) => {
         if (!activeSpeakerPeerIds.has(callerPeer)) {
           try { call.close(); } catch (e) {}
-          activeIncomingCalls.delete(callerPeer);
+          activeIncomingVoiceCalls.delete(callerPeer);
           const el = document.getElementById('peer-audio-' + callerPeer);
           if (el) el.remove();
         }
@@ -1039,9 +1182,7 @@
           const stream = localMicStream || await requestMicImmediatelyFromGesture();
           const mutedByAdmin = Boolean(myRecord.susturuldu);
           const effectiveMuted = mutedByAdmin || isSelfMicMuted;
-          if (stream) {
-            stream.getAudioTracks().forEach(t => { t.enabled = !effectiveMuted; });
-          }
+          if (stream) stream.getAudioTracks().forEach(t => { t.enabled = !effectiveMuted; });
 
           if (mutedByAdmin) {
             selfMuteBtn.textContent = "🔇 SUSTURULDU";
@@ -1056,7 +1197,6 @@
             selfMuteBtn.style.background = "#FACC15";
             selfMuteBtn.style.color = "#000000";
 
-            // Onaylı konuşmacı kendi mikrofonunu odadaki yayıncı ve diğer tüm dinleyicilere PeerJS ile doğrudan bağlar
             if (stream && peerClient && peerClient.open && activeVisitors) {
               const now = Date.now();
               const targetPeers = Object.values(activeVisitors)
@@ -1064,12 +1204,12 @@
                 .map(v => v.peerId);
 
               targetPeers.forEach(tPeer => {
-                if (!activeOutgoingCalls.has(tPeer)) {
-                  const call = peerClient.call(tPeer, stream);
+                if (!activeOutgoingVoiceCalls.has(tPeer)) {
+                  const call = peerClient.call(tPeer, stream, { metadata: { type: "voice" } });
                   if (call) {
-                    activeOutgoingCalls.set(tPeer, call);
-                    call.on('close', () => activeOutgoingCalls.delete(tPeer));
-                    call.on('error', () => activeOutgoingCalls.delete(tPeer));
+                    activeOutgoingVoiceCalls.set(tPeer, call);
+                    call.on('close', () => activeOutgoingVoiceCalls.delete(tPeer));
+                    call.on('error', () => activeOutgoingVoiceCalls.delete(tPeer));
                   }
                 }
               });
@@ -1095,8 +1235,8 @@
           const card = document.createElement('div');
           card.className = 'voice-req-card' + (isApproved ? ' approved-speaker' : '');
           card.innerHTML = !isApproved
-            ? `<span>🙋 <b style="color:#FACC15;">${escapeHtml(item.kullanici)}</b> (${escapeHtml(item.saat || '')})</span><button class="mini-act-btn btn-approve" onclick="adminApproveVoice('${k}')">ONAYLA (SESE AL)</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">REDDET</button>`
-            : `<span>${isMuted ? '🔇' : '🎙️'} <b style="color:#00FF66;">${escapeHtml(item.kullanici)}</b></span><button class="mini-act-btn btn-mute-sp" onclick="adminToggleMuteVoice('${k}', ${!isMuted})">${isMuted ? 'SESİNİ AÇ' : 'SUSTUR'}</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${k}')">AT</button>`;
+            ? `<span>🙋 <b style="color:#FACC15;">${escapeHtml(item.kullanici)}</b> (${escapeHtml(item.saat || '')})</span><button class="mini-act-btn btn-approve" onclick="adminApproveVoice('${encodeURIComponent(k)}')">ONAYLA (SESE AL)</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${encodeURIComponent(k)}')">REDDET</button>`
+            : `<span>${isMuted ? '🔇' : '🎙️'} <b style="color:#00FF66;">${escapeHtml(item.kullanici)}</b></span><button class="mini-act-btn btn-mute-sp" onclick="adminToggleMuteVoice('${encodeURIComponent(k)}', ${!isMuted})">${isMuted ? 'SESİNİ AÇ' : 'SUSTUR'}</button><button class="mini-act-btn btn-kick-sp" onclick="adminKickVoice('${encodeURIComponent(k)}')">AT</button>`;
           reqListEl.appendChild(card);
         });
       }
@@ -1115,52 +1255,65 @@
     });
   }
 
-  // EKONOMİK VERİ TAKVİMİ (CORS PROXY İLE KESİN ÇEKİM + UTC+3 EŞİTLEME)
+  // EKONOMİK VERİ TAKVİMİ
   let todayEconEvents = [], econCloseTimer = null;
   const buildIstanbulTimestamp = (h, m) => new Date(`${getTodayKeyIstanbul()}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00+03:00`).getTime();
   const formatIstanbulHHMM = (ts) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts));
 
-  async function fetchExternalCalendarJson() {
-    const target = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
-    const endpoints = [
-      target,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-      `https://corsproxy.io/?${encodeURIComponent(target)}`
-    ];
-    for (const url of endpoints) {
+  async function fetchTradingViewCalendarEvents() {
+    const todayStr = getTodayKeyIstanbul();
+    const fromIso = `${todayStr}T00:00:00.000Z`, toIso = `${todayStr}T23:59:59.000Z`;
+    const tvUrl = `https://economic-calendar.tradingview.com/events?from=${encodeURIComponent(fromIso)}&to=${encodeURIComponent(toIso)}&countries=US,EU,GB,JP,TR,DE`;
+    const urls = [tvUrl, `https://corsproxy.io/?${encodeURIComponent(tvUrl)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(tvUrl)}`];
+    for (const u of urls) {
       try {
-        const res = await fetch(url);
+        const res = await fetch(u);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : (json && Array.isArray(json.result) ? json.result : []);
+        if (list.length > 0) {
+          return list.map(ev => {
+            const ts = new Date(ev.date).getTime();
+            const impNum = Number(ev.importance);
+            const imp = impNum >= 1 ? 'High' : (impNum === 0 ? 'Medium' : 'Low');
+            return { title: `${ev.country || 'US'} — ${ev.title}`, timeStr: formatIstanbulHHMM(ts), timestamp: ts, impact: imp, forecast: ev.forecast != null ? String(ev.forecast) : '-', previous: ev.previous != null ? String(ev.previous) : '-' };
+          }).filter(x => !Number.isNaN(x.timestamp));
+        }
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  async function fetchFallbackCalendarEvents() {
+    const todayStr = getTodayKeyIstanbul();
+    const target = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+    const urls = [`https://corsproxy.io/?${encodeURIComponent(target)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`, target];
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
         if (!res.ok) continue;
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) return data;
+        if (Array.isArray(data) && data.length > 0) {
+          const out = [];
+          data.forEach(ev => {
+            if (ev && ev.date && ev.impact !== 'Holiday') {
+              const tvSyncedTs = new Date(ev.date).getTime() + 3600000;
+              if (Number.isNaN(tvSyncedTs)) return;
+              const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(tvSyncedTs));
+              if (evDay === todayStr) out.push({ title: `${ev.country} — ${ev.title}`, timeStr: formatIstanbulHHMM(tvSyncedTs), timestamp: tvSyncedTs, impact: ev.impact || 'Medium', forecast: ev.forecast || '-', previous: ev.previous || '-' });
+            }
+          });
+          if (out.length > 0) return out;
+        }
       } catch (e) {}
     }
     return [];
   }
 
   async function loadEconomicCalendar() {
-    let events = [];
     const todayStr = getTodayKeyIstanbul();
-    const extData = await fetchExternalCalendarJson();
-
-    extData.forEach(ev => {
-      if (ev && ev.date && ev.impact !== 'Holiday') {
-        // TradingView UTC+3 ile birebir hizalama (+1 saat = 3600000 ms)
-        const tvSyncedTs = new Date(ev.date).getTime() + 3600000;
-        if (Number.isNaN(tvSyncedTs)) return;
-        const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(tvSyncedTs));
-        if (evDay === todayStr) {
-          events.push({
-            title: `${ev.country} — ${ev.title}`,
-            timeStr: formatIstanbulHHMM(tvSyncedTs),
-            timestamp: tvSyncedTs,
-            impact: ev.impact || 'Medium',
-            forecast: ev.forecast || '-',
-            previous: ev.previous || '-'
-          });
-        }
-      }
-    });
+    let events = await fetchTradingViewCalendarEvents();
+    if (events.length === 0) events = await fetchFallbackCalendarEvents();
 
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`);
@@ -1180,7 +1333,7 @@
     const listEl = document.getElementById('econ-events-list');
     document.getElementById('econ-btn-beacon').className = todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
     if (todayEconEvents.length === 0) {
-      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Bugün için planlı veri bulunamadı.</div></div>`;
+      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Bugün için veri bulunamadı.</div></div>`;
     } else {
       listEl.innerHTML = todayEconEvents.map(ev => {
         const isHigh = ev.impact === 'High';
@@ -1200,11 +1353,16 @@
   document.addEventListener('click', (e) => { const w = document.getElementById('econ-dropdown-wrap'); if (w && !w.contains(e.target)) document.getElementById('econ-popover').classList.remove('open'); });
 
   async function addCustomEconEvent() {
-    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
     const title = document.getElementById('custom-econ-title').value.trim();
     const timeStr = document.getElementById('custom-econ-time').value;
     if (!title || !timeStr) return alert("Veri adı ve saatini girin.");
-    await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baslik: title, saat: timeStr, tarih: getTodayKeyIstanbul() }) });
+    const res = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _tokenHash: tokenHash, baslik: title, saat: timeStr, tarih: getTodayKeyIstanbul() })
+    });
+    if (!res.ok) return alert("Yetkisiz işlem!");
     document.getElementById('custom-econ-title').value = '';
     loadEconomicCalendar();
   }
@@ -1261,7 +1419,7 @@
     const pinnedEl = document.getElementById('pinned-econ-news-card');
     const card = document.createElement('div');
     card.className = 'card down-anim';
-    card.innerHTML = `<div class="news-card-inner"><div style="flex:1;min-width:0;"><div class="row-top"><span class="yellow-text">${item.source}</span><span class="time-text">${item.time}</span></div><div class="white-text">${item.title}</div></div><img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'"></div>`;
+    card.innerHTML = `<div class="news-card-inner"><div style="flex:1;min-width:0;"><div class="row-top"><span class="yellow-text">${escapeHtml(item.source)}</span><span class="time-text">${escapeHtml(item.time)}</span></div><div class="white-text">${escapeHtml(item.title)}</div></div><img class="news-gif" src="${getRandomGif()}" alt="" onerror="this.style.display='none'"></div>`;
     container.insertBefore(card, container.firstChild);
     if (pinnedEl) { container.appendChild(pinnedEl); while (container.children.length > MAX_NEWS) container.removeChild(container.children[container.children.length - 2]); }
     else { while (container.children.length > MAX_NEWS) container.removeChild(container.lastChild); }
@@ -1284,6 +1442,13 @@
       if (a.paused) a.play().catch(() => {});
     });
 
+    const vid = document.getElementById('live-broadcast-video');
+    if (vid && !isLocalScreenBroadcasting) {
+      vid.volume = eff / 100;
+      vid.muted = (eff === 0);
+      if (vid.paused) vid.play().catch(() => {});
+    }
+
     const fr = document.querySelector('#stream-player-box iframe');
     if (fr && fr.contentWindow) {
       const muteMainStream = isAdminAuthenticated ? true : (eff === 0);
@@ -1298,28 +1463,10 @@
   function toggleStreamMute() { isStreamMuted = !isStreamMuted; if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80; applyStreamAudioState(); }
   function setStreamVolume(v) { currentStreamVolume = Number(v); isStreamMuted = currentStreamVolume === 0; applyStreamAudioState(); }
   function adjustStreamVolume(d) { setStreamVolume(Math.min(100, Math.max(0, (isStreamMuted ? 0 : currentStreamVolume) + d))); }
-  function reloadStreamPlayer() { isDirectBroadcasterMode = false; currentActiveStreamKey = ""; fetchLiveStreamStatus(); }
+  function reloadStreamPlayer() { currentActiveStreamKey = ""; fetchLiveStreamStatus(); }
   function toggleStreamFullscreen() { const w = document.getElementById('stream-player-wrapper'); if (!document.fullscreenElement) w.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
-  // TEK YERDEN YAYIN AÇMA
-  async function startDirectOnePlaceBroadcast() {
-    unlockBrowserAudioPlayback();
-    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
-    isAdminAuthenticated = true;
-    isDirectBroadcasterMode = true;
-
-    await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aktif: true, embedUrl: DEFAULT_VDO_VIEW_URL, guncelleme: getTimeNow() })
-    });
-
-    const box = document.getElementById('stream-player-box');
-    currentActiveStreamKey = "DIRECT_BROADCAST";
-    box.innerHTML = `<iframe src="${DIRECT_VDO_PUSH_URL}" allow="autoplay *; camera *; microphone *; fullscreen *; display-capture *" allowfullscreen></iframe>`;
-    document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
-  }
-
-  // SOHBET & KULLANICI GİRİŞİ
+  // SOHBET & SHA-256 ŞİFRELİ KULLANICI GİRİŞİ
   function initEmojiPicker() {
     const p = document.getElementById('emoji-picker-box');
     p.innerHTML = EMOJI_LIST.map(em => `<button type="button" class="emoji-item-btn" onclick="document.getElementById('viewer-msg-input').value+='${em}';document.getElementById('viewer-msg-input').focus();">${em}</button>`).join('');
@@ -1345,16 +1492,24 @@
     unlockBrowserAudioPlayback();
     const rawUser = document.getElementById('auth-username-input').value.trim();
     const rawPass = document.getElementById('auth-password-input').value.trim();
-    if (rawUser.length < 3 || rawPass.length < 4) return alert("Kullanıcı adı en az 3, şifre en az 4 karakter olmalıdır.");
+    if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(rawUser)) return alert("Kullanıcı adı 3-20 karakter arası harf, rakam veya alt çizgi olmalıdır.");
+    if (rawPass.length < 4) return alert("Şifre en az 4 karakter olmalıdır.");
+
     const userKey = rawUser.toLowerCase();
+    const passHash = await computeSha256Hex(`${PASS_SALT}:${userKey}:${rawPass}`);
     const res = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`);
     const existing = await res.json();
+
     if (authMode === 'register') {
       if (existing) return alert("Bu kullanıcı adı zaten alınmış!");
-      await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kullaniciAdi: rawUser, sifre: rawPass, kayitTarihi: getTimeNow() }) });
+      const regRes = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kullaniciAdi: rawUser, sifreHash: passHash, kayitTarihi: getTimeNow() })
+      });
+      if (!regRes.ok) return alert("Kayıt oluşturulamadı.");
       activeLoggedUser = rawUser;
     } else {
-      if (!existing || existing.sifre !== rawPass) return alert("Kullanıcı adı veya şifre hatalı!");
+      if (!existing || existing.sifreHash !== passHash) return alert("Kullanıcı adı veya şifre hatalı!");
       activeLoggedUser = existing.kullaniciAdi || rawUser;
     }
     localStorage.setItem('dnz_logged_user', activeLoggedUser);
@@ -1362,7 +1517,9 @@
   }
   function logoutViewer() {
     if (activeLoggedUser) leaveVoiceRoom();
-    activeLoggedUser = null; isAdminAuthenticated = false; isDirectBroadcasterMode = false; localStorage.removeItem('dnz_logged_user');
+    activeLoggedUser = null; isAdminAuthenticated = false; verifiedAdminTokenHash = "";
+    localStorage.removeItem('dnz_logged_user');
+    sessionStorage.removeItem('dnz_admin_token_hash');
     document.getElementById('admin-control-bar').classList.remove('open');
     updateChatAuthUI(); currentActiveStreamKey = ""; fetchLiveStreamStatus(); syncVisitorPresenceAndStats();
   }
@@ -1372,16 +1529,23 @@
     if (!activeLoggedUser || Date.now() - lastSendTime < 3000) return;
     const msgInput = document.getElementById('viewer-msg-input');
     const text = msgInput.value.trim();
-    if (!text || /https?:\/\/|www\.|t\.me\//i.test(text)) return;
+    if (!text || text.length > 220 || /https?:\/\/|www\.|t\.me\/|javascript:|<script/i.test(text)) return;
     lastSendTime = Date.now();
     msgInput.value = '';
     msgInput.blur();
     setTimeout(() => msgInput.focus(), 10);
     document.getElementById('emoji-picker-box').classList.remove('open');
-    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isim: activeLoggedUser, adminMi: isAdminAuthenticated, mesaj: text, saat: getTimeNow() }) });
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari.json`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isim: activeLoggedUser, mesaj: text, saat: getTimeNow() })
+    });
     fetchChatMessages();
   }
-  async function deleteChatMessage(k) { if (!isAdminAuthenticated) return; await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${k}.json`, { method: 'DELETE' }); fetchChatMessages(); }
+  async function deleteChatMessage(k) {
+    if (!isAdminAuthenticated) return;
+    await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
+    fetchChatMessages();
+  }
   let lastChatSnapshot = "";
   async function fetchChatMessages() {
     try {
@@ -1397,9 +1561,11 @@
       document.getElementById('chat-count-badge').textContent = `${keys.length} YORUM`;
       keys.forEach(k => {
         const m = data[k];
-        const delBtn = isAdminAuthenticated ? `<button class="chat-del-btn" onclick="deleteChatMessage('${k}')">SİL</button>` : '';
-        const roleTag = (m.adminMi || (m.isim && adminUsersSet.has(m.isim.toLowerCase()))) ? `<span class="admin-role-tag">ADMİN</span>` : '';
-        listEl.innerHTML += `<div class="chat-msg-item"><div class="chat-msg-top"><span class="chat-author">${escapeHtml(m.isim || 'Üye')}${roleTag}</span><div><span class="chat-time">${escapeHtml(m.saat || '')}</span>${delBtn}</div></div><div class="chat-text">${escapeHtml(m.mesaj || '')}</div></div>`;
+        if (!m || !m.isim || !m.mesaj) return;
+        const isActualAdmin = adminUsersSet.has(String(m.isim).toLowerCase());
+        const delBtn = isAdminAuthenticated ? `<button class="chat-del-btn" onclick="deleteChatMessage('${escapeHtml(k)}')">SİL</button>` : '';
+        const roleTag = isActualAdmin ? `<span class="admin-role-tag">ADMİN</span>` : '';
+        listEl.innerHTML += `<div class="chat-msg-item"><div class="chat-msg-top"><span class="chat-author">${escapeHtml(m.isim)}${roleTag}</span><div><span class="chat-time">${escapeHtml(m.saat || '')}</span>${delBtn}</div></div><div class="chat-text">${escapeHtml(m.mesaj)}</div></div>`;
       });
       listEl.scrollTop = listEl.scrollHeight;
     } catch (e) {}
@@ -1466,44 +1632,55 @@
     ctx.strokeStyle = '#FACC15'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(cutX, 26); ctx.lineTo(cutX, H-16); ctx.stroke(); ctx.setLineDash([]);
   }
 
-  // ADMİN & CANLI YAYIN
+  // ADMİN & CANLI YAYIN DURUMU
   function toggleAdminBar() { document.getElementById('admin-control-bar').classList.toggle('open'); }
   document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); toggleAdminBar(); } if (e.key === 'Escape') forceCloseChartModal(); });
-  function loginAdminOnly() { unlockBrowserAudioPlayback(); if (document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!"); isAdminAuthenticated = true; currentActiveStreamKey = ""; fetchLiveStreamStatus(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState(); }
   async function saveLiveStreamSettings(active) {
     unlockBrowserAudioPlayback();
-    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
-    isAdminAuthenticated = true;
-    if (!active) isDirectBroadcasterMode = false;
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
     const raw = document.getElementById('stream-url-input').value.trim() || DEFAULT_VDO_VIEW_URL;
-    await fetch(`${FIREBASE_URL}/canli_yayin.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktif: active, embedUrl: active ? raw : "", guncelleme: getTimeNow() }) });
+    if (active && !isSafeStreamUrl(raw)) return alert("Güvenlik uyarısı: Sadece https:// ile başlayan güvenli yayın linkleri kabul edilir!");
+    const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _tokenHash: tokenHash, aktif: active, mod: "IFRAME", embedUrl: active ? raw : "", guncelleme: getTimeNow() })
+    });
+    if (!res.ok) return alert("Yetkisiz işlem! Admin Yetki Anahtarı hatalı.");
     currentActiveStreamKey = ""; fetchLiveStreamStatus();
   }
   async function fetchLiveStreamStatus() {
-    if (isDirectBroadcasterMode) return;
+    if (isLocalScreenBroadcasting) return;
     try {
       const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`);
       const data = await res.json();
       const box = document.getElementById('stream-player-box'), bDot = document.getElementById('live-status-beacon'), nDot = document.getElementById('nav-live-dot');
-      const isLive = !data || data.aktif !== false;
-      let targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
 
-      if (isLive && targetUrl && isAdminAuthenticated && !targetUrl.includes('&mute')) {
-        targetUrl += (targetUrl.includes('?') ? '&' : '?') + 'mute';
-      }
-
-      if (isLive && targetUrl) {
-        bDot.className = nDot.className = "steady-dot steady-green";
-        if (currentActiveStreamKey !== targetUrl) {
-          currentActiveStreamKey = targetUrl;
-          box.innerHTML = `<iframe src="${targetUrl}" allow="autoplay *; camera *; microphone *; fullscreen *; picture-in-picture *; display-capture *; encrypted-media *" allowfullscreen></iframe>`;
-        }
-      } else {
+      if (!data || data.aktif === false) {
         bDot.className = nDot.className = "steady-dot steady-red";
         if (currentActiveStreamKey !== "OFFLINE") {
           currentActiveStreamKey = "OFFLINE";
           box.innerHTML = `<div class="stream-offline-screen"><span class="steady-dot steady-red" style="width:16px;height:16px;"></span><div class="offline-title">CANLI YAYIN ŞU AN KAPALI</div><div class="offline-sub">Yayın kapalıyken sağ taraftaki sohbet alanından yorum bırakabilirsiniz</div></div>`;
         }
+        return;
+      }
+
+      bDot.className = nDot.className = "steady-dot steady-green";
+      if (data.mod === "PEERJS" || data.embedUrl === "PEERJS_CANLI") {
+        currentBroadcasterPeerId = data.broadcasterPeerId || "";
+        if (currentActiveStreamKey !== "PEERJS_" + currentBroadcasterPeerId) {
+          currentActiveStreamKey = "PEERJS_" + currentBroadcasterPeerId;
+          box.innerHTML = `<div class="stream-offline-screen"><span class="beacon beacon-green" style="width:14px;height:14px;"></span><div class="offline-title">CANLI YAYIN BAĞLANIYOR...</div><div class="offline-sub">Yayıncı ekranı ve sesi doğrudan aktarılıyor</div></div>`;
+        }
+        return;
+      }
+
+      let targetUrl = isSafeStreamUrl(data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
+      if (targetUrl && isAdminAuthenticated && !targetUrl.includes('&mute')) {
+        targetUrl += (targetUrl.includes('?') ? '&' : '?') + 'mute';
+      }
+      if (currentActiveStreamKey !== targetUrl) {
+        currentActiveStreamKey = targetUrl;
+        box.innerHTML = `<iframe src="${escapeHtml(targetUrl)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay *; camera *; microphone *; fullscreen *; picture-in-picture *; display-capture *; encrypted-media *" allowfullscreen></iframe>`;
       }
     } catch (e) {}
   }
@@ -1523,7 +1700,7 @@
           seenSignalKeys.add(k); const s = data[k];
           const g = (s.ikon && s.ikon.includes('🟢')) || (s.aciklama && s.aciklama.toLowerCase().includes('yukarı'));
           const card = document.createElement('div'); card.className = 'card down-anim';
-          card.innerHTML = `<div class="row-top"><span class="yellow-text"><span class="${g ? 'beacon beacon-green' : 'beacon beacon-red'}"></span>${s.parite} |</span><span class="time-text">${s.saat || getTimeNow()}</span></div><div class="white-text">Fiyat: <span class="yellow-text">${s.fiyat}</span> — ${s.aciklama}</div>`;
+          card.innerHTML = `<div class="row-top"><span class="yellow-text"><span class="${g ? 'beacon beacon-green' : 'beacon beacon-red'}"></span>${escapeHtml(s.parite)} |</span><span class="time-text">${escapeHtml(s.saat || getTimeNow())}</span></div><div class="white-text">Fiyat: <span class="yellow-text">${escapeHtml(s.fiyat)}</span> — ${escapeHtml(s.aciklama)}</div>`;
           const c = document.getElementById('signal-feed'); c.insertBefore(card, c.firstChild);
           while (c.children.length > MAX_SIGNALS) c.removeChild(c.lastChild);
         }
@@ -1716,7 +1893,7 @@
     document.getElementById('fibo-offset-badge').textContent = fiboBackOffset > 0 ? `-${fiboBackOffset}` : 'CANLI';
     if (!fiboHistory.length) return;
     const end = fiboHistory.length - fiboBackOffset, start = Math.max(0, end - MAX_FIBO_CARDS);
-    row.innerHTML = fiboHistory.slice(start, end).reverse().map((it, idx) => `<div class="fibo-card"><div class="fibo-card-header"><span class="fibo-title">${it.mesaj || it.parite}</span><span class="time-text">${it.saat || getTimeNow()}</span></div><div class="fibo-chart-box" onclick="openChartModal(${end - 1 - idx})"><img class="fibo-chart-img" src="${it.grafik}" alt="${it.parite}"></div><div class="fibo-levels-bar"><span>0.5: <span class="yellow-text">${it.fibo05}</span></span><span>0.75: <span class="white-bold">${it.fibo075}</span></span></div></div>`).join('');
+    row.innerHTML = fiboHistory.slice(start, end).reverse().map((it, idx) => `<div class="fibo-card"><div class="fibo-card-header"><span class="fibo-title">${escapeHtml(it.mesaj || it.parite)}</span><span class="time-text">${escapeHtml(it.saat || getTimeNow())}</span></div><div class="fibo-chart-box" onclick="openChartModal(${end - 1 - idx})"><img class="fibo-chart-img" src="${escapeHtml(it.grafik)}" alt="${escapeHtml(it.parite)}"></div><div class="fibo-levels-bar"><span>0.5: <span class="yellow-text">${escapeHtml(it.fibo05)}</span></span><span>0.75: <span class="white-bold">${escapeHtml(it.fibo075)}</span></span></div></div>`).join('');
   }
   function stepFiboBack() { if (fiboBackOffset < Math.max(0, fiboHistory.length - MAX_FIBO_CARDS)) { fiboBackOffset++; renderFiboCards(); } }
   function jumpFiboLive() { fiboBackOffset = 0; renderFiboCards(); }
