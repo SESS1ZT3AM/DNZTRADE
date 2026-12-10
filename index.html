@@ -1488,7 +1488,7 @@
       else adminPill.style.display = 'none';
     } else { authBox.style.display = 'flex'; chatForm.style.display = 'none'; }
   }
-  async function handleViewerAuth() {
+async function handleViewerAuth() {
     unlockBrowserAudioPlayback();
     const rawUser = document.getElementById('auth-username-input').value.trim();
     const rawPass = document.getElementById('auth-password-input').value.trim();
@@ -1509,11 +1509,29 @@
       if (!regRes.ok) return alert("Kayıt oluşturulamadı.");
       activeLoggedUser = rawUser;
     } else {
-      if (!existing || existing.sifreHash !== passHash) return alert("Kullanıcı adı veya şifre hatalı!");
+      if (!existing) return alert("Kullanıcı adı veya şifre hatalı!");
+      const validNewHash = existing.sifreHash && existing.sifreHash === passHash;
+      const validLegacyPass = existing.sifre && existing.sifre === rawPass;
+      if (!validNewHash && !validLegacyPass) return alert("Kullanıcı adı veya şifre hatalı!");
+
+      if (validLegacyPass && !existing.sifreHash) {
+        fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kullaniciAdi: existing.kullaniciAdi || rawUser, sifreHash: passHash, kayitTarihi: existing.kayitTarihi || getTimeNow() })
+        }).catch(() => {});
+      }
       activeLoggedUser = existing.kullaniciAdi || rawUser;
     }
     localStorage.setItem('dnz_logged_user', activeLoggedUser);
     await syncAdminUsersList(); currentActiveStreamKey = ""; fetchLiveStreamStatus(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState();
+  }
+  function logoutViewer() {
+    if (activeLoggedUser) leaveVoiceRoom();
+    activeLoggedUser = null; isAdminAuthenticated = false; verifiedAdminTokenHash = "";
+    localStorage.removeItem('dnz_logged_user');
+    sessionStorage.removeItem('dnz_admin_token_hash');
+    document.getElementById('admin-control-bar').classList.remove('open');
+    updateChatAuthUI(); currentActiveStreamKey = ""; fetchLiveStreamStatus(); syncVisitorPresenceAndStats();
   }
   function logoutViewer() {
     if (activeLoggedUser) leaveVoiceRoom();
