@@ -56,11 +56,12 @@
 
   .econ-dropdown-wrap { position: relative; width: 100%; }
   .econ-full-btn { width: 100%; height: 36px; padding: 0 10px; font-size: 12.5px; }
-  .econ-popover { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 390px; max-width: 92vw; background: #080808; border: 2px solid #FACC15; border-radius: 12px; padding: 12px; box-shadow: 0 12px 34px rgba(0,0,0,.95), 0 0 20px rgba(250,204,21,.6); z-index: 9999; }
+  .econ-popover { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 410px; max-width: 94vw; background: #080808; border: 2px solid #FACC15; border-radius: 12px; padding: 12px; box-shadow: 0 12px 34px rgba(0,0,0,.95), 0 0 20px rgba(250,204,21,.6); z-index: 9999; }
   .econ-popover.open { display: block; }
   .econ-pop-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(250,204,21,.35); }
-  .econ-list { display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; }
+  .econ-list { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; }
   .econ-item { background: #101010; border: 1px solid rgba(250,204,21,.45); border-left: 3.5px solid #FF1E42; border-radius: 7px; padding: 7px 10px; }
+  .econ-item.med-impact { border-left-color: #FACC15; }
   .econ-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .econ-time-badge { background: #FACC15; color: #000; font-weight: 900; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
 
@@ -114,7 +115,6 @@
   .half-header-bar { height: 34px; flex-shrink: 0; background: linear-gradient(90deg, #0a0800 0%, #181200 50%, #0a0800 100%); border: 1.5px solid #FACC15; border-radius: 7px; padding: 0 12px; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; animation: neonBorderPulse 2.4s infinite ease-in-out; }
   .half-header-title { color: #FACC15; font-size: 15px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; animation: neonBlinkGlow 2.4s infinite ease-in-out; }
 
-  /* FİBO & KESİŞİM ORTASINDA KUTUNUN YARISINI KAPLAYAN YANIP SÖNEN BAKIM YAZISI */
   .terminal-maintenance-overlay {
     position: absolute;
     inset: 0;
@@ -198,7 +198,7 @@
   .result-reason { color: #FFF; font-size: 13px; line-height: 1.4; }
   .btn-next-round { margin-top: 10px; width: 100%; height: 44px; background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
-  /* 5. CANLI YAYIN + SAF WEBRTC SES ODASI + SOHBET */
+  /* 5. CANLI YAYIN + TEK YERDEN YAYIN + WEBRTC SES ODASI + SOHBET */
   .live-stream-section { width: 100%; padding: 14px 10px 26px; background: #000; display: flex; flex-direction: column; gap: 12px; position: relative; }
   .live-section-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; animation: neonBorderPulse 2.3s infinite ease-in-out; }
   .live-section-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-align: center; }
@@ -208,6 +208,7 @@
   .admin-control-bar.open { display: flex; }
   .admin-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 7px 10px; border-radius: 7px; font-size: 12.5px; outline: none; }
   .admin-btn-start { background: #FACC15; color: #000; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
+  .admin-btn-direct { background: #00E676; color: #000; border: 1.5px solid #FFF; padding: 7px 12px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
   .admin-btn-stop { background: #FF1E42; color: #FFF; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
   .admin-stream-telemetry { display: none; background: linear-gradient(90deg, #141000 0%, #090909 50%, #141000 100%); border: 1.5px solid #FACC15; border-radius: 10px; padding: 10px 14px; flex-direction: column; gap: 10px; }
@@ -386,8 +387,8 @@
         </button>
         <div id="econ-popover" class="econ-popover" onclick="event.stopPropagation()">
           <div class="econ-pop-header">
-            <span class="box-title" style="font-size:12.5px;">ÖNEMLİ EKONOMİK VERİLER (TR SAATİ)</span>
-            <span class="badge">UTC+3</span>
+            <span class="box-title" style="font-size:12.5px;">EKONOMİK VERİLER (TR SAATİ • UTC+3)</span>
+            <span class="badge">BUGÜN</span>
           </div>
           <div id="econ-events-list" class="econ-list"></div>
         </div>
@@ -502,7 +503,7 @@
   </div>
 </div>
 
-<!-- 5. CANLI YAYIN + SAF WEBRTC SES ODASI + SOHBET -->
+<!-- 5. CANLI YAYIN + TEK YERDEN YAYIN + WEBRTC SES ODASI + SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -512,15 +513,16 @@
   </div>
 
   <div id="admin-control-bar" class="admin-control-bar">
-    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:105px;">
+    <input type="password" id="admin-pass-input" class="admin-input" placeholder="Şifre" style="width:95px;">
     <button class="admin-btn-start" onclick="loginAdminOnly()">ADMİN GİRİŞ</button>
-    <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye Adı" style="width:170px;">
+    <button class="admin-btn-direct" onclick="startDirectOnePlaceBroadcast()" title="Ayrı program/sekme açmadan tek yerden ekran+mikrofon yayını başlat">🖥️ TEK YERDEN YAYIN AÇ</button>
+    <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye" style="width:155px;">
     <button class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
-    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" style="flex:1; min-width:170px;">
+    <input type="text" id="stream-url-input" class="admin-input" value="https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent" style="flex:1; min-width:150px;">
     <button class="admin-btn-start" onclick="saveLiveStreamSettings(true)">YAYINI BAŞLAT</button>
     <button class="admin-btn-stop" onclick="saveLiveStreamSettings(false)">YAYINI KAPAT</button>
-    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:140px;">
-    <input type="time" id="custom-econ-time" class="admin-input" style="width:100px;">
+    <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:130px;">
+    <input type="time" id="custom-econ-time" class="admin-input" style="width:95px;">
     <button class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
   </div>
 
@@ -596,7 +598,10 @@
       <form id="chat-input-form" class="chat-input-form" style="display:none;" onsubmit="submitViewerComment(event)">
         <div class="logged-user-strip">
           <span>Üye: <b id="logged-username-display" style="color:#FACC15;">-</b><span id="logged-admin-pill" class="admin-role-tag" style="display:none;">ADMİN</span></span>
-          <button type="button" class="logout-mini-btn" onclick="logoutViewer()">Çıkış</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" id="chat-quick-voice-btn" class="logout-mini-btn" style="border-color:#00FF66;color:#00FF66;" onclick="requestToJoinVoice()">🎙️ SESE GEL</button>
+            <button type="button" class="logout-mini-btn" onclick="logoutViewer()">Çıkış</button>
+          </div>
         </div>
         <div id="emoji-picker-box" class="emoji-picker-box"></div>
         <div class="chat-send-row">
@@ -624,6 +629,7 @@
   const TERMINAL_MAINTENANCE_MODE = true; // Bakım bitince false yap
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent";
+  const DIRECT_VDO_PUSH_URL = "https://vdo.ninja/?push=r7geUW3H&screenshare&audiodevice=1&autostart&cleanoutput&label=DNZTRADE";
   const ADMIN_PASS = "dnz2026";
   const GIF_POOL = ["gif1.gif","gif2.gif","gif3.gif","gif4.gif","gif5.gif","gif6.gif","gif7.gif","gif8.gif"];
   const EMOJI_LIST = ["🚀","📈","📉","🔥","💰","💎","🎯","✅","❌","👏","🙌","😎","🤑","⚡","⚠️","🐂","🐻","🫡","❤️","😂"];
@@ -638,6 +644,7 @@
   let top50Map = new Map(), newsQueue = [], seenNewsTitles = new Set();
   let fiboHistory = [], seenFiboKeys = new Set(), fiboBackOffset = 0, currentLiqCandles = [];
   let isAdminAuthenticated = false, adminUsersSet = new Set(), currentActiveStreamKey = "", activeLoggedUser = null, authMode = "login";
+  let isDirectBroadcasterMode = false;
 
   const getRandomGif = () => GIF_POOL[Math.floor(Math.random() * GIF_POOL.length)];
   const getTimeNow = () => new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -765,9 +772,10 @@
     cleanupAllWebRtcConnections();
   });
 
-  // SAF WEBRTC CANLI SES ODASI
+  // SAF WEBRTC CANLI SES ODASI (TEK TIKLA PRATİK MİKROFON İZNİ)
   const RTC_ICE_SERVERS = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
   let localMicStream = null;
+  let micPromise = null;
   let isSelfMicMuted = false;
   let micLevelTimer = null;
   let outgoingPeers = new Map();
@@ -775,34 +783,47 @@
   let handledOfferIds = new Set();
   let handledAnswerIds = new Set();
 
-  async function startLocalMicrophoneCapture() {
-    if (localMicStream) return localMicStream;
-    try {
-      localMicStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const audioCtx = new AC();
-      const src = audioCtx.createMediaStreamSource(localMicStream);
-      const analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      src.connect(analyser);
-      const dataArr = new Uint8Array(analyser.frequencyBinCount);
-      micLevelTimer = setInterval(() => {
-        if (!localMicStream) return;
-        if (isSelfMicMuted) {
-          const fill = document.getElementById('mic-level-fill');
-          if (fill) fill.style.width = "0%";
-          return;
-        }
-        analyser.getByteFrequencyData(dataArr);
-        const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
-        const fill = document.getElementById('mic-level-fill');
-        if (fill) fill.style.width = Math.min(100, Math.round(avg * 2.2)) + "%";
-      }, 100);
-      return localMicStream;
-    } catch (err) {
-      alert("Mikrofon izni verilmedi! Tarayıcı adres çubuğundaki kilit simgesinden Mikrofon iznini açın.");
-      return null;
+  function requestMicImmediatelyFromGesture() {
+    if (localMicStream) return Promise.resolve(localMicStream);
+    if (micPromise) return micPromise;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("Tarayıcınız mikrofon özelliğini desteklemiyor veya sayfa HTTPS değil. Chrome/Safari ile deneyin.");
+      return Promise.resolve(null);
     }
+    // Kullanıcı tıklaması anında sıfır gecikmeyle tarayıcı izin penceresini tetikle
+    micPromise = navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+      .then(stream => {
+        localMicStream = stream;
+        micPromise = null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AC();
+          const src = audioCtx.createMediaStreamSource(localMicStream);
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          micLevelTimer = setInterval(() => {
+            if (!localMicStream) return;
+            const fill = document.getElementById('mic-level-fill');
+            if (!fill) return;
+            if (isSelfMicMuted) { fill.style.width = "0%"; return; }
+            analyser.getByteFrequencyData(dataArr);
+            const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+            fill.style.width = Math.min(100, Math.round(avg * 2.2)) + "%";
+          }, 100);
+        } catch (e) {}
+        return stream;
+      })
+      .catch(err => {
+        micPromise = null;
+        const msg = (err && err.name === 'NotAllowedError')
+          ? "Mikrofon izni reddedildi. Tarayıcı adres çubuğunun solundaki kilit/ayar simgesinden Mikrofonu 'İzin Ver' yapıp tekrar basın."
+          : "Mikrofon cihazı bulunamadı veya başka uygulama kullanıyor (" + (err && err.name ? err.name : "Hata") + ").";
+        alert(msg);
+        return null;
+      });
+    return micPromise;
   }
 
   function toggleSelfMicrophoneMute() {
@@ -827,6 +848,7 @@
       localMicStream.getTracks().forEach(t => t.stop());
       localMicStream = null;
     }
+    micPromise = null;
     isSelfMicMuted = false;
     outgoingPeers.forEach(pc => { try { pc.close(); } catch (e) {} });
     outgoingPeers.clear();
@@ -843,10 +865,15 @@
       btn.classList.remove('voice-active-btn');
       btn.disabled = false;
     }
+    const qBtn = document.getElementById('chat-quick-voice-btn');
+    if (qBtn) {
+      qBtn.textContent = "🎙️ SESE GEL";
+      qBtn.disabled = false;
+    }
   }
 
   async function broadcastMicToActiveListeners(speakerKey, liveSessionIds) {
-    const stream = await startLocalMicrophoneCapture();
+    const stream = localMicStream || await requestMicImmediatelyFromGesture();
     if (!stream) return;
 
     for (const [sid, oldPc] of outgoingPeers.entries()) {
@@ -994,21 +1021,27 @@
     }
   }
 
-  async function requestToJoinVoice() {
+  function requestToJoinVoice() {
     unlockBrowserAudioPlayback();
-    if (!activeLoggedUser) return alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından giriş yapmalısınız!");
-    const mic = await startLocalMicrophoneCapture();
-    if (!mic) return;
-
-    const userKey = activeLoggedUser.toLowerCase();
-    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kullanici: activeLoggedUser, durum: 'bekliyor', susturuldu: false, saat: getTimeNow() })
+    if (!activeLoggedUser) {
+      alert("Sese katılma isteği göndermek için önce sağ taraftaki sohbet alanından giriş yapmalısınız!");
+      return;
+    }
+    // Tıklama anında doğrudan mikrofon izni penceresini aç
+    requestMicImmediatelyFromGesture().then(async (mic) => {
+      if (!mic) return;
+      const userKey = activeLoggedUser.toLowerCase();
+      await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(userKey)}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kullanici: activeLoggedUser, durum: 'bekliyor', susturuldu: false, saat: getTimeNow() })
+      });
+      const btn = document.getElementById('btn-request-voice');
+      btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
+      btn.disabled = true;
+      const qBtn = document.getElementById('chat-quick-voice-btn');
+      if (qBtn) { qBtn.textContent = "⏳ ONAY BEKLİYOR"; qBtn.disabled = true; }
+      syncVoiceRoomState();
     });
-    const btn = document.getElementById('btn-request-voice');
-    btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
-    btn.disabled = true;
-    syncVoiceRoomState();
   }
 
   async function leaveVoiceRoom() {
@@ -1071,6 +1104,7 @@
         const myKey = activeLoggedUser.toLowerCase();
         const myRecord = data ? data[myKey] : null;
         const btn = document.getElementById('btn-request-voice');
+        const qBtn = document.getElementById('chat-quick-voice-btn');
         const liveBar = document.getElementById('user-voice-live-bar');
         const selfMuteBtn = document.getElementById('btn-self-mic-mute');
 
@@ -1079,13 +1113,16 @@
           btn.textContent = "🎙️ SESE KATILMA İSTEĞİ";
           btn.classList.remove('voice-active-btn');
           btn.disabled = false;
+          if (qBtn) { qBtn.textContent = "🎙️ SESE GEL"; qBtn.disabled = false; }
         } else if (myRecord.durum === 'bekliyor') {
           btn.textContent = "⏳ SES ONAYI BEKLENİYOR";
           btn.disabled = true;
+          if (qBtn) { qBtn.textContent = "⏳ ONAY BEKLİYOR"; qBtn.disabled = true; }
         } else if (myRecord.durum === 'onayli') {
           btn.textContent = "🎙️ SESTE";
           btn.classList.add('voice-active-btn');
           btn.disabled = true;
+          if (qBtn) { qBtn.textContent = "🎙️ SESTE"; qBtn.disabled = true; }
           liveBar.classList.add('active');
 
           const mutedByAdmin = Boolean(myRecord.susturuldu);
@@ -1149,7 +1186,7 @@
     });
   }
 
-  // EKONOMİK VERİ TAKVİMİ (UTC+3 İSTANBUL)
+  // EKONOMİK VERİ TAKVİMİ (TRADINGVIEW UTC+3 İLE EŞİTLENMİŞ — HIGH + MEDIUM ETKİ)
   let todayEconEvents = [], econCloseTimer = null;
   const buildIstanbulTimestamp = (h, m) => new Date(`${getTodayKeyIstanbul()}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00+03:00`).getTime();
   const formatIstanbulHHMM = (ts) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts));
@@ -1162,11 +1199,21 @@
       const data = await res.json();
       if (Array.isArray(data)) {
         data.forEach(ev => {
-          if (ev.impact === 'High' && ev.date) {
-            const rawTs = new Date(ev.date).getTime();
-            if (Number.isNaN(rawTs)) return;
-            const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(rawTs));
-            if (evDay === todayStr) events.push({ title: `${ev.country} — ${ev.title}`, timeStr: formatIstanbulHHMM(rawTs), timestamp: rawTs, forecast: ev.forecast || '-', previous: ev.previous || '-' });
+          // TradingView'deki 16:30 verileri dahil hem High hem Medium verileri al ve +1 saat (3600000 ms) offset ile TradingView UTC+3'e eşitle
+          if ((ev.impact === 'High' || ev.impact === 'Medium') && ev.date) {
+            const tvSyncedTs = new Date(ev.date).getTime() + 3600000;
+            if (Number.isNaN(tvSyncedTs)) return;
+            const evDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(tvSyncedTs));
+            if (evDay === todayStr) {
+              events.push({
+                title: `${ev.country} — ${ev.title}`,
+                timeStr: formatIstanbulHHMM(tvSyncedTs),
+                timestamp: tvSyncedTs,
+                impact: ev.impact,
+                forecast: ev.forecast || '-',
+                previous: ev.previous || '-'
+              });
+            }
           }
         });
       }
@@ -1180,7 +1227,7 @@
           const [hh, mm] = String(it.saat).split(':').map(Number);
           if (Number.isNaN(hh) || Number.isNaN(mm)) return;
           const ts = buildIstanbulTimestamp(hh, mm);
-          events.push({ title: it.baslik, timeStr: formatIstanbulHHMM(ts), timestamp: ts, forecast: 'Yüksek Etki', previous: '-' });
+          events.push({ title: it.baslik, timeStr: formatIstanbulHHMM(ts), timestamp: ts, impact: 'High', forecast: 'Özel Veri', previous: '-' });
         }
       });
     } catch (e) {}
@@ -1190,9 +1237,12 @@
     const listEl = document.getElementById('econ-events-list');
     document.getElementById('econ-btn-beacon').className = todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
     if (todayEconEvents.length === 0) {
-      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Bugün için yüksek etkili veri bulunamadı.</div></div>`;
+      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Bugün için önemli veri bulunamadı.</div></div>`;
     } else {
-      listEl.innerHTML = todayEconEvents.map(ev => `<div class="econ-item"><div class="econ-item-top"><span class="econ-time-badge">${ev.timeStr} (TR)</span><span style="color:#FF1E42;font-size:11px;font-weight:800;">● YÜKSEK ETKİ</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`).join('');
+      listEl.innerHTML = todayEconEvents.map(ev => {
+        const isHigh = ev.impact === 'High';
+        return `<div class="econ-item ${isHigh ? '' : 'med-impact'}"><div class="econ-item-top"><span class="econ-time-badge">${ev.timeStr} (TR)</span><span style="color:${isHigh ? '#FF1E42' : '#FACC15'};font-size:11px;font-weight:800;">● ${isHigh ? 'YÜKSEK ETKİ' : 'ORTA ETKİ'}</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`;
+      }).join('');
     }
     updateEconAlertsAndPin();
   }
@@ -1270,7 +1320,7 @@
     else { while (container.children.length > MAX_NEWS) container.removeChild(container.lastChild); }
   }
 
-  // YAYIN SES & TAM EKRAN
+  // YAYIN SES & TAM EKRAN (YAYINCI KENDİ SESİNİ DUYMAZ)
   let isStreamMuted = false, currentStreamVolume = 100;
   function applyStreamAudioState() {
     unlockBrowserAudioPlayback();
@@ -1281,27 +1331,48 @@
     muteBtn.textContent = eff === 0 ? "🔇 SESSİZ" : "🔊 SES AÇIK";
     muteBtn.classList.toggle('muted-active', eff === 0);
 
+    // Sese katılan izleyicilerin sesi her zaman dinlenir
     document.querySelectorAll('#webrtc-audio-elements-host audio').forEach(a => {
       a.volume = eff / 100;
       a.muted = (eff === 0);
       if (a.paused) a.play().catch(() => {});
     });
 
+    // Yayıncı/Admin kendi yayınını izlerken yankı olmaması için yayın iframe'ini sessiz tut
     const fr = document.querySelector('#stream-player-box iframe');
     if (fr && fr.contentWindow) {
+      const muteMainStream = isAdminAuthenticated ? true : (eff === 0);
       try {
-        fr.contentWindow.postMessage({ mute: eff === 0 }, '*');
-        fr.contentWindow.postMessage({ volume: eff / 100 }, '*');
-        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: eff === 0 ? 'mute' : 'unMute', args: [] }), '*');
-        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [eff] }), '*');
+        fr.contentWindow.postMessage({ mute: muteMainStream }, '*');
+        fr.contentWindow.postMessage({ volume: muteMainStream ? 0 : (eff / 100) }, '*');
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muteMainStream ? 'mute' : 'unMute', args: [] }), '*');
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [muteMainStream ? 0 : eff] }), '*');
       } catch (e) {}
     }
   }
   function toggleStreamMute() { isStreamMuted = !isStreamMuted; if (!isStreamMuted && currentStreamVolume === 0) currentStreamVolume = 80; applyStreamAudioState(); }
   function setStreamVolume(v) { currentStreamVolume = Number(v); isStreamMuted = currentStreamVolume === 0; applyStreamAudioState(); }
   function adjustStreamVolume(d) { setStreamVolume(Math.min(100, Math.max(0, (isStreamMuted ? 0 : currentStreamVolume) + d))); }
-  function reloadStreamPlayer() { currentActiveStreamKey = ""; fetchLiveStreamStatus(); }
+  function reloadStreamPlayer() { isDirectBroadcasterMode = false; currentActiveStreamKey = ""; fetchLiveStreamStatus(); }
   function toggleStreamFullscreen() { const w = document.getElementById('stream-player-wrapper'); if (!document.fullscreenElement) w.requestFullscreen?.(); else document.exitFullscreen?.(); }
+
+  // TEK YERDEN YAYIN AÇMA (OBS OLMADAN DOĞRUDAN SİTEDEN EKRAN + MİKROFON)
+  async function startDirectOnePlaceBroadcast() {
+    unlockBrowserAudioPlayback();
+    if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
+    isAdminAuthenticated = true;
+    isDirectBroadcasterMode = true;
+
+    await fetch(`${FIREBASE_URL}/canli_yayin.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ aktif: true, embedUrl: DEFAULT_VDO_VIEW_URL, guncelleme: getTimeNow() })
+    });
+
+    const box = document.getElementById('stream-player-box');
+    currentActiveStreamKey = "DIRECT_BROADCAST";
+    box.innerHTML = `<iframe src="${DIRECT_VDO_PUSH_URL}" allow="autoplay *; camera *; microphone *; fullscreen *; display-capture *" allowfullscreen></iframe>`;
+    document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
+  }
 
   // SOHBET & KULLANICI GİRİŞİ
   function initEmojiPicker() {
@@ -1342,13 +1413,13 @@
       activeLoggedUser = existing.kullaniciAdi || rawUser;
     }
     localStorage.setItem('dnz_logged_user', activeLoggedUser);
-    await syncAdminUsersList(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState();
+    await syncAdminUsersList(); currentActiveStreamKey = ""; fetchLiveStreamStatus(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState();
   }
   function logoutViewer() {
     if (activeLoggedUser) leaveVoiceRoom();
-    activeLoggedUser = null; isAdminAuthenticated = false; localStorage.removeItem('dnz_logged_user');
+    activeLoggedUser = null; isAdminAuthenticated = false; isDirectBroadcasterMode = false; localStorage.removeItem('dnz_logged_user');
     document.getElementById('admin-control-bar').classList.remove('open');
-    updateChatAuthUI(); syncVisitorPresenceAndStats();
+    updateChatAuthUI(); currentActiveStreamKey = ""; fetchLiveStreamStatus(); syncVisitorPresenceAndStats();
   }
   let lastSendTime = 0;
   async function submitViewerComment(e) {
@@ -1450,22 +1521,30 @@
   // ADMİN & CANLI YAYIN
   function toggleAdminBar() { document.getElementById('admin-control-bar').classList.toggle('open'); }
   document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); toggleAdminBar(); } if (e.key === 'Escape') forceCloseChartModal(); });
-  function loginAdminOnly() { unlockBrowserAudioPlayback(); if (document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!"); isAdminAuthenticated = true; fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState(); }
+  function loginAdminOnly() { unlockBrowserAudioPlayback(); if (document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!"); isAdminAuthenticated = true; currentActiveStreamKey = ""; fetchLiveStreamStatus(); fetchChatMessages(); syncVisitorPresenceAndStats(); syncVoiceRoomState(); }
   async function saveLiveStreamSettings(active) {
     unlockBrowserAudioPlayback();
     if (!isAdminAuthenticated && document.getElementById('admin-pass-input').value !== ADMIN_PASS) return alert("Hatalı şifre!");
     isAdminAuthenticated = true;
+    if (!active) isDirectBroadcasterMode = false;
     const raw = document.getElementById('stream-url-input').value.trim() || DEFAULT_VDO_VIEW_URL;
     await fetch(`${FIREBASE_URL}/canli_yayin.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktif: active, embedUrl: active ? raw : "", guncelleme: getTimeNow() }) });
     currentActiveStreamKey = ""; fetchLiveStreamStatus();
   }
   async function fetchLiveStreamStatus() {
+    if (isDirectBroadcasterMode) return;
     try {
       const res = await fetch(`${FIREBASE_URL}/canli_yayin.json`);
       const data = await res.json();
       const box = document.getElementById('stream-player-box'), bDot = document.getElementById('live-status-beacon'), nDot = document.getElementById('nav-live-dot');
       const isLive = !data || data.aktif !== false;
-      const targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
+      let targetUrl = (data && data.embedUrl) ? data.embedUrl : DEFAULT_VDO_VIEW_URL;
+
+      // Yayıncı/Admin kendi ekranında yayını açtıysa kendi sesini duymaması için &mute ekle
+      if (isLive && targetUrl && isAdminAuthenticated && !targetUrl.includes('&mute')) {
+        targetUrl += (targetUrl.includes('?') ? '&' : '?') + 'mute';
+      }
+
       if (isLive && targetUrl) {
         bDot.className = nDot.className = "steady-dot steady-green";
         if (currentActiveStreamKey !== targetUrl) {
@@ -1522,33 +1601,9 @@
     } catch (e) {}
   }
 
-  let liqView = {
-    visibleBars: 50,
-    rightOffsetBars: 0,
-    yPanRatio: 0,
-    yZoom: 1,
-    isDragging: false,
-    lastX: 0,
-    lastY: 0,
-    pinchDist: 0
-  };
-
-  function resetLiqCamera() {
-    liqView.visibleBars = 50;
-    liqView.rightOffsetBars = 0;
-    liqView.yPanRatio = 0;
-    liqView.yZoom = 1;
-    redrawCurrentLiqChart();
-  }
-
-  function resetLiqViewAndLoad() {
-    liqView.visibleBars = 50;
-    liqView.rightOffsetBars = 0;
-    liqView.yPanRatio = 0;
-    liqView.yZoom = 1;
-    loadAndDrawLiquidityChart();
-  }
-
+  let liqView = { visibleBars: 50, rightOffsetBars: 0, yPanRatio: 0, yZoom: 1, isDragging: false, lastX: 0, lastY: 0, pinchDist: 0 };
+  function resetLiqCamera() { liqView.visibleBars = 50; liqView.rightOffsetBars = 0; liqView.yPanRatio = 0; liqView.yZoom = 1; redrawCurrentLiqChart(); }
+  function resetLiqViewAndLoad() { liqView.visibleBars = 50; liqView.rightOffsetBars = 0; liqView.yPanRatio = 0; liqView.yZoom = 1; loadAndDrawLiquidityChart(); }
   function redrawCurrentLiqChart() {
     const sym = document.getElementById('liqmap-pair-select').value || 'BTCUSDT';
     const tf = document.getElementById('liqmap-tf-select').value || '15m';
@@ -1575,89 +1630,48 @@
       redrawCurrentLiqChart();
     }, { passive: false });
 
-    canvas.addEventListener('mousedown', (e) => {
-      liqView.isDragging = true;
-      liqView.lastX = e.clientX;
-      liqView.lastY = e.clientY;
-    });
-
+    canvas.addEventListener('mousedown', (e) => { liqView.isDragging = true; liqView.lastX = e.clientX; liqView.lastY = e.clientY; });
     window.addEventListener('mousemove', (e) => {
       if (!liqView.isDragging || !currentLiqCandles.length) return;
       const rect = canvas.getBoundingClientRect();
-      const dx = e.clientX - liqView.lastX;
-      const dy = e.clientY - liqView.lastY;
-      liqView.lastX = e.clientX;
-      liqView.lastY = e.clientY;
-
-      const chartW = Math.max(120, rect.width - 142);
-      const plotH = Math.max(80, rect.height - 34);
-      const barsPerPx = liqView.visibleBars / chartW;
-
-      liqView.rightOffsetBars += dx * barsPerPx;
+      const dx = e.clientX - liqView.lastX, dy = e.clientY - liqView.lastY;
+      liqView.lastX = e.clientX; liqView.lastY = e.clientY;
+      const chartW = Math.max(120, rect.width - 142), plotH = Math.max(80, rect.height - 34);
+      liqView.rightOffsetBars += dx * (liqView.visibleBars / chartW);
       const maxOffset = Math.max(0, currentLiqCandles.length - liqView.visibleBars);
       liqView.rightOffsetBars = Math.min(maxOffset, Math.max(-15, liqView.rightOffsetBars));
-
-      liqView.yPanRatio += (dy / plotH) / liqView.yZoom;
-      liqView.yPanRatio = Math.min(3, Math.max(-3, liqView.yPanRatio));
-
+      liqView.yPanRatio = Math.min(3, Math.max(-3, liqView.yPanRatio + (dy / plotH) / liqView.yZoom));
       redrawCurrentLiqChart();
     });
-
-    window.addEventListener('mouseup', () => {
-      liqView.isDragging = false;
-    });
-
-    canvas.addEventListener('dblclick', () => {
-      resetLiqCamera();
-    });
+    window.addEventListener('mouseup', () => { liqView.isDragging = false; });
+    canvas.addEventListener('dblclick', () => { resetLiqCamera(); });
 
     canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        liqView.isDragging = true;
-        liqView.lastX = e.touches[0].clientX;
-        liqView.lastY = e.touches[0].clientY;
-      } else if (e.touches.length === 2) {
-        liqView.isDragging = false;
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        liqView.pinchDist = Math.hypot(dx, dy);
-      }
+      if (e.touches.length === 1) { liqView.isDragging = true; liqView.lastX = e.touches[0].clientX; liqView.lastY = e.touches[0].clientY; }
+      else if (e.touches.length === 2) { liqView.isDragging = false; liqView.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
     }, { passive: false });
-
     canvas.addEventListener('touchmove', (e) => {
       e.preventDefault();
       if (!currentLiqCandles.length) return;
       const rect = canvas.getBoundingClientRect();
       if (e.touches.length === 1 && liqView.isDragging) {
-        const dx = e.touches[0].clientX - liqView.lastX;
-        const dy = e.touches[0].clientY - liqView.lastY;
-        liqView.lastX = e.touches[0].clientX;
-        liqView.lastY = e.touches[0].clientY;
-
-        const chartW = Math.max(120, rect.width - 142);
-        const plotH = Math.max(80, rect.height - 34);
+        const dx = e.touches[0].clientX - liqView.lastX, dy = e.touches[0].clientY - liqView.lastY;
+        liqView.lastX = e.touches[0].clientX; liqView.lastY = e.touches[0].clientY;
+        const chartW = Math.max(120, rect.width - 142), plotH = Math.max(80, rect.height - 34);
         liqView.rightOffsetBars += dx * (liqView.visibleBars / chartW);
         const maxOffset = Math.max(0, currentLiqCandles.length - liqView.visibleBars);
         liqView.rightOffsetBars = Math.min(maxOffset, Math.max(-15, liqView.rightOffsetBars));
-
-        liqView.yPanRatio += (dy / plotH) / liqView.yZoom;
-        liqView.yPanRatio = Math.min(3, Math.max(-3, liqView.yPanRatio));
+        liqView.yPanRatio = Math.min(3, Math.max(-3, liqView.yPanRatio + (dy / plotH) / liqView.yZoom));
         redrawCurrentLiqChart();
       } else if (e.touches.length === 2 && liqView.pinchDist > 0) {
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        const newDist = Math.hypot(dx, dy);
+        const newDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
         const ratio = liqView.pinchDist / newDist;
         liqView.pinchDist = newDist;
         liqView.visibleBars = Math.min(currentLiqCandles.length, Math.max(12, Math.round(liqView.visibleBars * ratio)));
         redrawCurrentLiqChart();
       }
     }, { passive: false });
-
-    canvas.addEventListener('touchend', () => {
-      liqView.isDragging = false;
-      liqView.pinchDist = 0;
-    });
+    canvas.addEventListener('touchend', () => { liqView.isDragging = false; liqView.pinchDist = 0; });
   }
 
   async function loadAndDrawLiquidityChart() {
@@ -1679,19 +1693,14 @@
     if (!canvas || !allCandles.length) return;
     const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    const W = rect.width, H = rect.height;
-    ctx.clearRect(0, 0, W, H);
+    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height; ctx.clearRect(0, 0, W, H);
 
     const total = allCandles.length;
     const visCount = Math.min(total, Math.max(12, liqView.visibleBars));
     const offset = Math.round(liqView.rightOffsetBars);
-    const rawEnd = total - offset;
-    const endIdx = Math.min(total, Math.max(1, rawEnd));
+    const endIdx = Math.min(total, Math.max(1, total - offset));
     const startIdx = Math.max(0, endIdx - visCount);
     const candles = allCandles.slice(startIdx, endIdx);
     if (!candles.length) return;
@@ -1705,19 +1714,13 @@
     const baseSpan = (maxP - minP) || (latestClose * 0.02);
     const midP = (maxP + minP) / 2 + (liqView.yPanRatio * baseSpan);
     const zoomedHalfSpan = (baseSpan * 1.16) / (2 * liqView.yZoom);
-    minP = midP - zoomedHalfSpan;
-    maxP = midP + zoomedHalfSpan;
+    minP = midP - zoomedHalfSpan; maxP = midP + zoomedHalfSpan;
 
-    const chartW = W - 142;
-    const plotH = H - 34;
+    const chartW = W - 142, plotH = H - 34;
     const priceToY = p => 22 + ((maxP - p) / (maxP - minP)) * plotH;
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const gy = 22 + (plotH / 4) * i;
-      ctx.beginPath(); ctx.moveTo(6, gy); ctx.lineTo(chartW, gy); ctx.stroke();
-    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) { const gy = 22 + (plotH / 4) * i; ctx.beginPath(); ctx.moveTo(6, gy); ctx.lineTo(chartW, gy); ctx.stroke(); }
 
     [
       { p: latestClose * 1.075, u: basePool * 2.35, s: true },
@@ -1729,25 +1732,17 @@
     ].forEach(cl => {
       const y = priceToY(cl.p);
       if (y < 20 || y > H - 10) return;
-      ctx.strokeStyle = cl.s ? '#FACC15' : '#FFF';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(chartW, y); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = cl.s ? '#FACC15' : '#FFF';
-      ctx.fillRect(chartW + 6, y - 7, 130, 14);
-      ctx.fillStyle = '#000';
-      ctx.font = 'bold 9.5px Segoe UI';
-      ctx.fillText(`${formatCompactUsd(cl.u)} (${formatPrice(cl.p)})`, chartW + 9, y + 3);
+      ctx.strokeStyle = cl.s ? '#FACC15' : '#FFF'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(chartW, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = cl.s ? '#FACC15' : '#FFF'; ctx.fillRect(chartW + 6, y - 7, 130, 14);
+      ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px Segoe UI'; ctx.fillText(`${formatCompactUsd(cl.u)} (${formatPrice(cl.p)})`, chartW + 9, y + 3);
     });
 
     const futurePadBars = Math.max(0, -offset);
-    const effectiveSlots = candles.length + futurePadBars;
-    const step = (chartW - 16) / effectiveSlots;
+    const step = (chartW - 16) / (candles.length + futurePadBars);
     const cw = Math.max(2, step * 0.65);
 
     candles.forEach((c, i) => {
-      const x = 10 + i * step;
-      const up = c.close >= c.open;
+      const x = 10 + i * step, up = c.close >= c.open;
       const yH = priceToY(c.high), yL = priceToY(c.low), yO = priceToY(c.open), yC = priceToY(c.close);
       if (yL < 18 || yH > H - 8) return;
       ctx.strokeStyle = ctx.fillStyle = up ? '#00E676' : '#FF1E42';
@@ -1757,19 +1752,12 @@
 
     const curY = priceToY(latestClose);
     if (curY >= 20 && curY <= H - 10) {
-      ctx.strokeStyle = 'rgba(250,204,21,0.55)';
-      ctx.setLineDash([2, 2]);
-      ctx.beginPath(); ctx.moveTo(6, curY); ctx.lineTo(chartW + 6, curY); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#00E676';
-      ctx.fillRect(chartW + 6, curY - 7, 130, 14);
-      ctx.fillStyle = '#000';
-      ctx.font = '900 9.5px Segoe UI';
-      ctx.fillText(`FİYAT: ${formatPrice(latestClose)}`, chartW + 9, curY + 3);
+      ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(6, curY); ctx.lineTo(chartW + 6, curY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#00E676'; ctx.fillRect(chartW + 6, curY - 7, 130, 14);
+      ctx.fillStyle = '#000'; ctx.font = '900 9.5px Segoe UI'; ctx.fillText(`FİYAT: ${formatPrice(latestClose)}`, chartW + 9, curY + 3);
     }
 
-    ctx.fillStyle = '#FACC15';
-    ctx.font = '800 11px Segoe UI';
+    ctx.fillStyle = '#FACC15'; ctx.font = '800 11px Segoe UI';
     ctx.fillText(`${symbol} • ${timeframe.toUpperCase()} (${visCount} MUM)`, 10, 14);
   }
 
