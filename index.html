@@ -203,7 +203,7 @@
   .result-reason { color: #FFF; font-size: 13px; line-height: 1.4; }
   .btn-next-round { margin-top: 10px; width: 100%; height: 44px; background: #FACC15; color: #000; border: 2px solid #FFF; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
-  /* 5. CANLI YAYIN + GÜVENLİ ADMİN PANELİ + SOHBET */
+  /* 5. CANLI YAYIN + ARKA PLAN KORUMALI YAYIN MOTORU + SOHBET */
   .live-stream-section { width: 100%; padding: 14px 10px 26px; background: #000; display: flex; flex-direction: column; gap: 12px; position: relative; }
   .live-section-banner { min-height: 54px; background: linear-gradient(90deg, #0a0800 0%, #1a1300 50%, #0a0800 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; animation: neonBorderPulse 2.3s infinite ease-in-out; }
   .live-section-title { color: #FACC15; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-align: center; }
@@ -509,7 +509,7 @@
   </div>
 </div>
 
-<!-- 5. CANLI YAYIN + GÜVENLİ ADMİN PANELİ + SOHBET -->
+<!-- 5. CANLI YAYIN + ARKA PLAN KORUMALI YAYIN MOTORU + SOHBET -->
 <div id="live-stream-anchor" class="live-stream-section">
   <div class="live-section-banner">
     <div class="live-section-title">
@@ -853,11 +853,63 @@
     cleanupAllPeerVoice();
   });
 
-  // TEK MOTOR PEERJS: HEM ANA YAYIN HEM SES ODASI (ÇİFT YÖNLÜ OTOMATİK YENİDEN BAĞLANMA)
+  // TEK MOTOR PEERJS: HEM ANA YAYIN HEM SES ODASI (ARKA PLAN KORUMALI + MİKROFON & SİSTEM SESİ MİKSERLİ)
   let peerClient = null, myPeerId = "", localMicStream = null, micPromise = null, isSelfMicMuted = false, micLevelTimer = null;
   let activeOutgoingVoiceCalls = new Map(), activeIncomingVoiceCalls = new Map();
   let isLocalScreenBroadcasting = false, localBroadcastCombinedStream = null, localScreenTrack = null, localBroadcasterMicTrack = null;
   let activeViewerVideoCalls = new Map(), currentBroadcasterPeerId = "", activeIncomingVideoCall = null;
+  let broadcastWakeLock = null, broadcastKeepAliveWorker = null, activeMixAudioCtx = null;
+
+  async function enableBackgroundBroadcastShield() {
+    try {
+      if ('wakeLock' in navigator && !broadcastWakeLock) {
+        broadcastWakeLock = await navigator.wakeLock.request('screen');
+        broadcastWakeLock.addEventListener('release', () => { broadcastWakeLock = null; });
+      }
+    } catch (e) {}
+
+    if (!broadcastKeepAliveWorker) {
+      const workerCode = `setInterval(() => { postMessage('tick'); }, 2500);`;
+      const blob = new Blob([workerCode], { type: 'application/javascript' });
+      broadcastKeepAliveWorker = new Worker(URL.createObjectURL(blob));
+      broadcastKeepAliveWorker.onmessage = () => {
+        if (isLocalScreenBroadcasting) {
+          if (activeMixAudioCtx && activeMixAudioCtx.state === 'suspended') {
+            activeMixAudioCtx.resume().catch(() => {});
+          }
+          pushBroadcastToAllActiveViewers();
+        }
+      };
+    }
+  }
+
+  function disableBackgroundBroadcastShield() {
+    if (broadcastWakeLock) {
+      try { broadcastWakeLock.release(); } catch (e) {}
+      broadcastWakeLock = null;
+    }
+    if (broadcastKeepAliveWorker) {
+      try { broadcastKeepAliveWorker.terminate(); } catch (e) {}
+      broadcastKeepAliveWorker = null;
+    }
+    if (activeMixAudioCtx) {
+      try { activeMixAudioCtx.close(); } catch (e) {}
+      activeMixAudioCtx = null;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (isLocalScreenBroadcasting) {
+      if (activeMixAudioCtx && activeMixAudioCtx.state === 'suspended') {
+        activeMixAudioCtx.resume().catch(() => {});
+      }
+      const prevVid = document.getElementById('local-host-preview-video');
+      if (prevVid && prevVid.paused) prevVid.play().catch(() => {});
+      if (!document.hidden && !broadcastWakeLock && 'wakeLock' in navigator) {
+        navigator.wakeLock.request('screen').then(wl => { broadcastWakeLock = wl; }).catch(() => {});
+      }
+    }
+  });
 
   function initPeerVoiceNode() {
     if (peerClient || typeof Peer === 'undefined') return;
@@ -882,7 +934,6 @@
       }
     });
 
-    // İzleyicilerden gelen "görüntüyü tekrar gönder" isteklerini karşıla
     peerClient.on('connection', (conn) => {
       conn.on('data', (msg) => {
         if (msg && msg.type === 'request_video' && isLocalScreenBroadcasting && localBroadcastCombinedStream) {
@@ -983,19 +1034,58 @@
     }
 
     try {
-      const micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+      const micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false
+      });
       localBroadcasterMicTrack = micStream.getAudioTracks()[0];
 
       const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 20, max: 24 } },
-        audio: true
+        video: {
+          displaySurface: "monitor",
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          frameRate: { ideal: 20, max: 24 }
+        },
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        selfBrowserSurface: "include",
+        systemAudio: "include"
       });
       localScreenTrack = displayStream.getVideoTracks()[0];
+      if (localScreenTrack && 'contentHint' in localScreenTrack) {
+        localScreenTrack.contentHint = 'detail';
+      }
       localScreenTrack.onended = () => stopAllBroadcasts();
 
-      localBroadcastCombinedStream = new MediaStream([localScreenTrack, localBroadcasterMicTrack]);
+      activeMixAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const mixDest = activeMixAudioCtx.createMediaStreamDestination();
+
+      // Arka planda AudioContext'in uyumasını önleyen canlı tutucu osilatör
+      const silentOsc = activeMixAudioCtx.createOscillator();
+      const silentGain = activeMixAudioCtx.createGain();
+      silentGain.gain.value = 0.0001;
+      silentOsc.connect(silentGain);
+      silentGain.connect(mixDest);
+      silentOsc.start();
+
+      const micSource = activeMixAudioCtx.createMediaStreamSource(new MediaStream([localBroadcasterMicTrack]));
+      micSource.connect(mixDest);
+
+      const sysAudioTracks = displayStream.getAudioTracks();
+      if (sysAudioTracks.length > 0) {
+        const sysSource = activeMixAudioCtx.createMediaStreamSource(new MediaStream([sysAudioTracks[0]]));
+        const sysGain = activeMixAudioCtx.createGain();
+        sysGain.gain.value = 0.75;
+        sysSource.connect(sysGain);
+        sysGain.connect(mixDest);
+      }
+
+      const mixedAudioTrack = mixDest.stream.getAudioTracks()[0];
+      localBroadcastCombinedStream = new MediaStream([localScreenTrack, mixedAudioTrack]);
       isLocalScreenBroadcasting = true;
       isAdminAuthenticated = true;
+
+      await enableBackgroundBroadcastShield();
 
       const box = document.getElementById('stream-player-box');
       currentActiveStreamKey = "PEERJS_LOCAL_HOST";
@@ -1014,10 +1104,11 @@
       }
 
       const btn = document.getElementById('btn-direct-broadcast');
-      if (btn) btn.textContent = "🟢 YAYIN AKTİF (EKRAN+SES)";
+      if (btn) btn.textContent = sysAudioTracks.length > 0 ? "🟢 YAYIN AKTİF (EKRAN + MİK + SİSTEM SESİ)" : "🟡 YAYIN AKTİF (SİSTEM SESİ İŞARETLENMEDİ)";
       document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
       pushBroadcastToAllActiveViewers();
     } catch (err) {
+      disableBackgroundBroadcastShield();
       alert("Yayın başlatılamadı: Ekran ve mikrofon izni vermelisiniz.");
     }
   }
@@ -1058,6 +1149,8 @@
     const tokenHash = await ensureAdminWriteToken();
     if (!tokenHash) return;
     isLocalScreenBroadcasting = false;
+    disableBackgroundBroadcastShield();
+
     if (localScreenTrack) { try { localScreenTrack.stop(); } catch (e) {} localScreenTrack = null; }
     if (localBroadcasterMicTrack) { try { localBroadcasterMicTrack.stop(); } catch (e) {} localBroadcasterMicTrack = null; }
     localBroadcastCombinedStream = null;
@@ -1572,7 +1665,7 @@
   }
   function toggleStreamFullscreen() { const w = document.getElementById('stream-player-wrapper'); if (!document.fullscreenElement) w.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
-  // SOHBET & SHA-256 ŞİFRELİ KULLANICI GİRİŞİ
+  // SOHBET & SHA-256 ŞİFRELİ KULLANICI GİRİŞİ (ESKİ ÜYE UYUMLU)
   function initEmojiPicker() {
     const p = document.getElementById('emoji-picker-box');
     p.innerHTML = EMOJI_LIST.map(em => `<button type="button" class="emoji-item-btn" onclick="document.getElementById('viewer-msg-input').value+='${em}';document.getElementById('viewer-msg-input').focus();">${em}</button>`).join('');
