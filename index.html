@@ -1907,20 +1907,54 @@
     } catch (e) {}
   }
 
-  (async () => {
-    updateFlipClock(); setInterval(updateFlipClock, 1000);
+  (function bootDashboard() {
+    updateFlipClock();
+    setInterval(updateFlipClock, 1000);
     initEmojiPicker();
     initPeerVoiceNode();
+
     activeLoggedUser = localStorage.getItem('dnz_logged_user') || null;
-    await syncAdminUsersList(); updateChatAuthUI();
-    await registerTotalVisitOnce(); await syncVisitorPresenceAndStats(); setInterval(syncVisitorPresenceAndStats, 5000);
-    await syncVoiceRoomState(); setInterval(syncVoiceRoomState, 2500);
-    await loadEconomicCalendar(); setInterval(updateEconAlertsAndPin, 1000); setInterval(loadEconomicCalendar, 600000);
-    await updateTop50Pairs(); await loadAndDrawLiquidityChart(); startNewGameRound();
-    await loadAllTurkishNews(); pushNextNewsCard(); setTimeout(pushNextNewsCard, 600); setTimeout(pushNextNewsCard, 1200); setTimeout(pushNextNewsCard, 1800);
-    fetchBotSignals(); fetchFiboSignals(); fetchLiveStreamStatus(); fetchChatMessages();
-    setInterval(loadAndDrawLiquidityChart, 12000); setInterval(pushNextNewsCard, 5000);
-    setInterval(fetchBotSignals, 2000); setInterval(fetchFiboSignals, 2500); setInterval(fetchLiveStreamStatus, 5000); setInterval(fetchChatMessages, 2500);
+
+    // 1. Tüm panelleri birbirini bekletmeden (paralel) anında başlat
+    syncAdminUsersList().then(() => {
+      updateChatAuthUI();
+      fetchChatMessages();
+    });
+
+    registerTotalVisitOnce().then(() => syncVisitorPresenceAndStats());
+    setInterval(syncVisitorPresenceAndStats, 5000);
+
+    syncVoiceRoomState();
+    setInterval(syncVoiceRoomState, 2500);
+
+    // Likidite Haritası (beklemeden hemen çiz)
+    updateTop50Pairs().finally(() => loadAndDrawLiquidityChart());
+    setInterval(loadAndDrawLiquidityChart, 12000);
+
+    // Kripto Son Dakika Haberleri
+    loadAllTurkishNews().then(() => {
+      pushNextNewsCard();
+      setTimeout(pushNextNewsCard, 400);
+      setTimeout(pushNextNewsCard, 800);
+      setTimeout(pushNextNewsCard, 1200);
+    });
+    setInterval(pushNextNewsCard, 5000);
+
+    // Fibonacci & Kesişim Sinyal Botu & Canlı Yayın
+    fetchBotSignals();
+    fetchFiboSignals();
+    fetchLiveStreamStatus();
+    setInterval(fetchBotSignals, 2500);
+    setInterval(fetchFiboSignals, 3000);
+    setInterval(fetchLiveStreamStatus, 5000);
+    setInterval(fetchChatMessages, 2500);
+
+    // Ekonomik Takvim & Trader Oyunu (arka planda bağımsız yüklenir, diğerlerini kilitlemez)
+    loadEconomicCalendar();
+    setInterval(updateEconAlertsAndPin, 1000);
+    setInterval(loadEconomicCalendar, 600000);
+
+    startNewGameRound();
   })();
 </script>
 </body>
