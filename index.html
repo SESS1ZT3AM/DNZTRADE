@@ -1633,50 +1633,63 @@
     return [];
   }
 
-  async function loadEconomicCalendar() {
+async function loadEconomicCalendar() {
     const todayStr = getTodayKeyIstanbul();
-    let events = await fetchCoinGlassCalendarEvents();
-    if (events.length === 0) {
-      events = await fetchTradingViewCalendarEvents();
-    }
-    if (events.length === 0) {
-      events = await fetchFallbackCalendarEvents();
-    }
+    const startMs = new Date(`${todayStr}T00:00:00+03:00`).getTime();
+    const endMs = startMs + (ECON_LOOKAHEAD_DAYS * 86400000) - 1;
 
-try {
-      const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json?t=${Date.now()}`);
+    const collected = [];
+    const seenDedupeKeys = new Set();
+
+    try {
+      // Dış proxy beklemeden doğrudan kendi Firebase veritabanından milisaniyede çek
+      const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json?t=${Date.now()}`, { cache: 'no-store' });
       const fbData = await fbRes.json();
-      if (fbData) {
+
+      if (fbData && typeof fbData === 'object') {
         Object.values(fbData).forEach(it => {
-          if (it && it.tarih && it.saat && it.baslik) {
-            let ts = Number(it.ts_ms);
-            if (!ts || Number.isNaN(ts)) {
-              const [hh, mm] = String(it.saat).split(':').map(Number);
-              if (Number.isNaN(hh) || Number.isNaN(mm)) return;
-              ts = buildIstanbulTimestamp(hh, mm, it.tarih);
-            }
-            if (ts < startMs || ts > endMs) return;
-            addUniqueEvents([{
-              title: it.baslik,
-              timeStr: it.saat || formatIstanbulHHMM(ts),
-              dateStr: it.tarihKisa || formatIstanbulShortDate(ts),
-              dayKey: getIstanbulDayKey(ts),
-              timestamp: ts,
-              impact: it.etki || 'Low',
-              forecast: it.beklenti != null && String(it.beklenti).trim() !== '' ? String(it.beklenti) : '-',
-              previous: it.onceki != null && String(it.onceki).trim() !== '' ? String(it.onceki) : '-'
-            }]);
-          }
+          if (!it || !it.tarih || !it.saat || !it.baslik) return;
+
+          const cleanDate = String(it.tarih).trim();
+          const cleanTime = String(it.saat).trim().slice(0, 5);
+          const [hh, mm] = cleanTime.split(':').map(Number);
+          if (Number.isNaN(hh) || Number.isNaN(mm)) return;
+
+          // Saat dilimi kaymasını önlemek için doğrudan +03:00 İstanbul damgası üret
+          const ts = new Date(`${cleanDate}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00+03:00`).getTime();
+          if (Number.isNaN(ts) || ts < startMs || ts > endMs) return;
+
+          const cleanTitle = String(it.baslik).trim();
+          const dedupeKey = `${cleanDate}|${cleanTime}|${cleanTitle.toLowerCase().replace(/\s+/g, ' ')}`;
+          if (seenDedupeKeys.has(dedupeKey)) return;
+          seenDedupeKeys.add(dedupeKey);
+
+          const [, monthPart, dayPart] = cleanDate.split('-');
+          const shortDate = (dayPart && monthPart) ? `${dayPart}.${monthPart}` : cleanDate;
+
+          collected.push({
+            title: cleanTitle,
+            timeStr: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+            dateStr: shortDate,
+            dayKey: cleanDate,
+            timestamp: ts,
+            impact: it.etki || 'Low',
+            forecast: (it.beklenti != null && String(it.beklenti).trim() !== '') ? String(it.beklenti) : '-',
+            previous: (it.onceki != null && String(it.onceki).trim() !== '') ? String(it.onceki) : '-'
+          });
         });
       }
     } catch (e) {}
 
-    events.sort((a, b) => a.timestamp - b.timestamp);
-    todayEconEvents = events;
+    collected.sort((a, b) => a.timestamp - b.timestamp);
+    todayEconEvents = collected;
+
     const listEl = document.getElementById('econ-events-list');
-    document.getElementById('econ-btn-beacon').className = todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
+    document.getElementById('econ-btn-beacon').className =
+      todayEconEvents.some(e => e.timestamp > Date.now() - 900000) ? "beacon beacon-red" : "beacon beacon-yellow";
+
     if (todayEconEvents.length === 0) {
-      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Bugün için veri bulunamadı.</div></div>`;
+      listEl.innerHTML = `<div class="econ-item"><div class="white-bold" style="font-size:12.5px;">Önümüzdeki 10 gün için veri bulunamadı.</div></div>`;
     } else {
       listEl.innerHTML = todayEconEvents.map(ev => {
         const isHigh = ev.impact === 'High';
@@ -1684,7 +1697,7 @@ try {
         const cls = isHigh ? '' : (isMed ? 'med-impact' : 'low-impact');
         const col = isHigh ? '#FF1E42' : (isMed ? '#FACC15' : '#AAAAAA');
         const lbl = isHigh ? 'YÜKSEK ETKİ' : (isMed ? 'ORTA ETKİ' : 'DÜŞÜK ETKİ');
-        return `<div class="econ-item ${cls}"><div class="econ-item-top"><span class="econ-time-badge">${ev.timeStr} (TR)</span><span style="color:${col};font-size:11px;font-weight:800;">● ${lbl}</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`;
+        return `<div class="econ-item ${cls}"><div class="econ-item-top"><span class="econ-time-badge">${ev.dateStr} • ${ev.timeStr} (TR)</span><span style="color:${col};font-size:11px;font-weight:800;">● ${lbl}</span></div><div class="white-bold" style="font-size:12.5px;">${escapeHtml(ev.title)}</div><div style="color:#AAA;font-size:11px;margin-top:2px;">Beklenti: ${escapeHtml(ev.forecast)} | Önceki: ${escapeHtml(ev.previous)}</div></div>`;
       }).join('');
     }
     updateEconAlertsAndPin();
