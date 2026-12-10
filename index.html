@@ -737,9 +737,32 @@
 
   async function loginAdminWithToken() {
     unlockBrowserAudioPlayback();
-    const tokenHash = await ensureAdminWriteToken();
-    if (!tokenHash) return;
+    const rawPass = document.getElementById('admin-pass-input').value.trim();
+    if (!rawPass) return alert("Admin Yetki Anahtarını yazın!");
+
+    const tokenHash = await computeSha256Hex(rawPass);
+
+    // Gerçek yazma yetkisini Firebase üzerinde test et
+    const testRes = await fetch(`${FIREBASE_URL}/admin_kullanicilar/_auth_check.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _tokenHash: tokenHash, t: Date.now() })
+    });
+
+    if (!testRes.ok) {
+      verifiedAdminTokenHash = "";
+      sessionStorage.removeItem('dnz_admin_token_hash');
+      return alert("Hatalı Admin Yetki Anahtarı! Firebase'deki admin_token_hash ile uyuşmadı.");
+    }
+
+    // Test kaydını temizle
+    fetch(`${FIREBASE_URL}/admin_kullanicilar/_auth_check.json`, { method: 'DELETE' }).catch(() => {});
+
+    verifiedAdminTokenHash = tokenHash;
+    sessionStorage.setItem('dnz_admin_token_hash', tokenHash);
     isAdminAuthenticated = true;
+
+    alert("Admin doğrulandı! Yayın ve yönetim yetkileri açıldı.");
     currentActiveStreamKey = "";
     fetchLiveStreamStatus();
     fetchChatMessages();
