@@ -376,28 +376,53 @@
   .modal-img-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .modal-bottom-info { width: 100%; max-width: 1450px; display: flex; justify-content: space-around; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #FFF; }
 
-  /* TRADINGVIEW ANALİZ STÜDYOSU MODALI */
+/* TRADINGVIEW ANALİZ STÜDYOSU MODALI */
   html.tv-modal-locked, body.tv-modal-locked {
     overflow: hidden !important;
-    position: fixed !important;
-    width: 100% !important;
     height: 100% !important;
     overscroll-behavior: none !important;
   }
   .tv-studio-modal {
     display: none;
     position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100dvh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
     z-index: 10000;
     background: #000;
     padding: 8px;
     flex-direction: column;
     gap: 6px;
     overflow: hidden;
-    overscroll-behavior: none;
-    touch-action: none;
+    overscroll-behavior: contain;
+  }
+  .tv-studio-modal.active { display: flex; }
+  .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tv-quick-pairs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tv-sym-chip { background: #0d0d0d; border: 1px solid #FACC15; color: #FFF; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .tv-sym-chip:hover, .tv-sym-chip.active { background: #FACC15; color: #000; }
+  .tv-custom-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 4px 8px; border-radius: 6px; font-size: 12px; width: 135px; outline: none; text-transform: uppercase; }
+  .tv-studio-body {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 2px solid #FACC15;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b0e11;
+    position: relative;
+    touch-action: manipulation;
+  }
+  #tv-advanced-chart-container,
+  #tv-advanced-chart-container iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    display: block !important;
+    touch-action: manipulation !important;
   }
   .tv-studio-modal.active { display: flex; }
   .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -836,7 +861,7 @@
     });
   });
 
- // TRADINGVIEW ANALİZ PANELİ KONTROLÜ
+// TRADINGVIEW ANALİZ PANELİ KONTROLÜ
   let tvScriptLoaded = false, currentTvSymbol = "BINANCE:BTCUSDT.P", tvSavedScrollY = 0;
 
   function openTradingViewStudio(initialSymbol) {
@@ -844,7 +869,6 @@
     tvSavedScrollY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('tv-modal-locked');
     document.body.classList.add('tv-modal-locked');
-    document.body.style.top = `-${tvSavedScrollY}px`;
     document.getElementById('tv-studio-modal').classList.add('active');
     renderTradingViewWidget(currentTvSymbol);
   }
@@ -853,7 +877,6 @@
     document.getElementById('tv-studio-modal').classList.remove('active');
     document.documentElement.classList.remove('tv-modal-locked');
     document.body.classList.remove('tv-modal-locked');
-    document.body.style.top = '';
     window.scrollTo(0, tvSavedScrollY);
   }
 
@@ -896,6 +919,8 @@
           details: false,
           hotlist: false,
           calendar: false,
+          enabled_features: ["move_logo_to_main_pane"],
+          disabled_features: isMobile ? ["header_compare", "header_screenshot", "volume_force_overlay"] : [],
           container_id: "tv-advanced-chart-container"
         });
       }
