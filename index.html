@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
@@ -408,7 +408,30 @@
   .tv-studio-body { flex: 1; width: 100%; min-height: 0; border: 2px solid #FACC15; border-radius: 10px; overflow: hidden; background: #0b0e11; touch-action: none; }
   #tv-advanced-chart-container { width: 100%; height: 100%; }
 
-  @media (max-width: 900px) {
+@media (max-width: 900px) {
+    .master-screen { height: auto; min-height: 100vh; padding: 8px; gap: 10px; }
+    .top-brand-bar { height: auto; flex-direction: column; padding: 10px; gap: 10px; }
+    .brand-logo-square { width: 82px; height: 82px; }
+    .brand-center-column { width: 100%; gap: 8px; }
+    .brand-marquee-zone { width: 100%; height: 38px; }
+    .brand-marquee-item { font-size: 21px; letter-spacing: 2px; padding-right: 80px; }
+    .social-buttons-row { height: auto; gap: 6px; padding-top: 8px; }
+    .social-btn, .visitor-stats-pill { padding: 5px 9px; font-size: 11px; }
+    .top-right-widget-col { width: 100%; max-width: 260px; gap: 8px; }
+    .econ-popover { right: auto; left: 50%; transform: translateX(-50%); width: 92vw; }
+    .middle-three-row, .bottom-split-row, .game-arena, .stream-and-chat-grid { flex-direction: column; flex: none; height: auto; }
+    .neon-box { min-height: 300px; }
+    .liqmap-canvas-wrap { min-height: 240px; }
+    .edu-video-frame { min-height: 200px; }
+    .bottom-half { min-height: 340px; }
+    .maintenance-blink-text { font-size: clamp(22px, 6vw, 32px); width: 82%; letter-spacing: 2px; }
+    .fibo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 155px); overflow-y: auto; }
+    .game-chart-panel { height: 260px; flex: none; }
+    .game-decision-panel, .chat-box-container { min-width: 0; width: 100%; }
+    .stream-player-wrapper { height: 320px; flex: none; }
+    .chat-box-container { height: 370px !important; max-height: 370px !important; flex: none; overflow: hidden; }
+    .chat-messages-list { max-height: 230px; overflow-y: auto; }
+
     .tv-studio-modal { padding: 4px; gap: 4px; }
     .tv-studio-topbar { padding: 5px 7px; border-width: 1.5px; border-radius: 8px; flex-wrap: nowrap; overflow-x: auto; gap: 5px; }
     .tv-studio-topbar .modal-title { display: none; }
