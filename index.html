@@ -1,3 +1,15 @@
+İki istediğin de doğrudan uygulanabilir. Hem eğitim yayını ekranı güncellendi hem de Fibonacci Temas Terminali başlığının soluna **TradingView tam özellikli interaktif grafik analiz paneli** (`📊 GRAFİKTE ANALİZ ET`) eklendi.
+
+### Neler Değişti?
+
+* **1. Eğitim Yayını Durum Ekranı:** Özel eğitim yayını aktifken izinli olmayan kullanıcılar artık "Yayın Kapalı" yerine özel mavi neon temalı **`🎓 ŞU AN ÖZEL EĞİTİM YAYININDA`** ve **"D.A Concept seçilmiş öğrencilerle canlı eğitim oturumu gerçekleştiriyor"** mesajını görecek.
+* **2. Siteden Çıkmadan TradingView Analiz Paneli:** **FİBONACCİ TEMAS TERMİNALİ** başlığının hemen soluna **`📊 GRAFİKTE ANALİZ ET`** butonu eklendi. Tıklandığında sayfa içi tam ekran modal açılır; içinde parite arama (`BINANCE:BTCUSDT`, `FX:XAUUSD`, `NASDAQ:NDX` vb.), tüm çizim araçları (Fibonacci düzeltmesi, trend çizgisi, yatay ışın, dikdörtgen, fırça, yazı), indikatör ekleme (MACD, RSI, EMA, Fisher vb.) ve zaman dilimi değiştirme özellikleri yer alır. *(Not: TradingView widget'ı için `<meta http-equiv="Content-Security-Policy">` etiketine `[https://s3.tradingview.com](https://s3.tradingview.com)` ve `https://*.tradingview.com` izinleri de eklendi).*
+
+---
+
+### `index.html` Tam ve Eksiksiz Son Hali
+
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,7 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com; media-src 'self' blob: mediastream:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <style>
@@ -124,10 +136,12 @@
   .beacon-green { background: #00FF66; box-shadow: 0 0 8px #00FF66; animation: strobeFlash .65s infinite alternate; }
   .beacon-red { background: #FF1E42; box-shadow: 0 0 8px #FF1E42; animation: strobeFlash .55s infinite alternate; }
   .beacon-yellow { background: #FACC15; box-shadow: 0 0 10px #FACC15; animation: strobeFlash .8s infinite alternate; }
+  .beacon-blue { background: #38BDF8; box-shadow: 0 0 10px #38BDF8; animation: strobeFlash .75s infinite alternate; }
   @keyframes strobeFlash { 0% { opacity: 1; transform: scale(1.2); } 100% { opacity: .2; transform: scale(.8); } }
   .steady-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; flex-shrink: 0; }
   .steady-green { background: #00FF66; box-shadow: 0 0 8px #00FF66; }
   .steady-red { background: #FF1E42; box-shadow: 0 0 8px #FF1E42; }
+  .steady-blue { background: #38BDF8; box-shadow: 0 0 8px #38BDF8; }
 
   .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 6px; }
   .yellow-text { color: #FACC15; font-weight: 800; font-size: 12.5px; }
@@ -150,8 +164,28 @@
 
   .bottom-split-row { flex: 1.12; display: flex; flex-direction: row; gap: 12px; min-height: 0; }
   .bottom-half { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 7px 9px; box-shadow: 0 0 14px rgba(250,204,21,.4); position: relative; }
-  .half-header-bar { height: 34px; flex-shrink: 0; background: linear-gradient(90deg, #0a0800 0%, #181200 50%, #0a0800 100%); border: 1.5px solid #FACC15; border-radius: 7px; padding: 0 12px; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; animation: neonBorderPulse 2.4s infinite ease-in-out; }
-  .half-header-title { color: #FACC15; font-size: 15px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; animation: neonBlinkGlow 2.4s infinite ease-in-out; }
+  .half-header-bar { height: 34px; flex-shrink: 0; background: linear-gradient(90deg, #0a0800 0%, #181200 50%, #0a0800 100%); border: 1.5px solid #FACC15; border-radius: 7px; padding: 0 10px; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; animation: neonBorderPulse 2.4s infinite ease-in-out; }
+  .half-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .half-header-title { color: #FACC15; font-size: 15px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; animation: neonBlinkGlow 2.4s infinite ease-in-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .btn-tv-analyze {
+    position: relative;
+    z-index: 30;
+    background: linear-gradient(180deg, #FACC15 0%, #eab308 100%);
+    color: #000;
+    border: 1.5px solid #FFF;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.75);
+    transition: transform .15s ease, box-shadow .15s ease;
+    flex-shrink: 0;
+  }
+  .btn-tv-analyze:hover { transform: scale(1.04); box-shadow: 0 0 16px #FACC15; background: #FFF; color: #000; }
 
   .terminal-maintenance-overlay {
     position: absolute;
@@ -294,7 +328,9 @@
   .volume-pct { color: #FFF; font-size: 11px; font-weight: 800; min-width: 32px; }
 
   .stream-offline-screen { width: 100%; height: 100%; background: radial-gradient(circle at center, #161100 0%, #050505 80%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+  .stream-edu-active-screen { width: 100%; height: 100%; background: radial-gradient(circle at center, #062133 0%, #03080d 82%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
   .offline-title { color: #FACC15; font-size: 24px; font-weight: 900; letter-spacing: 2px; }
+  .edu-active-title { color: #38BDF8; font-size: 24px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
   .offline-sub { color: #FFF; font-size: 15px; max-width: 540px; line-height: 1.5; opacity: .92; }
 
   .chat-box-container { flex: 1; height: 100%; max-height: 100%; background: #050505; border: 2px solid #FACC15; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 320px; position: relative; overflow: hidden; }
@@ -351,6 +387,17 @@
   .modal-img-frame { flex: 1; width: 100%; max-width: 1450px; min-height: 0; background: #080808; border: 2.5px solid #FACC15; border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; }
   .modal-img-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .modal-bottom-info { width: 100%; max-width: 1450px; display: flex; justify-content: space-around; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #FFF; }
+
+  /* TRADINGVIEW ANALİZ STÜDYOSU MODALI */
+  .tv-studio-modal { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.96); padding: 10px; flex-direction: column; gap: 8px; }
+  .tv-studio-modal.active { display: flex; }
+  .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .tv-quick-pairs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tv-sym-chip { background: #0d0d0d; border: 1px solid #FACC15; color: #FFF; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .tv-sym-chip:hover, .tv-sym-chip.active { background: #FACC15; color: #000; }
+  .tv-custom-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 4px 9px; border-radius: 6px; font-size: 12px; width: 145px; outline: none; text-transform: uppercase; }
+  .tv-studio-body { flex: 1; width: 100%; min-height: 0; border: 2px solid #FACC15; border-radius: 10px; overflow: hidden; background: #0b0e11; }
+  #tv-advanced-chart-container { width: 100%; height: 100%; }
 
   @media (max-width: 900px) {
     .master-screen { height: auto; min-height: 100vh; padding: 8px; gap: 10px; }
@@ -504,7 +551,13 @@
       <div id="fibo-maintenance-overlay" class="terminal-maintenance-overlay active">
         <div class="maintenance-blink-text">BAKIM ÇALIŞMASINDA</div>
       </div>
-      <div class="half-header-bar"><div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div><span class="badge">TOP 50 + BTC/ETH</span></div>
+      <div class="half-header-bar">
+        <div class="half-header-left">
+          <button type="button" class="btn-tv-analyze" onclick="openTradingViewStudio()">📊 GRAFİKTE ANALİZ ET</button>
+          <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
+        </div>
+        <span class="badge">TOP 50 + BTC/ETH</span>
+      </div>
       <div class="fibo-wrapper">
         <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" disabled>
           <span class="nav-arrow">◀</span><span class="nav-label">GERİYE<br>GİT</span><span id="fibo-offset-badge" class="nav-counter">CANLI</span>
@@ -693,6 +746,31 @@
   <div id="modal-chart-levels" class="modal-bottom-info" onclick="event.stopPropagation()"></div>
 </div>
 
+<!-- TRADINGVIEW DETAYLI ANALİZ PANELİ -->
+<div id="tv-studio-modal" class="tv-studio-modal">
+  <div class="tv-studio-topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="modal-title" style="font-size:16px;">📊 D.A CONCEPT • CANLI ANALİZ TERMİNALİ</span>
+      <div class="tv-quick-pairs">
+        <button type="button" class="tv-sym-chip active" onclick="loadTvSymbol('BINANCE:BTCUSDT.P', this)">BTCUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('BINANCE:ETHUSDT.P', this)">ETHUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('BINANCE:SOLUSDT.P', this)">SOLUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('OANDA:XAUUSD', this)">XAUUSD (ONS)</button>
+        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('CAPITALCOM:US100', this)">US100</button>
+        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('CAPITALCOM:DE40', this)">DE40</button>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <input type="text" id="tv-custom-symbol-input" class="tv-custom-input" placeholder="Örn: BINANCE:AVAXUSDT" onkeydown="if(event.key==='Enter')applyCustomTvSymbol()">
+        <button type="button" class="admin-btn-start" style="padding:5px 10px;" onclick="applyCustomTvSymbol()">AÇ</button>
+      </div>
+    </div>
+    <button type="button" class="modal-close-btn" onclick="closeTradingViewStudio()">SİTEYE DÖN ✕</button>
+  </div>
+  <div class="tv-studio-body">
+    <div id="tv-advanced-chart-container"></div>
+  </div>
+</div>
+
 <script>
   const TERMINAL_MAINTENANCE_MODE = true;
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
@@ -739,6 +817,73 @@
       el.classList.toggle('active', TERMINAL_MAINTENANCE_MODE);
     });
   });
+
+  // TRADINGVIEW ANALİZ PANELİ KONTROLÜ
+  let tvScriptLoaded = false, currentTvSymbol = "BINANCE:BTCUSDT.P";
+
+  function openTradingViewStudio(initialSymbol) {
+    if (initialSymbol) currentTvSymbol = initialSymbol;
+    document.getElementById('tv-studio-modal').classList.add('active');
+    renderTradingViewWidget(currentTvSymbol);
+  }
+
+  function closeTradingViewStudio() {
+    document.getElementById('tv-studio-modal').classList.remove('active');
+  }
+
+  function loadTvSymbol(sym, btnEl) {
+    currentTvSymbol = sym;
+    document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderTradingViewWidget(sym);
+  }
+
+  function applyCustomTvSymbol() {
+    const raw = document.getElementById('tv-custom-symbol-input').value.trim().toUpperCase();
+    if (!raw) return;
+    const formatted = raw.includes(':') ? raw : `BINANCE:${raw}`;
+    document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
+    currentTvSymbol = formatted;
+    renderTradingViewWidget(formatted);
+  }
+
+  function renderTradingViewWidget(symbol) {
+    const container = document.getElementById('tv-advanced-chart-container');
+    if (!container) return;
+    const mountWidget = () => {
+      container.innerHTML = '';
+      if (typeof TradingView !== 'undefined') {
+        new TradingView.widget({
+          autosize: true,
+          symbol: symbol,
+          interval: "15",
+          timezone: "Europe/Istanbul",
+          theme: "dark",
+          style: "1",
+          locale: "tr",
+          enable_publishing: false,
+          withdateranges: true,
+          hide_side_toolbar: false,
+          allow_symbol_change: true,
+          save_image: true,
+          details: true,
+          hotlist: true,
+          calendar: false,
+          container_id: "tv-advanced-chart-container"
+        });
+      }
+    };
+
+    if (tvScriptLoaded && typeof TradingView !== 'undefined') {
+      mountWidget();
+      return;
+    }
+    const sc = document.createElement('script');
+    sc.src = "https://s3.tradingview.com/tv.js";
+    sc.async = true;
+    sc.onload = () => { tvScriptLoaded = true; mountWidget(); };
+    document.head.appendChild(sc);
+  }
 
   let top50Map = new Map(), newsQueue = [], seenNewsTitles = new Set();
   let fiboHistory = [], seenFiboKeys = new Set(), fiboBackOffset = 0, currentLiqCandles = [];
@@ -1315,11 +1460,12 @@
       if (mode === 'EDU') {
         if (eduBtn) eduBtn.textContent = "🟢 EĞİTİM YAYINI AKTİF (SADECE SEÇİLİLER)";
         if (pubBtn) pubBtn.textContent = "🖥️ TOPLU YAYIN AÇ";
+        document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-blue";
       } else {
         if (pubBtn) pubBtn.textContent = "🟢 TOPLU YAYIN AKTİF";
         if (eduBtn) eduBtn.textContent = "🎓 EĞİTİM YAYINI AÇ";
+        document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
       }
-      document.getElementById('live-status-beacon').className = document.getElementById('nav-live-dot').className = "steady-dot steady-green";
       pushBroadcastToAllActiveViewers();
     } catch (err) {
       disableBackgroundBroadcastShield();
@@ -2102,7 +2248,10 @@
   }
 
   function toggleAdminBar() { document.getElementById('admin-control-bar').classList.toggle('open'); }
-  document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); toggleAdminBar(); } if (e.key === 'Escape') forceCloseChartModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); toggleAdminBar(); }
+    if (e.key === 'Escape') { forceCloseChartModal(); closeTradingViewStudio(); }
+  });
   async function saveLiveStreamSettings(active) {
     unlockBrowserAudioPlayback();
     const tokenHash = await ensureAdminWriteToken();
@@ -2128,7 +2277,7 @@
         await syncEduAllowedUsers();
       }
 
-      if (!data || data.aktif === false || (isEduRestricted && !isCurrentViewerAllowedForEdu())) {
+      if (!data || data.aktif === false) {
         bDot.className = nDot.className = "steady-dot steady-red";
         if (activeIncomingVideoCall) {
           try { activeIncomingVideoCall.close(); } catch (e) {}
@@ -2141,7 +2290,20 @@
         return;
       }
 
-      bDot.className = nDot.className = "steady-dot steady-green";
+      if (isEduRestricted && !isCurrentViewerAllowedForEdu()) {
+        bDot.className = nDot.className = "steady-dot steady-blue";
+        if (activeIncomingVideoCall) {
+          try { activeIncomingVideoCall.close(); } catch (e) {}
+          activeIncomingVideoCall = null;
+        }
+        if (currentActiveStreamKey !== "EDU_LOCKED") {
+          currentActiveStreamKey = "EDU_LOCKED";
+          box.innerHTML = `<div class="stream-edu-active-screen"><span class="beacon beacon-blue" style="width:16px;height:16px;"></span><div class="edu-active-title">🎓 ŞU AN ÖZEL EĞİTİM YAYININDA</div><div class="offline-sub">D.A Concept seçilmiş öğrencilerle canlı eğitim oturumu gerçekleştiriyor. Genel yayın açıldığında ekran otomatik aktifleşecektir.</div></div>`;
+        }
+        return;
+      }
+
+      bDot.className = nDot.className = isEduRestricted ? "steady-dot steady-blue" : "steady-dot steady-green";
       if (data.mod === "PEERJS" || data.embedUrl === "PEERJS_CANLI") {
         currentBroadcasterPeerId = data.broadcasterPeerId || "";
         const existingVid = document.getElementById('live-broadcast-video');
@@ -2150,7 +2312,7 @@
         if (!isVideoHealthy) {
           if (currentActiveStreamKey !== "PEERJS_" + currentBroadcasterPeerId) {
             currentActiveStreamKey = "PEERJS_" + currentBroadcasterPeerId;
-            box.innerHTML = `<div class="stream-offline-screen"><span class="beacon beacon-green" style="width:14px;height:14px;"></span><div class="offline-title">${isEduRestricted ? '🎓 ÖZEL EĞİTİM YAYININA BAĞLANIYOR...' : 'CANLI YAYIN BAĞLANIYOR...'}</div><div class="offline-sub">Yayıncı ekranı ve sesi doğrudan aktarılıyor</div></div>`;
+            box.innerHTML = `<div class="stream-offline-screen"><span class="beacon ${isEduRestricted ? 'beacon-blue' : 'beacon-green'}" style="width:14px;height:14px;"></span><div class="offline-title">${isEduRestricted ? '🎓 ÖZEL EĞİTİM YAYININA BAĞLANIYOR...' : 'CANLI YAYIN BAĞLANIYOR...'}</div><div class="offline-sub">Yayıncı ekranı ve sesi doğrudan aktarılıyor</div></div>`;
           }
           if (currentBroadcasterPeerId) {
             requestVideoFromBroadcaster(currentBroadcasterPeerId);
