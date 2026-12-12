@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com; media-src 'self' blob: mediastream:;">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <style>
@@ -71,37 +71,10 @@
   .econ-popover.open { display: block; }
   .econ-pop-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(250,204,21,.35); }
   .econ-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
-  .econ-item {
-    flex-shrink: 0;
-    background: #101010;
-    border: 1px solid rgba(250,204,21,.45);
-    border-left: 3.5px solid #888888;
-    border-radius: 7px;
-    padding: 7px 10px;
-    position: relative;
-    overflow: hidden;
-  }
-  .econ-item.high-impact {
-    border: 1.5px solid #FF1E42;
-    border-left: 4px solid #FF1E42;
-    background: linear-gradient(110deg, #140206 0%, #450511 25%, #ff1e4255 50%, #450511 75%, #140206 100%);
-    background-size: 200% 100%;
-    animation: slidingRedNeon 2.4s linear infinite;
-    box-shadow: 0 0 13px rgba(255, 30, 66, 0.5), inset 0 0 8px rgba(255, 30, 66, 0.28);
-  }
-  .econ-item.med-impact {
-    border: 1.5px solid #FACC15;
-    border-left: 4px solid #FACC15;
-    background: linear-gradient(110deg, #141000 0%, #423400 25%, #facc154d 50%, #423400 75%, #141000 100%);
-    background-size: 200% 100%;
-    animation: slidingYellowNeon 3s linear infinite;
-    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45), inset 0 0 8px rgba(250, 204, 21, 0.24);
-  }
-  .econ-item.low-impact {
-    background: #101010;
-    border: 1px solid rgba(255,255,255,.18);
-    border-left: 3.5px solid #888888;
-  }
+  .econ-item { flex-shrink: 0; background: #101010; border: 1px solid rgba(250,204,21,.45); border-left: 3.5px solid #888888; border-radius: 7px; padding: 7px 10px; position: relative; overflow: hidden; }
+  .econ-item.high-impact { border: 1.5px solid #FF1E42; border-left: 4px solid #FF1E42; background: linear-gradient(110deg, #140206 0%, #450511 25%, #ff1e4255 50%, #450511 75%, #140206 100%); background-size: 200% 100%; animation: slidingRedNeon 2.4s linear infinite; box-shadow: 0 0 13px rgba(255, 30, 66, 0.5), inset 0 0 8px rgba(255, 30, 66, 0.28); }
+  .econ-item.med-impact { border: 1.5px solid #FACC15; border-left: 4px solid #FACC15; background: linear-gradient(110deg, #141000 0%, #423400 25%, #facc154d 50%, #423400 75%, #141000 100%); background-size: 200% 100%; animation: slidingYellowNeon 3s linear infinite; box-shadow: 0 0 12px rgba(250, 204, 21, 0.45), inset 0 0 8px rgba(250, 204, 21, 0.24); }
+  .econ-item.low-impact { background: #101010; border: 1px solid rgba(255,255,255,.18); border-left: 3.5px solid #888888; }
   .econ-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .econ-time-badge { background: #FACC15; color: #000; font-weight: 900; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
 
@@ -156,54 +129,12 @@
   .half-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .half-header-title { color: #FACC15; font-size: 15px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; animation: neonBlinkGlow 2.4s infinite ease-in-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .btn-tv-analyze {
-    position: relative;
-    z-index: 30;
-    background: linear-gradient(180deg, #FACC15 0%, #eab308 100%);
-    color: #000;
-    border: 1.5px solid #FFF;
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .5px;
-    cursor: pointer;
-    white-space: nowrap;
-    box-shadow: 0 0 10px rgba(250, 204, 21, 0.75);
-    transition: transform .15s ease, box-shadow .15s ease;
-    flex-shrink: 0;
-  }
+  .btn-tv-analyze { position: relative; z-index: 30; background: linear-gradient(180deg, #FACC15 0%, #eab308 100%); color: #000; border: 1.5px solid #FFF; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 900; letter-spacing: .5px; cursor: pointer; white-space: nowrap; box-shadow: 0 0 10px rgba(250, 204, 21, 0.75); transition: transform .15s ease, box-shadow .15s ease; flex-shrink: 0; }
   .btn-tv-analyze:hover { transform: scale(1.04); box-shadow: 0 0 16px #FACC15; background: #FFF; color: #000; }
 
-  .terminal-maintenance-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 25;
-    pointer-events: none;
-    background: transparent;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-  }
+  .terminal-maintenance-overlay { position: absolute; inset: 0; z-index: 25; pointer-events: none; background: transparent; display: none; align-items: center; justify-content: center; text-align: center; padding: 12px; }
   .terminal-maintenance-overlay.active { display: flex; }
-  .maintenance-blink-text {
-    color: #FACC15;
-    font-size: clamp(28px, 3.6vw, 48px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    line-height: 1.08;
-    width: 68%;
-    max-width: 92%;
-    padding: 12px 18px;
-    border-radius: 14px;
-    border: 2.5px solid rgba(250, 204, 21, 0.9);
-    background: rgba(5, 5, 5, 0.28);
-    -webkit-text-stroke: 1px #000000;
-    animation: maintenanceNeonPulse 1.1s infinite alternate;
-  }
+  .maintenance-blink-text { color: #FACC15; font-size: clamp(28px, 3.6vw, 48px); font-weight: 900; letter-spacing: 3px; text-transform: uppercase; line-height: 1.08; width: 68%; max-width: 92%; padding: 12px 18px; border-radius: 14px; border: 2.5px solid rgba(250, 204, 21, 0.9); background: rgba(5, 5, 5, 0.28); -webkit-text-stroke: 1px #000000; animation: maintenanceNeonPulse 1.1s infinite alternate; }
   @keyframes maintenanceNeonPulse {
     0% { opacity: 1; transform: scale(1.04); text-shadow: 0 0 12px #FACC15, 0 0 26px #FACC15, 0 0 42px #FFFFFF; box-shadow: 0 0 22px rgba(250, 204, 21, 0.85); }
     100% { opacity: 0.22; transform: scale(0.96); text-shadow: 0 0 4px rgba(250, 204, 21, 0.35); box-shadow: 0 0 5px rgba(250, 204, 21, 0.2); }
@@ -269,7 +200,13 @@
   .admin-btn-direct { background: #00E676; color: #000; border: 1.5px solid #FFF; padding: 7px 12px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
   .admin-btn-edu { background: #38BDF8; color: #000; border: 1.5px solid #FFF; padding: 7px 12px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
   .admin-btn-users { background: #161200; color: #FACC15; border: 1.5px solid #FACC15; padding: 7px 11px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .admin-btn-ban { background: #991b1b; color: #FFF; border: 1.5px solid #FF1E42; padding: 7px 11px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; }
   .admin-btn-stop { background: #FF1E42; color: #FFF; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
+
+  .banned-users-panel { display: none; width: 100%; background: #1a0408; border: 1.5px solid #FF1E42; border-radius: 8px; padding: 9px 12px; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .banned-users-panel.open { display: flex; }
+  .banned-user-chip { background: #2b070e; border: 1px solid #FF1E42; color: #FFF; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .banned-user-unban { background: #00E676; color: #000; border: none; border-radius: 4px; padding: 1px 6px; font-size: 10.5px; font-weight: 900; cursor: pointer; }
 
   .edu-whitelist-panel { display: none; width: 100%; background: #07131a; border: 1.5px solid #38BDF8; border-radius: 8px; padding: 9px 12px; flex-direction: column; gap: 8px; margin-top: 4px; }
   .edu-whitelist-panel.open { display: flex; }
@@ -326,27 +263,17 @@
   .chat-messages-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; -webkit-overflow-scrolling: touch; }
   .chat-msg-item { flex-shrink: 0; background: #0c0c0c; border: 1px solid rgba(250,204,21,.4); border-left: 3px solid #FACC15; border-radius: 6px; padding: 6px 9px; word-break: break-word; }
   @keyframes chatMsgFlash5s {
-    0%, 100% {
-      border-color: #FACC15;
-      border-left-color: #FFF;
-      background: #241c00;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), inset 0 0 10px rgba(250, 204, 21, 0.45);
-    }
-    50% {
-      border-color: rgba(250, 204, 21, 0.35);
-      border-left-color: #FACC15;
-      background: #0c0c0c;
-      box-shadow: none;
-    }
+    0%, 100% { border-color: #FACC15; border-left-color: #FFF; background: #241c00; box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), inset 0 0 10px rgba(250, 204, 21, 0.45); }
+    50% { border-color: rgba(250, 204, 21, 0.35); border-left-color: #FACC15; background: #0c0c0c; box-shadow: none; }
   }
-  .chat-msg-item.new-msg-flash {
-    animation: chatMsgFlash5s 0.625s ease-in-out 8;
-  }
+  .chat-msg-item.new-msg-flash { animation: chatMsgFlash5s 0.625s ease-in-out 8; }
   .chat-msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
   .chat-author { color: #FACC15; font-weight: 800; font-size: 12.5px; }
   .admin-role-tag { background: #FF1E42; color: #FFF; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
   .chat-time { color: #AAA; font-size: 10.5px; }
   .chat-del-btn { background: #FF1E42; color: #FFF; border: none; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
+  .chat-ban-btn { background: #7f1d1d; color: #FACC15; border: 1px solid #FF1E42; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 5px; }
+  .chat-ban-btn:hover { background: #FF1E42; color: #FFF; }
   .chat-text { color: #FFF; font-size: 13px; line-height: 1.3; }
 
   .chat-auth-box { flex-shrink: 0; margin-top: 8px; padding: 9px; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; }
@@ -376,64 +303,25 @@
   .modal-img-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .modal-bottom-info { width: 100%; max-width: 1450px; display: flex; justify-content: space-around; background: #0d0a00; border: 1.5px solid #FACC15; border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #FFF; }
 
-/* TRADINGVIEW ANALİZ STÜDYOSU MODALI */
-  html.tv-modal-locked, body.tv-modal-locked {
-    overflow: hidden !important;
-    height: 100% !important;
-    overscroll-behavior: none !important;
-  }
-  .tv-studio-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
-    background: #000;
-    padding: 8px;
-    flex-direction: column;
-    gap: 6px;
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
+  /* ÖZEL MOBİL DOKUNMATİK GRAFİK ANALİZ STÜDYOSU */
+  html.tv-modal-locked, body.tv-modal-locked { overflow: hidden !important; height: 100% !important; overscroll-behavior: none !important; }
+  .tv-studio-modal { display: none; position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 10000; background: #000; padding: 6px; flex-direction: column; gap: 5px; overflow: hidden; overscroll-behavior: none; }
   .tv-studio-modal.active { display: flex; }
-  .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .tv-quick-pairs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tv-sym-chip { background: #0d0d0d; border: 1px solid #FACC15; color: #FFF; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 1.5px solid #FACC15; border-radius: 9px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; }
+  .tv-quick-pairs { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+  .tv-sym-chip { background: #0d0d0d; border: 1px solid #FACC15; color: #FFF; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .tv-sym-chip:hover, .tv-sym-chip.active { background: #FACC15; color: #000; }
-  .tv-custom-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 4px 8px; border-radius: 6px; font-size: 12px; width: 135px; outline: none; text-transform: uppercase; }
-  .tv-studio-body {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    border: 2px solid #FACC15;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #0b0e11;
-    position: relative;
-    touch-action: manipulation;
-  }
-  #tv-advanced-chart-container,
-  #tv-advanced-chart-container iframe {
-    width: 100% !important;
-    height: 100% !important;
-    border: none !important;
-    display: block !important;
-    touch-action: manipulation !important;
-  }
-  .tv-studio-modal.active { display: flex; }
-  .tv-studio-topbar { flex-shrink: 0; background: linear-gradient(90deg, #0d0a00 0%, #1c1500 50%, #0d0a00 100%); border: 2px solid #FACC15; border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .tv-quick-pairs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tv-sym-chip { background: #0d0d0d; border: 1px solid #FACC15; color: #FFF; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-  .tv-sym-chip:hover, .tv-sym-chip.active { background: #FACC15; color: #000; }
-  .tv-custom-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 4px 8px; border-radius: 6px; font-size: 12px; width: 135px; outline: none; text-transform: uppercase; }
-  .tv-studio-body { flex: 1; width: 100%; min-height: 0; border: 2px solid #FACC15; border-radius: 10px; overflow: hidden; background: #0b0e11; touch-action: none; }
-  #tv-advanced-chart-container { width: 100%; height: 100%; }
+  .tv-custom-input { background: #050505; border: 1.5px solid #FACC15; color: #FFF; padding: 5px 7px; border-radius: 6px; font-size: 11.5px; width: 105px; outline: none; text-transform: uppercase; flex-shrink: 0; }
+  .dnz-draw-toolbar { flex-shrink: 0; background: #080808; border: 1.5px solid rgba(250,204,21,.6); border-radius: 9px; padding: 5px 8px; display: flex; align-items: center; gap: 5px; overflow-x: auto; }
+  .dnz-tool-btn { background: #111; border: 1px solid #444; color: #FFF; padding: 6px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; }
+  .dnz-tool-btn.active { background: #FACC15; color: #000; border-color: #FFF; box-shadow: 0 0 10px rgba(250,204,21,.65); }
+  .dnz-tool-btn.magnet-on { background: #042f2e; color: #2dd4bf; border-color: #2dd4bf; }
+  .dnz-tool-btn.danger-btn { border-color: #FF1E42; color: #FF1E42; }
+  .tv-studio-body { flex: 1; width: 100%; min-height: 0; border: 1.5px solid #FACC15; border-radius: 9px; overflow: hidden; background: #06080b; position: relative; }
+  #dnz-pro-chart-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .dnz-chart-hud { position: absolute; top: 8px; left: 10px; pointer-events: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 800; background: rgba(0,0,0,.68); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(250,204,21,.35); }
 
-@media (max-width: 900px) {
+  @media (max-width: 900px) {
     .master-screen { height: auto; min-height: 100vh; padding: 8px; gap: 10px; }
     .top-brand-bar { height: auto; flex-direction: column; padding: 10px; gap: 10px; }
     .brand-logo-square { width: 82px; height: 82px; }
@@ -458,12 +346,7 @@
     .chat-messages-list { max-height: 230px; overflow-y: auto; }
 
     .tv-studio-modal { padding: 4px; gap: 4px; }
-    .tv-studio-topbar { padding: 5px 7px; border-width: 1.5px; border-radius: 8px; flex-wrap: nowrap; overflow-x: auto; gap: 5px; }
-    .tv-studio-topbar .modal-title { display: none; }
-    .tv-quick-pairs { flex-wrap: nowrap; gap: 4px; }
-    .tv-sym-chip { padding: 4px 7px; font-size: 10.5px; }
-    .tv-custom-input { width: 92px; font-size: 11px; padding: 4px 6px; }
-    .tv-studio-topbar .modal-close-btn { padding: 4px 9px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+    .tv-studio-topbar { padding: 5px 7px; border-width: 1.5px; border-radius: 8px; }
     .tv-studio-body { border-width: 1.5px; border-radius: 8px; }
   }
 </style>
@@ -671,6 +554,7 @@
     <button type="button" id="btn-direct-broadcast" class="admin-btn-direct" onclick="startDirectPeerBroadcast('PUBLIC')">🖥️ TOPLU YAYIN AÇ</button>
     <button type="button" id="btn-edu-broadcast" class="admin-btn-edu" onclick="startDirectPeerBroadcast('EDU')">🎓 EĞİTİM YAYINI AÇ</button>
     <button type="button" class="admin-btn-users" onclick="toggleEduWhitelistPanel()">👥 KULLANICI SEÇ (<span id="edu-allowed-count">0</span>)</button>
+    <button type="button" class="admin-btn-ban" onclick="toggleBannedUsersPanel()">🚫 ENGELLİLER (<span id="banned-users-count">0</span>)</button>
     <input type="text" id="grant-admin-username" class="admin-input" placeholder="Admin Yapılacak Üye" style="width:150px;" autocomplete="off">
     <button type="button" class="admin-btn-start" onclick="grantAdminToUser()">ADMİN VER</button>
     <input type="text" id="stream-url-input" class="admin-input" value="PEERJS_CANLI" style="flex:1; min-width:120px;" autocomplete="off">
@@ -679,6 +563,15 @@
     <input type="text" id="custom-econ-title" class="admin-input" placeholder="Özel Veri Adı" style="width:125px;" autocomplete="off">
     <input type="time" id="custom-econ-time" class="admin-input" style="width:95px;">
     <button type="button" class="admin-btn-start" onclick="addCustomEconEvent()">VERİ EKLE</button>
+
+    <div id="banned-users-panel" class="banned-users-panel">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="color:#FF1E42;font-size:12px;font-weight:900;">🚫 ENGELLENEN KULLANICILAR:</span>
+        <input type="text" id="ban-username-input" class="admin-input" placeholder="Engellenecek Kullanıcı Adı" style="width:185px;border-color:#FF1E42;" autocomplete="off">
+        <button type="button" class="admin-btn-ban" onclick="banUserByName(document.getElementById('ban-username-input').value)">🚫 ENGELLE</button>
+      </div>
+      <div id="banned-users-chips" class="edu-whitelist-chips"></div>
+    </div>
 
     <div id="edu-whitelist-panel" class="edu-whitelist-panel">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -789,28 +682,44 @@
   <div id="modal-chart-levels" class="modal-bottom-info" onclick="event.stopPropagation()"></div>
 </div>
 
-<!-- TRADINGVIEW DETAYLI ANALİZ PANELİ -->
+<!-- D.A CONCEPT MOBİL DOKUNMATİK ANALİZ TERMİNALİ -->
 <div id="tv-studio-modal" class="tv-studio-modal">
   <div class="tv-studio-topbar">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="modal-title" style="font-size:16px;">📊 D.A CONCEPT • CANLI ANALİZ TERMİNALİ</span>
-      <div class="tv-quick-pairs">
-        <button type="button" class="tv-sym-chip active" onclick="loadTvSymbol('BINANCE:BTCUSDT.P', this)">BTCUSDT</button>
-        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('BINANCE:ETHUSDT.P', this)">ETHUSDT</button>
-        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('BINANCE:SOLUSDT.P', this)">SOLUSDT</button>
-        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('OANDA:XAUUSD', this)">XAUUSD (ONS)</button>
-        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('CAPITALCOM:US100', this)">US100</button>
-        <button type="button" class="tv-sym-chip" onclick="loadTvSymbol('CAPITALCOM:DE40', this)">DE40</button>
-      </div>
-      <div style="display:flex;gap:5px;align-items:center;">
-        <input type="text" id="tv-custom-symbol-input" class="tv-custom-input" placeholder="Örn: BINANCE:AVAXUSDT" onkeydown="if(event.key==='Enter')applyCustomTvSymbol()">
-        <button type="button" class="admin-btn-start" style="padding:5px 10px;" onclick="applyCustomTvSymbol()">AÇ</button>
-      </div>
+    <div class="tv-quick-pairs">
+      <button type="button" class="tv-sym-chip active" onclick="loadDnzChartSymbol('BTCUSDT', this)">BTC</button>
+      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('ETHUSDT', this)">ETH</button>
+      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('SOLUSDT', this)">SOL</button>
+      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('BNBUSDT', this)">BNB</button>
+      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('XRPUSDT', this)">XRP</button>
+      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('AVAXUSDT', this)">AVAX</button>
+      <input type="text" id="tv-custom-symbol-input" class="tv-custom-input" placeholder="PARİTE..." onkeydown="if(event.key==='Enter')applyCustomTvSymbol()">
+      <button type="button" class="admin-btn-start" style="padding:5px 9px;" onclick="applyCustomTvSymbol()">AÇ</button>
+      <select id="dnz-chart-tf" class="pair-select" style="padding:5px 7px;" onchange="changeDnzChartTf(this.value)">
+        <option value="5m">5M</option>
+        <option value="15m" selected>15M</option>
+        <option value="1h">1S</option>
+        <option value="4h">4S</option>
+      </select>
     </div>
-    <button type="button" class="modal-close-btn" onclick="closeTradingViewStudio()">SİTEYE DÖN ✕</button>
+    <button type="button" class="modal-close-btn" style="padding:5px 11px;font-size:12px;" onclick="closeTradingViewStudio()">KAPAT ✕</button>
   </div>
+
+  <div class="dnz-draw-toolbar">
+    <button type="button" id="tool-pan" class="dnz-tool-btn active" onclick="setDnzDrawTool('pan')">✋ KAYDIR</button>
+    <button type="button" id="tool-fibo" class="dnz-tool-btn" onclick="setDnzDrawTool('fibo')">📐 FİBO ÇEK</button>
+    <button type="button" id="tool-trend" class="dnz-tool-btn" onclick="setDnzDrawTool('trend')">📏 TREND</button>
+    <button type="button" id="tool-hline" class="dnz-tool-btn" onclick="setDnzDrawTool('hline')">➖ YATAY</button>
+    <button type="button" id="tool-long" class="dnz-tool-btn" onclick="setDnzDrawTool('long')">🟢 LONG</button>
+    <button type="button" id="tool-short" class="dnz-tool-btn" onclick="setDnzDrawTool('short')">🔴 SHORT</button>
+    <button type="button" id="tool-magnet" class="dnz-tool-btn magnet-on" onclick="toggleDnzMagnet()">🧲 MIKNATIS: AÇIK</button>
+    <button type="button" class="dnz-tool-btn" onclick="undoDnzDrawing()">↩ GERİ AL</button>
+    <button type="button" class="dnz-tool-btn danger-btn" onclick="clearDnzDrawings()">🗑️ TEMİZLE</button>
+    <button type="button" class="dnz-tool-btn" onclick="resetDnzChartCamera()">↺ SIFIRLA</button>
+  </div>
+
   <div class="tv-studio-body">
-    <div id="tv-advanced-chart-container"></div>
+    <div id="dnz-chart-hud" class="dnz-chart-hud">Yükleniyor...</div>
+    <canvas id="dnz-pro-chart-canvas"></canvas>
   </div>
 </div>
 
@@ -861,79 +770,464 @@
     });
   });
 
-// TRADINGVIEW ANALİZ PANELİ KONTROLÜ
-  let tvScriptLoaded = false, currentTvSymbol = "BINANCE:BTCUSDT.P", tvSavedScrollY = 0;
+  // D.A CONCEPT ÖZEL DOKUNMATİK GRAFİK & ÇİZİM MOTORU
+  let tvSavedScrollY = 0;
+  let dnzChartState = {
+    symbol: "BTCUSDT",
+    tf: "15m",
+    candles: [],
+    visibleBars: 65,
+    rightOffset: 3,
+    yZoom: 1,
+    yPan: 0,
+    tool: "pan",
+    magnet: true,
+    drawings: [],
+    activeDraft: null,
+    selectedDrawingIdx: -1,
+    dragHandle: null,
+    isPanning: false,
+    lastTouchX: 0,
+    lastTouchY: 0,
+    pinchDist: 0,
+    refreshTimer: null,
+    bound: false
+  };
 
   function openTradingViewStudio(initialSymbol) {
-    if (initialSymbol) currentTvSymbol = initialSymbol;
+    if (initialSymbol) {
+      dnzChartState.symbol = initialSymbol.replace(/^.*:/, '').replace(/\.P$/, '');
+    }
     tvSavedScrollY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('tv-modal-locked');
     document.body.classList.add('tv-modal-locked');
     document.getElementById('tv-studio-modal').classList.add('active');
-    renderTradingViewWidget(currentTvSymbol);
+    initDnzChartEvents();
+    fetchAndRenderDnzChart(true);
+    if (dnzChartState.refreshTimer) clearInterval(dnzChartState.refreshTimer);
+    dnzChartState.refreshTimer = setInterval(() => fetchAndRenderDnzChart(false), 4000);
   }
 
   function closeTradingViewStudio() {
     document.getElementById('tv-studio-modal').classList.remove('active');
     document.documentElement.classList.remove('tv-modal-locked');
     document.body.classList.remove('tv-modal-locked');
+    if (dnzChartState.refreshTimer) { clearInterval(dnzChartState.refreshTimer); dnzChartState.refreshTimer = null; }
     window.scrollTo(0, tvSavedScrollY);
   }
 
-  function loadTvSymbol(sym, btnEl) {
-    currentTvSymbol = sym;
+  function loadDnzChartSymbol(sym, btnEl) {
+    dnzChartState.symbol = sym;
+    dnzChartState.drawings = [];
+    dnzChartState.activeDraft = null;
     document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    renderTradingViewWidget(sym);
+    fetchAndRenderDnzChart(true);
   }
 
   function applyCustomTvSymbol() {
     const raw = document.getElementById('tv-custom-symbol-input').value.trim().toUpperCase();
     if (!raw) return;
-    const formatted = raw.includes(':') ? raw : `BINANCE:${raw}`;
+    const clean = raw.replace(/^.*:/, '').replace(/\.P$/, '');
+    dnzChartState.symbol = clean.endsWith('USDT') ? clean : `${clean}USDT`;
+    dnzChartState.drawings = [];
     document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
-    currentTvSymbol = formatted;
-    renderTradingViewWidget(formatted);
+    fetchAndRenderDnzChart(true);
   }
 
-  function renderTradingViewWidget(symbol) {
-    const container = document.getElementById('tv-advanced-chart-container');
-    if (!container) return;
-    const isMobile = window.innerWidth <= 900;
-    const mountWidget = () => {
-      container.innerHTML = '';
-      if (typeof TradingView !== 'undefined') {
-        new TradingView.widget({
-          autosize: true,
-          symbol: symbol,
-          interval: "15",
-          timezone: "Europe/Istanbul",
-          theme: "dark",
-          style: "1",
-          locale: "tr",
-          enable_publishing: false,
-          withdateranges: !isMobile,
-          hide_side_toolbar: false,
-          allow_symbol_change: true,
-          save_image: true,
-          details: false,
-          hotlist: false,
-          calendar: false,
-          enabled_features: ["move_logo_to_main_pane"],
-          disabled_features: isMobile ? ["header_compare", "header_screenshot", "volume_force_overlay"] : [],
-          container_id: "tv-advanced-chart-container"
+  function changeDnzChartTf(tf) {
+    dnzChartState.tf = tf;
+    fetchAndRenderDnzChart(true);
+  }
+
+  function setDnzDrawTool(toolName) {
+    dnzChartState.tool = toolName;
+    dnzChartState.activeDraft = null;
+    ['pan', 'fibo', 'trend', 'hline', 'long', 'short'].forEach(t => {
+      const el = document.getElementById('tool-' + t);
+      if (el) el.classList.toggle('active', t === toolName);
+    });
+    renderDnzProChart();
+  }
+
+  function toggleDnzMagnet() {
+    dnzChartState.magnet = !dnzChartState.magnet;
+    const el = document.getElementById('tool-magnet');
+    el.classList.toggle('magnet-on', dnzChartState.magnet);
+    el.textContent = dnzChartState.magnet ? "🧲 MIKNATIS: AÇIK" : "🧲 MIKNATIS: KAPALI";
+  }
+
+  function undoDnzDrawing() {
+    if (dnzChartState.activeDraft) dnzChartState.activeDraft = null;
+    else dnzChartState.drawings.pop();
+    renderDnzProChart();
+  }
+
+  function clearDnzDrawings() {
+    dnzChartState.drawings = [];
+    dnzChartState.activeDraft = null;
+    renderDnzProChart();
+  }
+
+  function resetDnzChartCamera() {
+    dnzChartState.visibleBars = 65;
+    dnzChartState.rightOffset = 3;
+    dnzChartState.yZoom = 1;
+    dnzChartState.yPan = 0;
+    renderDnzProChart();
+  }
+
+  async function fetchAndRenderDnzChart(resetCam) {
+    try {
+      const res = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${dnzChartState.symbol}&interval=${dnzChartState.tf}&limit=300`);
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) return;
+      dnzChartState.candles = data.map(k => ({ time: k[0], open: +k[1], high: +k[2], low: +k[3], close: +k[4] }));
+      if (resetCam) resetDnzChartCamera();
+      else renderDnzProChart();
+    } catch (e) {}
+  }
+
+  function getChartLayout(W, H) {
+    const padLeft = 8, padRight = 68, padTop = 34;
+    const priceBottom = H - 18;
+    return {
+      padLeft,
+      padRight,
+      padTop,
+      plotW: Math.max(80, W - padLeft - padRight),
+      priceBottom,
+      plotH: Math.max(80, priceBottom - padTop)
+    };
+  }
+
+  function screenToDataPoint(px, py, rect) {
+    const layout = getChartLayout(rect.width, rect.height);
+    const total = dnzChartState.candles.length;
+    const vis = dnzChartState.visibleBars;
+    const endFloat = total + dnzChartState.rightOffset;
+    const startFloat = endFloat - vis;
+    const step = layout.plotW / vis;
+    let barIdx = Math.round(startFloat + (px - layout.padLeft) / step - 0.5);
+    barIdx = Math.max(0, Math.min(total + 40, barIdx));
+
+    const bounds = getVisiblePriceBounds();
+    const ratio = Math.max(0, Math.min(1, (py - layout.padTop) / layout.plotH));
+    let price = bounds.maxP - ratio * (bounds.maxP - bounds.minP);
+
+    if (dnzChartState.magnet && barIdx >= 0 && barIdx < total) {
+      const c = dnzChartState.candles[barIdx];
+      const candidates = [c.high, c.low, c.open, c.close];
+      let best = candidates[0], minDiff = Math.abs(price - best);
+      candidates.forEach(v => {
+        const d = Math.abs(price - v);
+        if (d < minDiff) { minDiff = d; best = v; }
+      });
+      price = best;
+    }
+    return { barIdx, price };
+  }
+
+  function dataToScreenPoint(barIdx, price, layout, bounds) {
+    const total = dnzChartState.candles.length;
+    const vis = dnzChartState.visibleBars;
+    const startFloat = (total + dnzChartState.rightOffset) - vis;
+    const step = layout.plotW / vis;
+    const x = layout.padLeft + (barIdx - startFloat + 0.5) * step;
+    const y = layout.padTop + ((bounds.maxP - price) / (bounds.maxP - bounds.minP)) * layout.plotH;
+    return { x, y };
+  }
+
+  function getVisiblePriceBounds() {
+    const candles = dnzChartState.candles;
+    const total = candles.length;
+    const vis = dnzChartState.visibleBars;
+    const endIdx = Math.min(total, Math.max(1, Math.ceil(total + dnzChartState.rightOffset)));
+    const startIdx = Math.max(0, Math.floor(endIdx - vis));
+    const slice = candles.slice(startIdx, endIdx);
+    const ref = slice.length ? slice : candles.slice(-30);
+    let minP = Math.min(...ref.map(c => c.low));
+    let maxP = Math.max(...ref.map(c => c.high));
+    const span = (maxP - minP) || 1;
+    const mid = (maxP + minP) / 2 + dnzChartState.yPan * span;
+    const half = (span * 1.15) / (2 * dnzChartState.yZoom);
+    return { minP: mid - half, maxP: mid + half };
+  }
+
+  function initDnzChartEvents() {
+    const canvas = document.getElementById('dnz-pro-chart-canvas');
+    if (!canvas || dnzChartState.bound) return;
+    dnzChartState.bound = true;
+
+    const handleStart = (clientX, clientY) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left, py = clientY - rect.top;
+      const layout = getChartLayout(rect.width, rect.height);
+      const bounds = getVisiblePriceBounds();
+
+      for (let i = dnzChartState.drawings.length - 1; i >= 0; i--) {
+        const d = dnzChartState.drawings[i];
+        const p1 = dataToScreenPoint(d.p1.barIdx, d.p1.price, layout, bounds);
+        const p2 = d.p2 ? dataToScreenPoint(d.p2.barIdx, d.p2.price, layout, bounds) : p1;
+        if (Math.hypot(px - p1.x, py - p1.y) <= 24) {
+          dnzChartState.selectedDrawingIdx = i;
+          dnzChartState.dragHandle = 'p1';
+          return;
+        }
+        if (d.p2 && Math.hypot(px - p2.x, py - p2.y) <= 24) {
+          dnzChartState.selectedDrawingIdx = i;
+          dnzChartState.dragHandle = 'p2';
+          return;
+        }
+      }
+
+      if (dnzChartState.tool === 'pan') {
+        dnzChartState.isPanning = true;
+        dnzChartState.lastTouchX = clientX;
+        dnzChartState.lastTouchY = clientY;
+        return;
+      }
+
+      const pt = screenToDataPoint(px, py, rect);
+      if (dnzChartState.tool === 'hline') {
+        dnzChartState.drawings.push({ type: 'hline', p1: pt, p2: pt });
+        setDnzDrawTool('pan');
+        return;
+      }
+
+      if (dnzChartState.tool === 'long' || dnzChartState.tool === 'short') {
+        const boundsNow = getVisiblePriceBounds();
+        const stepP = (boundsNow.maxP - boundsNow.minP) * 0.08;
+        const isLong = dnzChartState.tool === 'long';
+        dnzChartState.drawings.push({
+          type: dnzChartState.tool,
+          p1: pt,
+          p2: { barIdx: pt.barIdx + 12, price: isLong ? pt.price + stepP * 2 : pt.price - stepP * 2 },
+          slPrice: isLong ? pt.price - stepP : pt.price + stepP
         });
+        setDnzDrawTool('pan');
+        return;
+      }
+
+      dnzChartState.activeDraft = { type: dnzChartState.tool, p1: pt, p2: { ...pt } };
+      renderDnzProChart();
+    };
+
+    const handleMove = (clientX, clientY) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left, py = clientY - rect.top;
+
+      if (dnzChartState.dragHandle && dnzChartState.selectedDrawingIdx >= 0) {
+        const pt = screenToDataPoint(px, py, rect);
+        const d = dnzChartState.drawings[dnzChartState.selectedDrawingIdx];
+        if (d) {
+          d[dnzChartState.dragHandle] = pt;
+          if (d.type === 'long' || d.type === 'short') {
+            const diff = Math.abs(d.p2.price - d.p1.price) * 0.5;
+            d.slPrice = d.type === 'long' ? d.p1.price - diff : d.p1.price + diff;
+          }
+          renderDnzProChart();
+        }
+        return;
+      }
+
+      if (dnzChartState.activeDraft) {
+        dnzChartState.activeDraft.p2 = screenToDataPoint(px, py, rect);
+        renderDnzProChart();
+        return;
+      }
+
+      if (dnzChartState.isPanning) {
+        const layout = getChartLayout(rect.width, rect.height);
+        const dx = clientX - dnzChartState.lastTouchX;
+        const dy = clientY - dnzChartState.lastTouchY;
+        dnzChartState.lastTouchX = clientX;
+        dnzChartState.lastTouchY = clientY;
+        dnzChartState.rightOffset -= dx * (dnzChartState.visibleBars / layout.plotW);
+        dnzChartState.rightOffset = Math.max(-10, Math.min(dnzChartState.candles.length - 10, dnzChartState.rightOffset));
+        dnzChartState.yPan += (dy / layout.plotH) / dnzChartState.yZoom;
+        renderDnzProChart();
       }
     };
-    if (tvScriptLoaded && typeof TradingView !== 'undefined') {
-      mountWidget();
-      return;
+
+    const handleEnd = () => {
+      if (dnzChartState.activeDraft) {
+        dnzChartState.drawings.push(dnzChartState.activeDraft);
+        dnzChartState.activeDraft = null;
+        setDnzDrawTool('pan');
+      }
+      dnzChartState.isPanning = false;
+      dnzChartState.dragHandle = null;
+    };
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        handleStart(e.touches[0].clientX, e.touches[0].clientY);
+      } else if (e.touches.length === 2) {
+        dnzChartState.isPanning = false;
+        dnzChartState.activeDraft = null;
+        dnzChartState.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        handleMove(e.touches[0].clientX, e.touches[0].clientY);
+      } else if (e.touches.length === 2 && dnzChartState.pinchDist > 0) {
+        const newDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const ratio = dnzChartState.pinchDist / newDist;
+        dnzChartState.pinchDist = newDist;
+        dnzChartState.visibleBars = Math.max(15, Math.min(240, Math.round(dnzChartState.visibleBars * ratio)));
+        renderDnzProChart();
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      dnzChartState.pinchDist = 0;
+      handleEnd();
+    }, { passive: false });
+
+    canvas.addEventListener('mousedown', (e) => handleStart(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => handleEnd());
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      dnzChartState.visibleBars = Math.max(15, Math.min(240, Math.round(dnzChartState.visibleBars * (e.deltaY > 0 ? 1.12 : 0.88))));
+      renderDnzProChart();
+    }, { passive: false });
+  }
+
+  function renderDnzProChart() {
+    const canvas = document.getElementById('dnz-pro-chart-canvas');
+    if (!canvas || !dnzChartState.candles.length) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width, H = rect.height;
+    ctx.fillStyle = '#06080b';
+    ctx.fillRect(0, 0, W, H);
+
+    const layout = getChartLayout(W, H);
+    const bounds = getVisiblePriceBounds();
+    const candles = dnzChartState.candles;
+    const total = candles.length;
+    const vis = dnzChartState.visibleBars;
+    const startFloat = (total + dnzChartState.rightOffset) - vis;
+    const step = layout.plotW / vis;
+    const cw = Math.max(2.5, step * 0.66);
+
+    ctx.font = 'bold 10px Segoe UI';
+    for (let i = 0; i <= 5; i++) {
+      const p = bounds.maxP - ((bounds.maxP - bounds.minP) / 5) * i;
+      const y = layout.padTop + (layout.plotH / 5) * i;
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath(); ctx.moveTo(layout.padLeft, y); ctx.lineTo(W - layout.padRight, y); ctx.stroke();
+      ctx.fillStyle = '#9ca3af';
+      ctx.fillText(formatPrice(p), W - layout.padRight + 6, y + 3);
     }
-    const sc = document.createElement('script');
-    sc.src = "https://s3.tradingview.com/tv.js";
-    sc.async = true;
-    sc.onload = () => { tvScriptLoaded = true; mountWidget(); };
-    document.head.appendChild(sc);
+
+    const startIdx = Math.max(0, Math.floor(startFloat) - 1);
+    const endIdx = Math.min(total - 1, Math.ceil(startFloat + vis) + 1);
+
+    for (let i = startIdx; i <= endIdx; i++) {
+      const c = candles[i];
+      const ptH = dataToScreenPoint(i, c.high, layout, bounds);
+      const ptL = dataToScreenPoint(i, c.low, layout, bounds);
+      const ptO = dataToScreenPoint(i, c.open, layout, bounds);
+      const ptC = dataToScreenPoint(i, c.close, layout, bounds);
+      const up = c.close >= c.open;
+      ctx.strokeStyle = ctx.fillStyle = up ? '#00E676' : '#FF1E42';
+      ctx.beginPath(); ctx.moveTo(ptH.x, ptH.y); ctx.lineTo(ptL.x, ptL.y); ctx.stroke();
+      ctx.fillRect(ptO.x - cw / 2, Math.min(ptO.y, ptC.y), cw, Math.max(1.5, Math.abs(ptC.y - ptO.y)));
+    }
+
+    const lastC = candles[total - 1];
+    const curPt = dataToScreenPoint(total - 1, lastC.close, layout, bounds);
+    if (curPt.y >= layout.padTop && curPt.y <= layout.priceBottom) {
+      ctx.strokeStyle = '#FACC15';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(layout.padLeft, curPt.y); ctx.lineTo(W - layout.padRight, curPt.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(W - layout.padRight + 2, curPt.y - 8, layout.padRight - 4, 16);
+      ctx.fillStyle = '#000';
+      ctx.fillText(formatPrice(lastC.close), W - layout.padRight + 5, curPt.y + 3.5);
+    }
+
+    const allDrawings = dnzChartState.activeDraft ? [...dnzChartState.drawings, dnzChartState.activeDraft] : dnzChartState.drawings;
+    allDrawings.forEach((d) => {
+      const p1 = dataToScreenPoint(d.p1.barIdx, d.p1.price, layout, bounds);
+      const p2 = dataToScreenPoint(d.p2.barIdx, d.p2.price, layout, bounds);
+
+      if (d.type === 'hline') {
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(layout.padLeft, p1.y); ctx.lineTo(W - layout.padRight, p1.y); ctx.stroke();
+        ctx.fillStyle = '#FACC15';
+        ctx.fillText(formatPrice(d.p1.price), layout.padLeft + 6, p1.y - 4);
+      } else if (d.type === 'trend') {
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      } else if (d.type === 'fibo') {
+        const levels = [
+          { r: 0, col: '#9ca3af' },
+          { r: 0.382, col: '#38BDF8' },
+          { r: 0.5, col: '#FACC15' },
+          { r: 0.618, col: '#00E676' },
+          { r: 0.70, col: '#2dd4bf' },
+          { r: 0.75, col: '#FF1E42' },
+          { r: 0.79, col: '#f472b6' },
+          { r: 1, col: '#9ca3af' }
+        ];
+        const xLeft = Math.min(p1.x, p2.x);
+        const xRight = Math.max(p1.x, p2.x, xLeft + 90);
+        const diffP = d.p1.price - d.p2.price;
+
+        const y618 = dataToScreenPoint(d.p1.barIdx, d.p2.price + diffP * (1 - 0.618), layout, bounds).y;
+        const y79 = dataToScreenPoint(d.p1.barIdx, d.p2.price + diffP * (1 - 0.79), layout, bounds).y;
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.10)';
+        ctx.fillRect(xLeft, Math.min(y618, y79), xRight - xLeft, Math.abs(y79 - y618));
+
+        levels.forEach(lv => {
+          const lvPrice = d.p2.price + diffP * (1 - lv.r);
+          const ly = dataToScreenPoint(d.p1.barIdx, lvPrice, layout, bounds).y;
+          ctx.strokeStyle = lv.col;
+          ctx.lineWidth = (lv.r === 0.5 || lv.r === 0.75) ? 1.8 : 1.1;
+          ctx.beginPath(); ctx.moveTo(xLeft, ly); ctx.lineTo(xRight, ly); ctx.stroke();
+          ctx.fillStyle = lv.col;
+          ctx.fillText(`${lv.r} (${formatPrice(lvPrice)})`, xLeft + 4, ly - 3);
+        });
+      } else if (d.type === 'long' || d.type === 'short') {
+        const xLeft = Math.min(p1.x, p2.x);
+        const xRight = Math.max(p1.x, p2.x, xLeft + 70);
+        const ySl = dataToScreenPoint(d.p1.barIdx, d.slPrice, layout, bounds).y;
+        ctx.fillStyle = 'rgba(0, 230, 118, 0.22)';
+        ctx.fillRect(xLeft, Math.min(p1.y, p2.y), xRight - xLeft, Math.abs(p2.y - p1.y));
+        ctx.fillStyle = 'rgba(255, 30, 66, 0.22)';
+        ctx.fillRect(xLeft, Math.min(p1.y, ySl), xRight - xLeft, Math.abs(ySl - p1.y));
+        ctx.strokeStyle = '#FFF';
+        ctx.beginPath(); ctx.moveTo(xLeft, p1.y); ctx.lineTo(xRight, p1.y); ctx.stroke();
+      }
+
+      [p1, p2].forEach(pt => {
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke();
+      });
+    });
+
+    const hud = document.getElementById('dnz-chart-hud');
+    if (hud) {
+      hud.innerHTML = `<span style="color:#FACC15;">${dnzChartState.symbol} (${dnzChartState.tf.toUpperCase()})</span><span>Fiyat: ${formatPrice(lastC.close)}</span>`;
+    }
   }
 
   let top50Map = new Map(), newsQueue = [], seenNewsTitles = new Set();
@@ -1046,6 +1340,7 @@
     syncVisitorPresenceAndStats();
     syncVoiceRoomState();
     syncEduAllowedUsers();
+    syncBannedUsers();
   }
 
   async function grantAdminToUser() {
@@ -1653,6 +1948,10 @@
   function requestToJoinVoice() {
     unlockBrowserAudioPlayback();
     if (!activeLoggedUser) return alert("Sese katılma isteği göndermek için önce sohbetten giriş yapmalısınız!");
+    if (!isAdminAuthenticated && isUserBanned(activeLoggedUser)) {
+      logoutViewer();
+      return alert("Hesabınız yönetici tarafından engellendi.");
+    }
     requestMicImmediatelyFromGesture().then(async (mic) => {
       if (!mic) return;
       const userKey = normalizeTurkishKey(activeLoggedUser);
@@ -1864,7 +2163,7 @@
     });
   }
 
-  // EKONOMİK VERİ TAKVİMİ (0 MS ÖNBELLEK + DOĞRUDAN FIREBASE + KAYAN NEON ETKİ STİLLERİ)
+  // EKONOMİK VERİ TAKVİMİ
   let todayEconEvents = [], econCloseTimer = null;
 
   function renderEconomicCalendarItems(events) {
@@ -2095,7 +2394,7 @@
   }
   function toggleStreamFullscreen() { const w = document.getElementById('stream-player-wrapper'); if (!document.fullscreenElement) w.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
-  // SOHBET & SHA-256 ŞİFRELİ KULLANICI GİRİŞİ
+  // SOHBET & SHA-256 ŞİFRELİ KULLANICI GİRİŞİ + ADMIN KULLANICI ENGELLEME
   function initEmojiPicker() {
     const p = document.getElementById('emoji-picker-box');
     p.innerHTML = EMOJI_LIST.map(em => `<button type="button" class="emoji-item-btn" onclick="document.getElementById('viewer-msg-input').value+='${em}';document.getElementById('viewer-msg-input').focus();">${em}</button>`).join('');
@@ -2125,6 +2424,9 @@
     if (rawPass.length < 4) return alert("Şifre en az 4 karakter olmalıdır.");
 
     const userKey = rawUser.toLowerCase();
+    await syncBannedUsers();
+    if (isUserBanned(rawUser)) return alert("Bu kullanıcı adı yönetici tarafından engellenmiştir.");
+
     const passHash = await computeSha256Hex(`${PASS_SALT}:${userKey}:${rawPass}`);
     const res = await fetch(`${FIREBASE_URL}/kullanicilar/${encodeURIComponent(userKey)}.json`);
     const existing = await res.json();
@@ -2172,6 +2474,10 @@
   async function submitViewerComment(e) {
     e.preventDefault();
     if (!activeLoggedUser || Date.now() - lastSendTime < 3000) return;
+    if (!isAdminAuthenticated && isUserBanned(activeLoggedUser)) {
+      logoutViewer();
+      return alert("Hesabınız yönetici tarafından engellendi.");
+    }
     const msgInput = document.getElementById('viewer-msg-input');
     const text = msgInput.value.trim();
     if (!text || text.length > 220 || /https?:\/\/|www\.|t\.me\/|javascript:|<script/i.test(text)) return;
@@ -2189,6 +2495,107 @@
   async function deleteChatMessage(k) {
     if (!isAdminAuthenticated) return;
     await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
+    fetchChatMessages();
+  }
+
+  let bannedUsersMap = new Map();
+
+  function isUserBanned(username) {
+    if (!username) return false;
+    const low = String(username).trim().toLowerCase();
+    const norm = normalizeTurkishKey(username);
+    return bannedUsersMap.has(low) || bannedUsersMap.has(norm);
+  }
+
+  function toggleBannedUsersPanel() {
+    document.getElementById('banned-users-panel').classList.toggle('open');
+    syncBannedUsers();
+  }
+
+  async function syncBannedUsers() {
+    try {
+      const res = await fetch(`${FIREBASE_URL}/engelli_kullanicilar.json`);
+      const data = await res.json();
+      bannedUsersMap.clear();
+      if (data && typeof data === 'object') {
+        Object.keys(data).forEach(k => {
+          const item = data[k];
+          if (item && item.aktif !== false) {
+            const disp = item.kullaniciAdi || k;
+            bannedUsersMap.set(k.toLowerCase(), disp);
+            bannedUsersMap.set(normalizeTurkishKey(disp), disp);
+          }
+        });
+      }
+      renderBannedUsersChips();
+
+      if (activeLoggedUser && !isAdminAuthenticated && isUserBanned(activeLoggedUser)) {
+        logoutViewer();
+        alert("Hesabınız yönetici tarafından engellendi.");
+      }
+    } catch (e) {}
+  }
+
+  function renderBannedUsersChips() {
+    const chipsEl = document.getElementById('banned-users-chips');
+    const countEl = document.getElementById('banned-users-count');
+    if (!chipsEl) return;
+    const uniqueBanned = new Map();
+    bannedUsersMap.forEach((disp) => uniqueBanned.set(normalizeTurkishKey(disp), disp));
+    if (countEl) countEl.textContent = String(uniqueBanned.size);
+
+    if (uniqueBanned.size === 0) {
+      chipsEl.innerHTML = `<span style="color:#94A3B8;font-size:12px;">Engellenen kullanıcı bulunmuyor.</span>`;
+      return;
+    }
+    chipsEl.innerHTML = '';
+    uniqueBanned.forEach((disp, normKey) => {
+      const chip = document.createElement('div');
+      chip.className = 'banned-user-chip';
+      chip.innerHTML = `<span>🚫 ${escapeHtml(disp)}</span><button type="button" class="banned-user-unban" onclick="unbanUser('${encodeURIComponent(normKey)}')">ENGELİ KALDIR</button>`;
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  async function banUserByName(rawUsername, msgKeyToDelete = "") {
+    if (!isAdminAuthenticated) return;
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
+
+    const targetName = String(rawUsername || '').trim();
+    if (!targetName) return alert("Engellenecek kullanıcı adını girin.");
+    if (adminUsersSet.has(targetName.toLowerCase())) return alert("Admin yetkisine sahip bir kullanıcı engellenemez!");
+    if (!confirm(`"${targetName}" kullanıcısını engellemek istediğinize emin misiniz?`)) return;
+
+    const normKey = normalizeTurkishKey(targetName);
+    const putRes = await fetch(`${FIREBASE_URL}/engelli_kullanicilar/${encodeURIComponent(normKey)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _tokenHash: tokenHash, kullaniciAdi: targetName, aktif: true, tarih: getTimeNow() })
+    });
+    if (!putRes.ok) return alert("Engelleme başarısız! Firebase kurallarını veya admin anahtarını kontrol edin.");
+
+    await fetch(`${FIREBASE_URL}/ses_istekleri/${encodeURIComponent(normKey)}.json`, { method: 'DELETE' }).catch(() => {});
+    if (msgKeyToDelete) {
+      await fetch(`${FIREBASE_URL}/sohbet_mesajlari/${encodeURIComponent(msgKeyToDelete)}.json`, { method: 'DELETE' }).catch(() => {});
+    }
+
+    const inp = document.getElementById('ban-username-input');
+    if (inp) inp.value = '';
+    await syncBannedUsers();
+    lastChatSnapshot = "";
+    fetchChatMessages();
+    syncVoiceRoomState();
+  }
+
+  async function unbanUser(encodedNormKey) {
+    const tokenHash = await ensureAdminWriteToken();
+    if (!tokenHash) return;
+    const normKey = decodeURIComponent(encodedNormKey);
+    const delRes = await fetch(`${FIREBASE_URL}/engelli_kullanicilar/${encodeURIComponent(normKey)}.json`, { method: 'DELETE' });
+    if (!delRes.ok) return alert("Engel kaldırma başarısız oldu!");
+    await syncBannedUsers();
+    lastChatSnapshot = "";
     fetchChatMessages();
   }
 
@@ -2220,11 +2627,12 @@
 
         const isActualAdmin = adminUsersSet.has(String(m.isim).toLowerCase());
         const delBtn = isAdminAuthenticated ? `<button type="button" class="chat-del-btn" onclick="deleteChatMessage('${escapeHtml(k)}')">SİL</button>` : '';
+        const banBtn = (isAdminAuthenticated && !isActualAdmin) ? `<button type="button" class="chat-ban-btn" onclick="banUserByName(decodeURIComponent('${encodeURIComponent(m.isim)}'), '${escapeHtml(k)}')">ENGELLE</button>` : '';
         const roleTag = isActualAdmin ? `<span class="admin-role-tag">ADMİN</span>` : '';
 
         const itemDiv = document.createElement('div');
         itemDiv.className = 'chat-msg-item' + (isBrandNewMsg ? ' new-msg-flash' : '');
-        itemDiv.innerHTML = `<div class="chat-msg-top"><span class="chat-author">${escapeHtml(m.isim)}${roleTag}</span><div><span class="chat-time">${escapeHtml(m.saat || '')}</span>${delBtn}</div></div><div class="chat-text">${escapeHtml(m.mesaj)}</div>`;
+        itemDiv.innerHTML = `<div class="chat-msg-top"><span class="chat-author">${escapeHtml(m.isim)}${roleTag}</span><div><span class="chat-time">${escapeHtml(m.saat || '')}</span>${delBtn}${banBtn}</div></div><div class="chat-text">${escapeHtml(m.mesaj)}</div>`;
         listEl.appendChild(itemDiv);
 
         if (isBrandNewMsg) {
@@ -2651,6 +3059,8 @@
       fetchChatMessages();
     });
     syncEduAllowedUsers();
+    syncBannedUsers();
+    setInterval(syncBannedUsers, 5000);
 
     registerTotalVisitOnce().then(() => syncVisitorPresenceAndStats());
     setInterval(syncVisitorPresenceAndStats, 5000);
