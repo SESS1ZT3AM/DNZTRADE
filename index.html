@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com; media-src 'self' blob: mediastream:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <style>
@@ -318,7 +318,10 @@
   .dnz-tool-btn.magnet-on { background: #042f2e; color: #2dd4bf; border-color: #2dd4bf; }
   .dnz-tool-btn.danger-btn { border-color: #FF1E42; color: #FF1E42; }
   .tv-studio-body { flex: 1; width: 100%; min-height: 0; border: 1.5px solid #FACC15; border-radius: 9px; overflow: hidden; background: #06080b; position: relative; }
-  #dnz-pro-chart-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #tv-advanced-chart-container, #tv-advanced-chart-container iframe { width: 100%; height: 100%; border: none; display: block; }
+  #dnz-pro-chart-canvas { width: 100%; height: 100%; display: none; touch-action: none; cursor: crosshair; }
+  .dnz-mode-switch-btn { background: #141000; border: 1.5px solid #FACC15; color: #FACC15; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .dnz-mode-switch-btn.active { background: #FACC15; color: #000; box-shadow: 0 0 10px rgba(250,204,21,.65); }
   .dnz-chart-hud { position: absolute; top: 8px; left: 10px; pointer-events: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 800; background: rgba(0,0,0,.68); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(250,204,21,.35); }
 
   @media (max-width: 900px) {
@@ -480,6 +483,7 @@
       <div class="half-header-bar">
         <div class="half-header-left">
           <button type="button" class="btn-tv-analyze" onclick="openTradingViewStudio()">📊 GRAFİKTE ANALİZ ET</button>
+          <button type="button" class="btn-tv-analyze" style="background:linear-gradient(180deg,#38BDF8 0%,#0284c7 100%);color:#000;" onclick="openDnzQuickDrawStudio()">📱 HIZLI ÇİZİM</button>
           <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
         </div>
         <span class="badge">TOP 50 + BTC/ETH</span>
@@ -682,29 +686,35 @@
   <div id="modal-chart-levels" class="modal-bottom-info" onclick="event.stopPropagation()"></div>
 </div>
 
-<!-- D.A CONCEPT MOBİL DOKUNMATİK ANALİZ TERMİNALİ -->
+<!-- D.A CONCEPT ÇİFT MODLU ANALİZ TERMİNALİ (TRADINGVIEW + MOBİL HIZLI ÇİZİM) -->
 <div id="tv-studio-modal" class="tv-studio-modal">
   <div class="tv-studio-topbar">
-    <div class="tv-quick-pairs">
-      <button type="button" class="tv-sym-chip active" onclick="loadDnzChartSymbol('BTCUSDT', this)">BTC</button>
-      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('ETHUSDT', this)">ETH</button>
-      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('SOLUSDT', this)">SOL</button>
-      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('BNBUSDT', this)">BNB</button>
-      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('XRPUSDT', this)">XRP</button>
-      <button type="button" class="tv-sym-chip" onclick="loadDnzChartSymbol('AVAXUSDT', this)">AVAX</button>
-      <input type="text" id="tv-custom-symbol-input" class="tv-custom-input" placeholder="PARİTE..." onkeydown="if(event.key==='Enter')applyCustomTvSymbol()">
-      <button type="button" class="admin-btn-start" style="padding:5px 9px;" onclick="applyCustomTvSymbol()">AÇ</button>
-      <select id="dnz-chart-tf" class="pair-select" style="padding:5px 7px;" onchange="changeDnzChartTf(this.value)">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;">
+      <button type="button" id="mode-btn-tv" class="dnz-mode-switch-btn active" onclick="switchStudioEngine('tv')">📊 TRADINGVIEW</button>
+      <button type="button" id="mode-btn-dnz" class="dnz-mode-switch-btn" onclick="switchStudioEngine('dnz')">📱 HIZLI ÇİZİM</button>
+      <div class="tv-quick-pairs">
+        <button type="button" class="tv-sym-chip active" onclick="selectUnifiedSymbol('BINANCE:BTCUSDT.P', 'BTCUSDT', this)">BTCUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="selectUnifiedSymbol('BINANCE:ETHUSDT.P', 'ETHUSDT', this)">ETHUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="selectUnifiedSymbol('BINANCE:SOLUSDT.P', 'SOLUSDT', this)">SOLUSDT</button>
+        <button type="button" class="tv-sym-chip" onclick="selectUnifiedSymbol('OANDA:XAUUSD', 'PAXGUSDT', this)">XAUUSD</button>
+        <button type="button" class="tv-sym-chip" onclick="selectUnifiedSymbol('CAPITALCOM:US100', 'BTCUSDT', this)">US100</button>
+        <button type="button" class="tv-sym-chip" onclick="selectUnifiedSymbol('CAPITALCOM:DE40', 'ETHUSDT', this)">DE40</button>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <input type="text" id="tv-custom-symbol-input" class="tv-custom-input" placeholder="Örn: AVAXUSDT" onkeydown="if(event.key==='Enter')applyCustomTvSymbol()">
+        <button type="button" class="admin-btn-start" style="padding:5px 9px;" onclick="applyCustomTvSymbol()">AÇ</button>
+      </div>
+      <select id="dnz-chart-tf" class="pair-select" style="padding:5px 7px;display:none;" onchange="changeDnzChartTf(this.value)">
         <option value="5m">5M</option>
         <option value="15m" selected>15M</option>
         <option value="1h">1S</option>
         <option value="4h">4S</option>
       </select>
     </div>
-    <button type="button" class="modal-close-btn" style="padding:5px 11px;font-size:12px;" onclick="closeTradingViewStudio()">KAPAT ✕</button>
+    <button type="button" class="modal-close-btn" style="padding:5px 11px;font-size:12px;" onclick="closeTradingViewStudio()">SİTEYE DÖN ✕</button>
   </div>
 
-  <div class="dnz-draw-toolbar">
+  <div id="dnz-draw-toolbar" class="dnz-draw-toolbar" style="display:none;">
     <button type="button" id="tool-pan" class="dnz-tool-btn active" onclick="setDnzDrawTool('pan')">✋ KAYDIR</button>
     <button type="button" id="tool-fibo" class="dnz-tool-btn" onclick="setDnzDrawTool('fibo')">📐 FİBO ÇEK</button>
     <button type="button" id="tool-trend" class="dnz-tool-btn" onclick="setDnzDrawTool('trend')">📏 TREND</button>
@@ -718,7 +728,8 @@
   </div>
 
   <div class="tv-studio-body">
-    <div id="dnz-chart-hud" class="dnz-chart-hud">Yükleniyor...</div>
+    <div id="tv-advanced-chart-container"></div>
+    <div id="dnz-chart-hud" class="dnz-chart-hud" style="display:none;">Yükleniyor...</div>
     <canvas id="dnz-pro-chart-canvas"></canvas>
   </div>
 </div>
@@ -770,8 +781,8 @@
     });
   });
 
-  // D.A CONCEPT ÖZEL DOKUNMATİK GRAFİK & ÇİZİM MOTORU
-  let tvSavedScrollY = 0;
+  // D.A CONCEPT ÇİFT MODLU ANALİZ MOTORU (TRADINGVIEW + MOBİL HIZLI ÇİZİM)
+  let tvScriptLoaded = false, currentTvSymbol = "BINANCE:BTCUSDT.P", activeStudioEngine = "tv", tvSavedScrollY = 0;
   let dnzChartState = {
     symbol: "BTCUSDT",
     tf: "15m",
@@ -794,18 +805,50 @@
     bound: false
   };
 
+  function switchStudioEngine(engine) {
+    activeStudioEngine = engine;
+    const isTv = engine === 'tv';
+    document.getElementById('mode-btn-tv').classList.toggle('active', isTv);
+    document.getElementById('mode-btn-dnz').classList.toggle('active', !isTv);
+    document.getElementById('tv-advanced-chart-container').style.display = isTv ? 'block' : 'none';
+    document.getElementById('dnz-draw-toolbar').style.display = isTv ? 'none' : 'flex';
+    document.getElementById('dnz-chart-tf').style.display = isTv ? 'none' : 'inline-block';
+    document.getElementById('dnz-chart-hud').style.display = isTv ? 'none' : 'flex';
+    document.getElementById('dnz-pro-chart-canvas').style.display = isTv ? 'none' : 'block';
+
+    if (isTv) {
+      if (dnzChartState.refreshTimer) { clearInterval(dnzChartState.refreshTimer); dnzChartState.refreshTimer = null; }
+      renderTradingViewWidget(currentTvSymbol);
+    } else {
+      initDnzChartEvents();
+      fetchAndRenderDnzChart(true);
+      if (dnzChartState.refreshTimer) clearInterval(dnzChartState.refreshTimer);
+      dnzChartState.refreshTimer = setInterval(() => fetchAndRenderDnzChart(false), 4000);
+    }
+  }
+
   function openTradingViewStudio(initialSymbol) {
     if (initialSymbol) {
+      currentTvSymbol = initialSymbol;
       dnzChartState.symbol = initialSymbol.replace(/^.*:/, '').replace(/\.P$/, '');
     }
     tvSavedScrollY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('tv-modal-locked');
     document.body.classList.add('tv-modal-locked');
     document.getElementById('tv-studio-modal').classList.add('active');
-    initDnzChartEvents();
-    fetchAndRenderDnzChart(true);
-    if (dnzChartState.refreshTimer) clearInterval(dnzChartState.refreshTimer);
-    dnzChartState.refreshTimer = setInterval(() => fetchAndRenderDnzChart(false), 4000);
+    switchStudioEngine('tv');
+  }
+
+  function openDnzQuickDrawStudio(initialSymbol) {
+    if (initialSymbol) {
+      currentTvSymbol = initialSymbol;
+      dnzChartState.symbol = initialSymbol.replace(/^.*:/, '').replace(/\.P$/, '');
+    }
+    tvSavedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('tv-modal-locked');
+    document.body.classList.add('tv-modal-locked');
+    document.getElementById('tv-studio-modal').classList.add('active');
+    switchStudioEngine('dnz');
   }
 
   function closeTradingViewStudio() {
@@ -816,23 +859,66 @@
     window.scrollTo(0, tvSavedScrollY);
   }
 
-  function loadDnzChartSymbol(sym, btnEl) {
-    dnzChartState.symbol = sym;
+  function selectUnifiedSymbol(tvSym, binanceSym, btnEl) {
+    currentTvSymbol = tvSym;
+    dnzChartState.symbol = binanceSym;
     dnzChartState.drawings = [];
     dnzChartState.activeDraft = null;
     document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    fetchAndRenderDnzChart(true);
+    if (activeStudioEngine === 'tv') renderTradingViewWidget(currentTvSymbol);
+    else fetchAndRenderDnzChart(true);
   }
 
   function applyCustomTvSymbol() {
     const raw = document.getElementById('tv-custom-symbol-input').value.trim().toUpperCase();
     if (!raw) return;
-    const clean = raw.replace(/^.*:/, '').replace(/\.P$/, '');
-    dnzChartState.symbol = clean.endsWith('USDT') ? clean : `${clean}USDT`;
+    const formattedTv = raw.includes(':') ? raw : `BINANCE:${raw}`;
+    const cleanBin = raw.replace(/^.*:/, '').replace(/\.P$/, '');
+    currentTvSymbol = formattedTv;
+    dnzChartState.symbol = cleanBin.endsWith('USDT') ? cleanBin : `${cleanBin}USDT`;
     dnzChartState.drawings = [];
     document.querySelectorAll('.tv-sym-chip').forEach(b => b.classList.remove('active'));
-    fetchAndRenderDnzChart(true);
+    if (activeStudioEngine === 'tv') renderTradingViewWidget(currentTvSymbol);
+    else fetchAndRenderDnzChart(true);
+  }
+
+  function renderTradingViewWidget(symbol) {
+    const container = document.getElementById('tv-advanced-chart-container');
+    if (!container) return;
+    const isMobile = window.innerWidth <= 900;
+    const mountWidget = () => {
+      container.innerHTML = '';
+      if (typeof TradingView !== 'undefined') {
+        new TradingView.widget({
+          autosize: true,
+          symbol: symbol,
+          interval: "15",
+          timezone: "Europe/Istanbul",
+          theme: "dark",
+          style: "1",
+          locale: "tr",
+          enable_publishing: false,
+          withdateranges: !isMobile,
+          hide_side_toolbar: false,
+          allow_symbol_change: true,
+          save_image: true,
+          details: !isMobile,
+          hotlist: !isMobile,
+          calendar: false,
+          container_id: "tv-advanced-chart-container"
+        });
+      }
+    };
+    if (tvScriptLoaded && typeof TradingView !== 'undefined') {
+      mountWidget();
+      return;
+    }
+    const sc = document.createElement('script');
+    sc.src = "https://s3.tradingview.com/tv.js";
+    sc.async = true;
+    sc.onload = () => { tvScriptLoaded = true; mountWidget(); };
+    document.head.appendChild(sc);
   }
 
   function changeDnzChartTf(tf) {
