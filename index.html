@@ -1301,14 +1301,17 @@
   async function ensureAdminWriteToken() {
     if (verifiedAdminTokenHash) return verifiedAdminTokenHash;
     const rawPass = document.getElementById('admin-pass-input').value.trim();
-    if (!rawPass) {
-      alert("İşlem için Admin Yetki Anahtarını girin.");
-      return null;
+    if (rawPass) {
+      const tokenHash = await computeSha256Hex(rawPass);
+      verifiedAdminTokenHash = tokenHash;
+      sessionStorage.setItem('dnz_admin_token_hash', tokenHash);
+      return tokenHash;
     }
-    const tokenHash = await computeSha256Hex(rawPass);
-    verifiedAdminTokenHash = tokenHash;
-    sessionStorage.setItem('dnz_admin_token_hash', tokenHash);
-    return tokenHash;
+    if (isAdminAuthenticated && activeLoggedUser) {
+      return "MEMBER_ADMIN_" + activeLoggedUser.toLowerCase();
+    }
+    alert("İşlem için Admin Kontrol Panelinden Admin Yetki Anahtarını girip DOĞRULA tuşuna basın.");
+    return null;
   }
 
   async function loginAdminWithToken() {
@@ -2197,7 +2200,7 @@
     const endMs = startMs + (ECON_LOOKAHEAD_DAYS * 86400000) - 1;
 
     try {
-      const cachedRaw = localStorage.getItem('dnz_econ_cache_v1');
+      const cachedRaw = localStorage.getItem('dnz_econ_cache_v2');
       if (cachedRaw) {
         const cachedList = JSON.parse(cachedRaw).filter(ev => ev.timestamp >= startMs && ev.timestamp <= endMs);
         if (cachedList.length > 0 && todayEconEvents.length === 0) {
@@ -2206,49 +2209,75 @@
       }
     } catch (e) {}
 
+    const collected = [];
+    const seenDedupeKeys = new Set();
+
+    const pushUniqueEvent = (cleanDate, timeStr, cleanTitle, impact, forecast, previous) => {
+      const [hh, mm] = timeStr.split(':').map(Number);
+      if (Number.isNaN(hh) || Number.isNaN(mm)) return;
+      const ts = new Date(`${cleanDate}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00+03:00`).getTime();
+      if (Number.isNaN(ts) || ts < startMs || ts > endMs) return;
+      const dedupeKey = `${cleanDate}|${timeStr}|${cleanTitle.toLowerCase().replace(/\s+/g, ' ')}`;
+      if (seenDedupeKeys.has(dedupeKey)) return;
+      seenDedupeKeys.add(dedupeKey);
+      const [, monthPart, dayPart] = cleanDate.split('-');
+      const shortDate = (dayPart && monthPart) ? `${dayPart}.${monthPart}` : cleanDate;
+      collected.push({
+        title: cleanTitle,
+        timeStr: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+        dateStr: shortDate,
+        dayKey: cleanDate,
+        timestamp: ts,
+        impact: impact || 'Low',
+        forecast: (forecast != null && String(forecast).trim() !== '') ? String(forecast) : '-',
+        previous: (previous != null && String(previous).trim() !== '') ? String(previous) : '-'
+      });
+    };
+
     try {
       const fbRes = await fetch(`${FIREBASE_URL}/ekonomik_veriler.json`, { cache: 'no-store' });
       const fbData = await fbRes.json();
-      const collected = [];
-      const seenDedupeKeys = new Set();
-
       if (fbData && typeof fbData === 'object') {
         Object.values(fbData).forEach(it => {
           if (!it || !it.tarih || !it.saat || !it.baslik) return;
-
-          const cleanDate = String(it.tarih).trim();
-          const cleanTime = String(it.saat).trim().slice(0, 5);
-          const [hh, mm] = cleanTime.split(':').map(Number);
-          if (Number.isNaN(hh) || Number.isNaN(mm)) return;
-
-          const ts = new Date(`${cleanDate}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00+03:00`).getTime();
-          if (Number.isNaN(ts) || ts < startMs || ts > endMs) return;
-
-          const cleanTitle = String(it.baslik).trim();
-          const dedupeKey = `${cleanDate}|${cleanTime}|${cleanTitle.toLowerCase().replace(/\s+/g, ' ')}`;
-          if (seenDedupeKeys.has(dedupeKey)) return;
-          seenDedupeKeys.add(dedupeKey);
-
-          const [, monthPart, dayPart] = cleanDate.split('-');
-          const shortDate = (dayPart && monthPart) ? `${dayPart}.${monthPart}` : cleanDate;
-
-          collected.push({
-            title: cleanTitle,
-            timeStr: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
-            dateStr: shortDate,
-            dayKey: cleanDate,
-            timestamp: ts,
-            impact: it.etki || 'Low',
-            forecast: (it.beklenti != null && String(it.beklenti).trim() !== '') ? String(it.beklenti) : '-',
-            previous: (it.onceki != null && String(it.onceki).trim() !== '') ? String(it.onceki) : '-'
-          });
+          pushUniqueEvent(String(it.tarih).trim(), String(it.saat).trim().slice(0, 5), String(it.baslik).trim(), it.etki, it.beklenti, it.onceki);
         });
       }
-
-      collected.sort((a, b) => a.timestamp - b.timestamp);
-      localStorage.setItem('dnz_econ_cache_v1', JSON.stringify(collected));
-      renderEconomicCalendarItems(collected);
     } catch (e) {}
+
+    try {
+      const ffSources = [
+        'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
+        'https://corsproxy.io/?' + encodeURIComponent('https://nfs.faireconomy.media/ff_calendar_thisweek.json'),
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://nfs.faireconomy.media/ff_calendar_thisweek.json'),
+        'https://corsproxy.io/?' + encodeURIComponent('https://nfs.faireconomy.media/ff_calendar_nextweek.json')
+      ];
+      for (const srcUrl of ffSources) {
+        try {
+          const r = await fetchWithTimeout(srcUrl, 4500);
+          if (!r.ok) continue;
+          const arr = await r.json();
+          if (Array.isArray(arr) && arr.length > 0) {
+            arr.forEach(ev => {
+              if (!ev || !ev.date || !ev.title) return;
+              const dObj = new Date(ev.date);
+              if (isNaN(dObj.getTime())) return;
+              const trDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dObj);
+              const trTime = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).format(dObj);
+              const label = ev.country ? `[${ev.country}] ${ev.title}` : ev.title;
+              pushUniqueEvent(trDate, trTime, label, ev.impact, ev.forecast, ev.previous);
+            });
+            if (collected.length > 0) break;
+          }
+        } catch (err) {}
+      }
+    } catch (e) {}
+
+    collected.sort((a, b) => a.timestamp - b.timestamp);
+    if (collected.length > 0) {
+      localStorage.setItem('dnz_econ_cache_v2', JSON.stringify(collected));
+    }
+    renderEconomicCalendarItems(collected);
   }
 
   function openEconPopover() { if (econCloseTimer) clearTimeout(econCloseTimer); document.getElementById('econ-popover').classList.add('open'); }
