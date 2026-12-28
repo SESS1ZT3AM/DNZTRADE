@@ -352,6 +352,133 @@
     .tv-studio-topbar { padding: 5px 7px; border-width: 1.5px; border-radius: 8px; }
     .tv-studio-body { border-width: 1.5px; border-radius: 8px; }
   }
+
+  /* CANLI rozeti yanıp sönme */
+  .live-blink-badge {
+    color: #00FF66 !important;
+    border-color: #00FF66 !important;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.75) !important;
+    animation: liveBadgeFlash 0.9s infinite alternate ease-in-out;
+  }
+  @keyframes liveBadgeFlash {
+    0% { opacity: 1; text-shadow: 0 0 8px #00FF66; }
+    100% { opacity: 0.35; text-shadow: none; }
+  }
+
+  /* Ortak Gerçek Buzlu Ekran & Sorumluluk Reddi Katmanı */
+  .bottom-split-row { position: relative; }
+  .terminal-frost-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(186, 230, 253, 0.5) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(224, 242, 254, 0.35) 0%, transparent 65%),
+      linear-gradient(135deg, rgba(203, 229, 250, 0.88) 0%, rgba(148, 197, 235, 0.84) 35%, rgba(226, 241, 252, 0.90) 65%, rgba(125, 180, 224, 0.86) 100%);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 0 40px rgba(255, 255, 255, 0.75),
+      inset 0 0 90px rgba(56, 189, 248, 0.35),
+      0 0 24px rgba(186, 230, 253, 0.4);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: opacity 0.65s ease, backdrop-filter 0.65s ease, -webkit-backdrop-filter 0.65s ease;
+  }
+  .terminal-frost-overlay.melted {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    pointer-events: none;
+  }
+  .frost-card {
+    max-width: 440px;
+    width: 100%;
+    background: rgba(8, 8, 8, 0.94);
+    border: 2px solid #FACC15;
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .frost-title {
+    color: #FACC15;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+  }
+  .frost-text {
+    color: #FFF;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.95;
+  }
+  .frost-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .frost-btn-accept {
+    flex: 1;
+    background: linear-gradient(180deg, #00c853 0%, #007e33 100%);
+    color: #FFF;
+    border: 1.5px solid #FFF;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .frost-btn-reject {
+    flex: 1;
+    background: linear-gradient(180deg, #ff1744 0%, #b71c1c 100%);
+    color: #FFF;
+    border: 1.5px solid #FFF;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Terminal altı - Oyun üstü kayan uyarı şeridi */
+  .disclaimer-marquee-bar {
+    width: 100%;
+    height: 30px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #1a0408 0%, #141000 50%, #1a0408 100%);
+    border: 1.5px solid #FACC15;
+    border-radius: 7px;
+  }
+  .disclaimer-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: disclaimerScroll 22s linear infinite;
+  }
+  .disclaimer-marquee-item {
+    color: #FACC15;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    padding-right: 90px;
+  }
+  @keyframes disclaimerScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
 </style>
 </head>
 <body>
@@ -476,17 +603,26 @@
   </div>
 
   <div class="bottom-split-row">
+    <div id="terminals-frost-overlay" class="terminal-frost-overlay">
+      <div class="frost-card">
+        <div class="frost-title">⚠️ YASAL UYARI &amp; ONAY</div>
+        <div class="frost-text">Burada yer alan sinyal ve grafikler yalnızca <b>inceleme ve eğitim amaçlıdır</b>, yatırım tavsiyesi niteliği taşımaz. Aldığınız tüm işlemlerde kâr ve zarar sorumluluğu tamamen size aittir.</div>
+        <div class="frost-btns">
+          <button type="button" class="frost-btn-accept" onclick="acceptTerminalFrost()">KABUL EDİYORUM</button>
+          <button type="button" class="frost-btn-reject" onclick="rejectTerminalFrost()">REDDEDİYORUM</button>
+        </div>
+      </div>
+    </div>
     <div class="bottom-half">
-      <div id="fibo-maintenance-overlay" class="terminal-maintenance-overlay active">
+      <div id="fibo-maintenance-overlay" class="terminal-maintenance-overlay">
         <div class="maintenance-blink-text">BAKIM ÇALIŞMASINDA</div>
       </div>
       <div class="half-header-bar">
         <div class="half-header-left">
           <button type="button" class="btn-tv-analyze" onclick="openTradingViewStudio()">📊 GRAFİKTE ANALİZ ET</button>
           <button type="button" class="btn-tv-analyze" style="background:linear-gradient(180deg,#38BDF8 0%,#0284c7 100%);color:#000;" onclick="openDnzQuickDrawStudio()">📱 HIZLI ÇİZİM</button>
-          <div class="half-header-title">FİBONACCİ TEMAS TERMİNALİ</div>
+          <div class="half-header-title">BÖLGE İNCELEME SİNYALİ</div>
         </div>
-        <span class="badge">TOP 50 + BTC/ETH</span>
       </div>
       <div class="fibo-wrapper">
         <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" disabled>
@@ -494,8 +630,8 @@
         </button>
         <div id="fibo-row" class="fibo-grid">
           <div id="fibo-waiting" class="fibo-waiting-box">
-            <div class="fibo-waiting-title"><span class="beacon beacon-yellow" style="width:12px;height:12px;margin-right:8px;"></span>FİBONACCİ TEMASI BEKLENİYOR</div>
-            <div class="fibo-waiting-sub">TOP 50 + BTC &amp; ETH • FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
+            <div class="fibo-waiting-title"><span class="beacon beacon-yellow" style="width:12px;height:12px;margin-right:8px;"></span>BÖLGE İNCELEME SİNYALİ BEKLENİYOR</div>
+            <div class="fibo-waiting-sub">FİBO 0.5 &amp; 0.75 TARANIYOR...</div>
           </div>
         </div>
         <button id="btn-fibo-live" class="nav-btn" onclick="jumpFiboLive()" disabled>
@@ -505,16 +641,22 @@
     </div>
 
     <div class="bottom-half">
-      <div id="signal-maintenance-overlay" class="terminal-maintenance-overlay active">
+      <div id="signal-maintenance-overlay" class="terminal-maintenance-overlay">
         <div class="maintenance-blink-text">BAKIM ÇALIŞMASINDA</div>
       </div>
-      <div class="half-header-bar"><div class="half-header-title">KESİŞİM SİNYAL BOTU</div><span class="badge">CANLI SİNYAL</span></div>
+      <div class="half-header-bar"><div class="half-header-title">KESİŞİM İNCELEME SİNYALİ</div><span class="badge live-blink-badge">CANLI</span></div>
       <div id="signal-feed" class="feed-list"></div>
     </div>
   </div>
 </div>
 
 <div id="trader-game-anchor" class="trader-game-section">
+  <div class="disclaimer-marquee-bar">
+    <div class="disclaimer-marquee-track">
+      <div class="disclaimer-marquee-item">⚠️ UYARI: Burada paylaşılan tüm grafikler ve sinyaller yalnızca inceleme ve eğitim amaçlıdır. Yatırım tavsiyesi değildir; aldığınız işlemlerde oluşabilecek kâr ve zarar sorumluluğu tamamen size aittir.</div>
+      <div class="disclaimer-marquee-item">⚠️ UYARI: Burada paylaşılan tüm grafikler ve sinyaller yalnızca inceleme ve eğitim amaçlıdır. Yatırım tavsiyesi değildir; aldığınız işlemlerde oluşabilecek kâr ve zarar sorumluluğu tamamen size aittir.</div>
+    </div>
+  </div>
   <div class="game-banner">
     <div class="game-title"><span>TRADER REFLEKS OYUNU • LONG MU SHORT MU?</span></div>
     <div class="game-score-pills">
@@ -735,7 +877,19 @@
 </div>
 
 <script>
-  const TERMINAL_MAINTENANCE_MODE = true;
+  const TERMINAL_MAINTENANCE_MODE = false;
+
+  function acceptTerminalFrost() {
+    document.querySelectorAll('.terminal-frost-overlay').forEach(el => {
+      el.classList.add('melted');
+    });
+  }
+
+  function rejectTerminalFrost() {
+    document.querySelectorAll('.terminal-frost-overlay').forEach(el => {
+      el.classList.remove('melted');
+    });
+  }
   const FIREBASE_URL = "https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app";
   const DEFAULT_VDO_VIEW_URL = "https://vdo.ninja/?view=r7geUW3H&label=dnztradw&cleanoutput&autoplay&transparent";
   const PASS_SALT = "DNZ_SEC_2026_SALT_#91";
