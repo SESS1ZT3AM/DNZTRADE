@@ -705,7 +705,10 @@
   </div>
 
   <div class="game-arena">
-    <div class="game-chart-panel"><div class="game-canvas-box"><canvas id="game-chart-canvas"></canvas></div></div>
+    <div class="game-chart-panel"><div class="game-canvas-box" style="position:relative;display:flex;align-items:center;justify-content:center;background:#080808;">
+      <canvas id="game-chart-canvas"></canvas>
+      <img id="game-concept-img" src="" alt="D.A Concept Grafik" style="display:none;width:100%;height:100%;object-fit:contain;">
+    </div></div>
     <div class="game-decision-panel">
       <div class="game-question-box">
         <div id="game-pair-badge" class="game-question-title">YÜKLENİYOR...</div>
@@ -3047,11 +3050,56 @@
     } catch (e) {}
   }
 
-  // TRADER OYUNU
+  // TRADER OYUNU (D.A CONCEPT FIREBASE HAVUZU)
   const GAME_SYMBOLS = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","AVAXUSDT","DOGEUSDT","SUIUSDT","LINKUSDT","ARBUSDT"];
+  let dnzGamePool = [];
+  let dnzGamePoolLoaded = false;
+  let currentConceptQuestion = null;
   let gameState = { symbol: "BTCUSDT", tf: "1h", visibleCandles: [], hiddenCandles: [], revealedCount: 0, actualDirection: "LONG", reasonText: "", answered: false, score: 0, wins: 0, losses: 0 };
+
+  async function loadDnzConceptGamePool() {
+    if (dnzGamePoolLoaded) return dnzGamePool;
+    try {
+      const res = await fetch(`${FIREBASE_URL}/oyun_sorulari.json`);
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        dnzGamePool = Object.values(data).filter(q => q && q.soru_grafik && q.cevap_grafik);
+      }
+    } catch (e) {}
+    dnzGamePoolLoaded = true;
+    return dnzGamePool;
+  }
+
   async function startNewGameRound() {
-    document.getElementById('btn-guess-long').disabled = true; document.getElementById('btn-guess-short').disabled = true;
+    document.getElementById('btn-guess-long').disabled = true;
+    document.getElementById('btn-guess-short').disabled = true;
+
+    const canvasEl = document.getElementById('game-chart-canvas');
+    const imgEl = document.getElementById('game-concept-img');
+    const pool = await loadDnzConceptGamePool();
+
+    if (pool.length > 0) {
+      currentConceptQuestion = pool[Math.floor(Math.random() * pool.length)];
+      gameState.answered = false;
+      if (canvasEl) canvasEl.style.display = 'none';
+      if (imgEl) {
+        imgEl.style.display = 'block';
+        imgEl.src = currentConceptQuestion.soru_grafik;
+      }
+      document.getElementById('game-pair-badge').textContent = `${currentConceptQuestion.parite} • ${currentConceptQuestion.tf} • FİBO ${currentConceptQuestion.fibo}`;
+      const subEl = document.querySelector('.game-question-sub');
+      if (subEl) subEl.textContent = currentConceptQuestion.soru;
+      document.getElementById('btn-guess-long').disabled = false;
+      document.getElementById('btn-guess-short').disabled = false;
+      const rc = document.getElementById('game-result-card');
+      rc.className = 'game-result-card';
+      rc.innerHTML = `<div class="result-headline" style="color:#FACC15;">KARARINI VER</div><div class="result-reason"><b>LONG</b> veya <b>SHORT</b> seç; sonuç grafiği ve teknik açıklama açılsın!</div>`;
+      return;
+    }
+
+    currentConceptQuestion = null;
+    if (imgEl) imgEl.style.display = 'none';
+    if (canvasEl) canvasEl.style.display = 'block';
     const sym = GAME_SYMBOLS[Math.floor(Math.random() * GAME_SYMBOLS.length)];
     const tf = ["15m","1h","4h"][Math.floor(Math.random() * 3)];
     try {
@@ -3063,16 +3111,38 @@
       const dir = hid[hid.length - 1].close >= vis[vis.length - 1].close ? "LONG" : "SHORT";
       gameState = { ...gameState, symbol: sym, tf, visibleCandles: vis, hiddenCandles: hid, revealedCount: 0, actualDirection: dir, reasonText: dir === "LONG" ? "Destek & likidite alımı sonrası yükseliş." : "Direnç reddi sonrası geri çekilme.", answered: false };
       document.getElementById('game-pair-badge').textContent = `${sym} • ${tf.toUpperCase()} KESİTİ`;
-      document.getElementById('btn-guess-long').disabled = false; document.getElementById('btn-guess-short').disabled = false;
+      document.getElementById('btn-guess-long').disabled = false;
+      document.getElementById('btn-guess-short').disabled = false;
       document.getElementById('game-result-card').className = 'game-result-card';
       document.getElementById('game-result-card').innerHTML = `<div class="result-headline" style="color:#FACC15;">KARARINI VER</div><div class="result-reason"><b>LONG</b> veya <b>SHORT</b> seç!</div>`;
       drawGameChartCanvas();
     } catch (e) {}
   }
+
   function submitGameGuess(choice) {
     if (gameState.answered) return;
     gameState.answered = true;
-    document.getElementById('btn-guess-long').disabled = true; document.getElementById('btn-guess-short').disabled = true;
+    document.getElementById('btn-guess-long').disabled = true;
+    document.getElementById('btn-guess-short').disabled = true;
+
+    if (currentConceptQuestion) {
+      const imgEl = document.getElementById('game-concept-img');
+      if (imgEl && currentConceptQuestion.cevap_grafik) {
+        imgEl.src = currentConceptQuestion.cevap_grafik;
+      }
+      const guessIdx = choice === 'LONG' ? 0 : 1;
+      const win = guessIdx === Number(currentConceptQuestion.dogru_cevap);
+      if (win) { gameState.wins++; gameState.score += 100; } else { gameState.losses++; gameState.score = Math.max(0, gameState.score - 50); }
+      document.getElementById('game-score-val').textContent = gameState.score;
+      document.getElementById('game-win-val').textContent = gameState.wins;
+      document.getElementById('game-lose-val').textContent = gameState.losses;
+      const rc = document.getElementById('game-result-card');
+      rc.className = 'game-result-card ' + (win ? 'win' : 'lose');
+      const aciklama = win ? currentConceptQuestion.aciklama_dogru : currentConceptQuestion.aciklama_yanlis;
+      rc.innerHTML = `<div class="result-headline">${win ? 'TEBRİKLER! DOĞRU (+100)' : 'YANLIŞ SEÇİM (-50)'}</div><div class="result-reason">${escapeHtml(aciklama || '')}</div>`;
+      return;
+    }
+
     const t = setInterval(() => {
       if (gameState.revealedCount < gameState.hiddenCandles.length) { gameState.revealedCount++; drawGameChartCanvas(); }
       else {
@@ -3088,6 +3158,7 @@
       }
     }, 60);
   }
+
   function drawGameChartCanvas() {
     const c = document.getElementById('game-chart-canvas'); if (!c || !gameState.visibleCandles.length) return;
     const r = c.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
