@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.onesignal.com https://onesignal.com https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://*.tradingview.com; img-src 'self' https: data: blob:; frame-src https://vdo.ninja https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://*.tradingview.com; connect-src 'self' https://cdn.onesignal.com https://onesignal.com https://api.onesignal.com https://tiktok-panel-a7ab5-default-rtdb.europe-west1.firebasedatabase.app https://fapi.binance.com https://fapi.coinglass.com https://capi.coinglass.com https://api.rss2json.com https://economic-calendar.tradingview.com https://nfs.faireconomy.media https://corsproxy.io https://api.allorigins.win wss://0.peerjs.com https://0.peerjs.com https://*.tradingview.com; media-src 'self' blob: mediastream:;">
 <title>D.A CONCEPT DNZTRADE — Canlı Terminal, Oyun & Yayın</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <style>
@@ -499,6 +499,18 @@
     100% { transform: translateX(-50%); }
   }
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "06dc84fa-b19b-403a-b9db-c7e818b646a2",
+      notifyButton: {
+        enable: true,
+      },
+    });
+  });
+</script>
 </head>
 <body>
 
@@ -539,6 +551,10 @@
           <svg class="social-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>YOUTUBE EĞİTİM</span>
         </a>
+
+        <button type="button" class="social-btn" onclick="enableAllNotifications()" title="Anlık Bildirimleri Aç">
+          <span>🔔 BİLDİRİM AÇ</span>
+        </button>
 
         <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
           <span>TRADER OYUNU</span>
@@ -896,6 +912,44 @@
 </div>
 
 <script>
+
+  // --- BİLDİRİM SİSTEMİ (OneSignal + Yerel Tarayıcı Bildirimi) ---
+  function enableAllNotifications() {
+    if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+        } catch (e) {}
+      });
+    }
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          new Notification("DNZTRADE Bildirimleri Aktif", {
+            body: "Fibo, kesişim, canlı yayın ve acil veri uyarıları artık cihazınıza gelecek.",
+            icon: "https://dnztrade.tr/deniz.jpg"
+          });
+        }
+      });
+    } else if ("Notification" in window && Notification.permission === "granted") {
+      alert("Bildirimler zaten açık!");
+    }
+  }
+
+  function showLocalBrowserNotification(title, body) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, {
+          body: body,
+          icon: "https://dnztrade.tr/deniz.jpg"
+        });
+      }
+    } catch (e) {}
+  }
+
+  let lastLiveStreamActiveState = null;
+  let notifiedEconEventKeys = new Set();
+
   const TERMINAL_MAINTENANCE_MODE = false;
 
   function acceptTerminalFrost() {
@@ -2576,6 +2630,14 @@
       const diff = imminent.timestamp - now;
       const tot = Math.max(0, Math.floor(diff / 1000));
       const cdText = diff <= 0 ? "ŞİMDİ AÇIKLANIYOR!" : `${String(Math.floor(tot/3600)).padStart(2,'0')}:${String(Math.floor((tot%3600)/60)).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`;
+      const evKey = `${imminent.dayKey}|${imminent.timeStr}|${imminent.title}`;
+      if (!notifiedEconEventKeys.has(evKey) && (imminent.timestamp - now) > 0) {
+        notifiedEconEventKeys.add(evKey);
+        showLocalBrowserNotification(
+          `⏳ Önemli Veri Yaklaşıyor (${imminent.timeStr})`,
+          imminent.title
+        );
+      }
       if (!pinnedEl) {
         pinnedEl = document.createElement('div');
         pinnedEl.id = 'pinned-econ-news-card';
@@ -3028,6 +3090,7 @@
       }
 
       if (!data || data.aktif === false) {
+        lastLiveStreamActiveState = false;
         bDot.className = nDot.className = "steady-dot steady-red";
         if (activeIncomingVideoCall) {
           try { activeIncomingVideoCall.close(); } catch (e) {}
@@ -3053,6 +3116,13 @@
         return;
       }
 
+      if (lastLiveStreamActiveState === false) {
+        showLocalBrowserNotification(
+          isEduRestricted ? "🎓 Özel Eğitim Yayını Başladı!" : "🟢 DNZTRADE Canlı Yayın Başladı!",
+          "Hemen yayına katılmak için tıklayın."
+        );
+      }
+      lastLiveStreamActiveState = true;
       bDot.className = nDot.className = isEduRestricted ? "steady-dot steady-blue" : "steady-dot steady-green";
       if (data.mod === "PEERJS" || data.embedUrl === "PEERJS_CANLI") {
         currentBroadcasterPeerId = data.broadcasterPeerId || "";
