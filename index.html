@@ -552,10 +552,6 @@
           <span>YOUTUBE EĞİTİM</span>
         </a>
 
-        <button type="button" class="social-btn" onclick="enableAllNotifications()" title="Anlık Bildirimleri Aç">
-          <span>🔔 BİLDİRİM AÇ</span>
-        </button>
-
         <button class="social-btn" onclick="document.getElementById('trader-game-anchor').scrollIntoView({behavior:'smooth'})">
           <span>TRADER OYUNU</span>
         </button>
@@ -658,6 +654,7 @@
           <button type="button" class="btn-tv-analyze" style="background:linear-gradient(180deg,#38BDF8 0%,#0284c7 100%);color:#000;" onclick="openDnzQuickDrawStudio()">📱 HIZLI ÇİZİM</button>
           <div class="half-header-title">BÖLGE İNCELEME SİNYALİ</div>
         </div>
+        <button type="button" id="btn-notif-fibo" class="btn-tv-analyze" onclick="toggleNotifCategory('fibo')" style="background:#111;color:#FACC15;border:1.5px solid #FACC15;">🔕 FİBO BİLDİRİM</button>
       </div>
       <div class="fibo-wrapper">
         <button id="btn-fibo-prev" class="nav-btn" onclick="stepFiboBack()" disabled>
@@ -679,7 +676,13 @@
       <div id="signal-maintenance-overlay" class="terminal-maintenance-overlay">
         <div class="maintenance-blink-text">BAKIM ÇALIŞMASINDA</div>
       </div>
-      <div class="half-header-bar"><div class="half-header-title">KESİŞİM İNCELEME SİNYALİ</div><span class="badge live-blink-badge">CANLI</span></div>
+      <div class="half-header-bar">
+        <div class="half-header-title">KESİŞİM İNCELEME SİNYALİ</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="btn-notif-kesisim" class="btn-tv-analyze" onclick="toggleNotifCategory('kesisim')" style="background:#111;color:#FACC15;border:1.5px solid #FACC15;">🔕 KESİŞİM BİLDİRİM</button>
+          <span class="badge live-blink-badge">CANLI</span>
+        </div>
+      </div>
       <div id="signal-feed" class="feed-list"></div>
     </div>
   </div>
@@ -722,11 +725,12 @@
 </div>
 
 <div id="live-stream-anchor" class="live-stream-section">
-  <div class="live-section-banner">
+  <div class="live-section-banner" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
     <div class="live-section-title">
       <span id="live-status-beacon" class="steady-dot steady-green" style="width:13px;height:13px;"></span>
       <span id="live-status-heading">D.A CONCEPT CANLI YAYIN &amp; İZLEYİCİ SOHBETİ</span>
     </div>
+    <button type="button" id="btn-notif-yayin" class="btn-tv-analyze" onclick="toggleNotifCategory('yayin')" style="background:#111;color:#FACC15;border:1.5px solid #FACC15;">🔕 YAYIN BİLDİRİMİ AL</button>
   </div>
 
   <div id="admin-control-bar" class="admin-control-bar">
@@ -913,31 +917,74 @@
 
 <script>
 
-  // --- BİLDİRİM SİSTEMİ (OneSignal + Yerel Tarayıcı Bildirimi) ---
-  function enableAllNotifications() {
-    if (window.OneSignalDeferred) {
-      window.OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-        } catch (e) {}
-      });
-    }
-    if ("Notification" in window && Notification.permission === "default") {
-      Notification.requestPermission().then(perm => {
-        if (perm === "granted") {
-          new Notification("DNZTRADE Bildirimleri Aktif", {
-            body: "Fibo, kesişim, canlı yayın ve acil veri uyarıları artık cihazınıza gelecek.",
-            icon: "https://dnztrade.tr/deniz.jpg"
-          });
-        }
-      });
-    } else if ("Notification" in window && Notification.permission === "granted") {
-      alert("Bildirimler zaten açık!");
+  // --- KATEGORİ BAZLI BİLDİRİM SİSTEMİ (OneSignal Tags) ---
+  const NOTIF_PREF_KEY = "dnz_notif_prefs_v1";
+
+  function getNotifPrefs() {
+    try {
+      return JSON.parse(localStorage.getItem(NOTIF_PREF_KEY)) || { fibo: false, kesisim: false, yayin: false };
+    } catch (e) {
+      return { fibo: false, kesisim: false, yayin: false };
     }
   }
 
-  function showLocalBrowserNotification(title, body) {
+  function updateNotifButtonsUI() {
+    const p = getNotifPrefs();
+    const map = [
+      { id: "btn-notif-fibo", active: p.fibo, on: "🔔 FİBO AÇIK", off: "🔕 FİBO BİLDİRİM" },
+      { id: "btn-notif-kesisim", active: p.kesisim, on: "🔔 KESİŞİM AÇIK", off: "🔕 KESİŞİM BİLDİRİM" },
+      { id: "btn-notif-yayin", active: p.yayin, on: "🔔 YAYIN BİLDİRİMİ AÇIK", off: "🔕 YAYIN BİLDİRİMİ AL" }
+    ];
+    map.forEach(item => {
+      const btn = document.getElementById(item.id);
+      if (!btn) return;
+      btn.textContent = item.active ? item.on : item.off;
+      btn.style.background = item.active ? "linear-gradient(180deg, #00c853 0%, #007e33 100%)" : "#111";
+      btn.style.color = item.active ? "#FFF" : "#FACC15";
+      btn.style.borderColor = item.active ? "#FFF" : "#FACC15";
+    });
+  }
+
+  async function toggleNotifCategory(category) {
+    const prefs = getNotifPrefs();
+    const nextState = !prefs[category];
+
+    if (nextState) {
+      if ("Notification" in window && Notification.permission === "default") {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          alert("Bildirim izni verilmedi. Tarayıcı adres çubuğundaki kilit simgesinden izin verebilirsiniz.");
+          return;
+        }
+      }
+      if (window.OneSignalDeferred) {
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          try {
+            if (!OneSignal.Notifications.permission) {
+              await OneSignal.Notifications.requestPermission();
+            }
+          } catch (e) {}
+        });
+      }
+    }
+
+    prefs[category] = nextState;
+    localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(prefs));
+    updateNotifButtonsUI();
+
+    if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.User.addTag(category, nextState ? "1" : "0");
+        } catch (e) {}
+      });
+    }
+  }
+
+  function showLocalBrowserNotification(title, body, category) {
     try {
+      const prefs = getNotifPrefs();
+      if (category && !prefs[category]) return;
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification(title, {
           body: body,
@@ -946,6 +993,8 @@
       }
     } catch (e) {}
   }
+
+  document.addEventListener("DOMContentLoaded", updateNotifButtonsUI);
 
   let lastLiveStreamActiveState = null;
   let notifiedEconEventKeys = new Set();
@@ -3119,7 +3168,8 @@
       if (lastLiveStreamActiveState === false) {
         showLocalBrowserNotification(
           isEduRestricted ? "🎓 Özel Eğitim Yayını Başladı!" : "🟢 DNZTRADE Canlı Yayın Başladı!",
-          "Hemen yayına katılmak için tıklayın."
+          "Hemen yayına katılmak için tıklayın.",
+          "yayin"
         );
       }
       lastLiveStreamActiveState = true;
